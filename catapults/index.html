@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catapults and the arc</title>
-<meta name="claude:search" content="An illustrated beginner lesson on levers, catapults and the math of a thrown projectile. Visitors slide a fulcrum to see the force-versus-speed trade, follow how a lever becomes a catapult, find the right triangles hidden in a lever, catapult and trebuchet, tilt a fixed-length stick to discover the Pythagorean theorem, step through potential and kinetic energy, launch ballista and onager close-ups, tune a physics-simulated trebuchet, compare fixed, pinned and elastic joints, drag launch angle and speed to watch a parabolic arc, tilt a stick to see sine and cosine, throw a stone straight up and spread it into an arc, measure an arc to find its symmetry and discover the parabola, turn the numbers in y = x² to see what each one does, and compare the basic formulas with the calculus derivation side by side. Ends with a craft-stick build.">
+<meta name="claude:search" content="An illustrated beginner lesson on levers, catapults and the math of a thrown projectile. Visitors slide a fulcrum to see the force-versus-speed trade, follow how a lever becomes a catapult, find the right triangles hidden in a lever, catapult and trebuchet, tilt a fixed-length stick to discover the Pythagorean theorem, step through potential and kinetic energy, launch ballista and onager close-ups, tune a physics-simulated trebuchet, compare fixed, pinned and elastic joints, drag launch angle and speed to watch a parabolic arc, tilt a stick to see sine and cosine, turn it all the way around the unit circle, throw a stone straight up and spread it into an arc, measure an arc to find its symmetry and discover the parabola, turn the numbers in y = x² to see what each one does, and compare the basic formulas with the calculus derivation side by side. Ends with a craft-stick build.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf7ef,#14161b);--ink:light-dark(#1d1a16,#efe9de);--sky:light-dark(#9fd3f2,#1b2a44);--sky2:light-dark(#e3f3fc,#2a3d5c);--wood:#8a5a2b;--wood2:#5e3b18;--stone:light-dark(#b9b2a6,#6c6a66);--grass:light-dark(#7cae54,#3f6a2c);--hot:#d6332a;--up:#1f6fd1;--fwd:#d6332a;--card:light-dark(#fff,#1e2128);--mute:light-dark(#5d564c,#b4ac9f)}
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ef,#14161b);--ink:light-dark(#1d1a16,#efe9de);--sky:light-dark(#9fd3f2,#1b2a44);--sky2:light-dark(#e3f3fc,#2a3d5c);--wood:light-dark(#8a5a2b,#d29a5e);--wood2:#5e3b18;--stone:light-dark(#b9b2a6,#6c6a66);--grass:light-dark(#7cae54,#3f6a2c);--hot:light-dark(#d6332a,#ff8a7a);--up:light-dark(#1f6fd1,#7db4f5);--fwd:light-dark(#d6332a,#ff8a7a);--hotbg:#d6332a;--upbg:#1f6fd1;--woodbg:#8a5a2b;--card:light-dark(#fff,#1e2128);--mute:light-dark(#5d564c,#b4ac9f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px}
@@ -37,7 +37,7 @@ math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;f
 .ctl label{display:flex;justify-content:space-between;font-weight:600}
 .read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .read div{text-align:center}.read b{display:block;font:800 26px Alegreya,serif;color:var(--hot)}.read span{font-size:14px;color:var(--mute)}
-.btn{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--hot);color:#fff;font:700 16px "Source Sans 3",sans-serif;cursor:pointer;margin-top:8px}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--hotbg);color:#fff;font:700 16px "Source Sans 3",sans-serif;cursor:pointer;margin-top:8px}
 @media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="hero" class="band">
@@ -162,7 +162,7 @@ math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;f
 #esk{width:100%;height:auto;display:block}
 .stages{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
 .stages button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--wood);background:transparent;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
-.stages button[aria-pressed=true]{background:var(--wood);color:#fff}
+.stages button[aria-pressed=true]{background:var(--woodbg);color:#fff}
 .stages button:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 .eb{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:9px 0;font-weight:600;font-size:15px}
 .eb i{display:block;height:18px;border-radius:9px;transition:width .5s}
@@ -177,9 +177,9 @@ math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;f
    <div><svg viewBox="0 0 200 96" aria-hidden="true"><rect x="6" y="54" width="46" height="20" rx="3" fill="var(--wood2)"/><path d="M12 50 H46 Q116 50 186 80" fill="none" stroke="var(--wood)" stroke-width="7" stroke-linecap="round"/><path d="M50 50 H186" stroke="var(--wood)" stroke-width="2" stroke-dasharray="4 5" opacity=".6"/><path d="M20 76 L22 45 M26 76 L28 45 M32 76 L34 45" stroke="#7d1711" stroke-width="5" stroke-linecap="round"/><path d="M20 76 L22 45 M26 76 L28 45 M32 76 L34 45" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M186 28 V60" stroke="var(--up)" stroke-width="4"/><path d="M180 56 L186 68 L192 56Z" fill="var(--up)"/></svg>
     <span class="tag" style="background:var(--wood2)">Fixed</span><h3>Tied, knotted or glued</h3><p>The end can't turn. If you push the stick, it has to <b>bend</b>, and the bend stores energy like a spring. This is the craft-stick catapult's tight band.</p></div>
    <div><svg viewBox="0 0 200 96" aria-hidden="true"><path d="M36 50 L180 22" stroke="var(--wood)" stroke-width="7" stroke-linecap="round"/><path d="M36 50 L180 78" stroke="var(--wood)" stroke-width="2" stroke-dasharray="4 5" opacity=".6"/><path d="M168 32 A60 60 0 0 1 168 68" fill="none" stroke="var(--up)" stroke-width="2"/><circle cx="36" cy="50" r="11" fill="var(--stone)" stroke="var(--ink)" stroke-width="2"/><circle cx="36" cy="50" r="3" fill="var(--ink)"/></svg>
-    <span class="tag" style="background:var(--up)">Pinned</span><h3>An axle or pencil</h3><p>The arm <b>turns freely</b> and stays straight. It stores nothing on its own, so something else must push it. This is a trebuchet's pivot.</p></div>
+    <span class="tag" style="background:var(--upbg)">Pinned</span><h3>An axle or pencil</h3><p>The arm <b>turns freely</b> and stays straight. It stores nothing on its own, so something else must push it. This is a trebuchet's pivot.</p></div>
    <div><svg id="bnd3" viewBox="20 -8 140 96" role="img" aria-label="A rubber band loop hooked between the short end of a pinned arm and the base; stretched it is long and thin, relaxed it is short and thick"></svg>
-    <span class="tag" style="background:var(--hot)">Elastic</span><h3>A band that stretches</h3><p>The band itself <b>stretches</b>, long and thin, and stores the energy. Let go and it snaps back short, pulling the arm with it. Pair it with a pinned arm and the band is the engine while the arm is just the lever.</p><button class="bgo" id="bnd3go" type="button">Let go</button></div>
+    <span class="tag" style="background:var(--hotbg)">Elastic</span><h3>A band that stretches</h3><p>The band itself <b>stretches</b>, long and thin, and stores the energy. Let go and it snaps back short, pulling the arm with it. Pair it with a pinned arm and the band is the engine while the arm is just the lever.</p><button class="bgo" id="bnd3go" type="button">Let go</button></div>
   </div>
   <div class="ewrap">
    <svg id="esk" viewBox="0 0 400 260" role="img" aria-label="Craft-stick catapult at the chosen moment of the throw, with the stone's path"></svg>
@@ -475,8 +475,6 @@ math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;f
 </section>
 
 <style>
-#ucirc>summary{cursor:pointer;font:800 clamp(22px,3vw,30px)/1.2 Alegreya,serif;min-height:48px;display:flex;align-items:center}
-#ucirc>summary::before{content:"▸";margin-right:10px}#ucirc[open]>summary::before{content:"▾"}
 .ucpics{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;align-items:center}
 .ucpics svg{width:100%;height:auto;max-height:400px;display:block}
 #uch{cursor:grab;touch-action:none}
@@ -488,7 +486,7 @@ math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;f
 </style>
 <section id="circle" class="band">
  <div class="wrap">
-  <details id="ucirc"><summary>Optional: the unit circle</summary>
+  <h2>The unit circle</h2>
    <p>Keep tilting the 1-long stick, past straight up and all the way around. Its tip draws a circle with a radius of 1: the <b>unit circle</b>. Every direction you could throw is a point on it. <b style="color:var(--up)">Sine</b> is how far up that point is, and <b style="color:var(--fwd)">cosine</b> is how far forward.</p>
    <div class="arcplay">
     <div class="ucpics">
@@ -504,7 +502,6 @@ math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;f
     </div>
    </div>
    <p style="font-size:14px;color:var(--mute);margin-top:12px">The circle shows which way the stone leaves, not the path it takes. Gravity bends the path into the arc.</p>
-  </details>
  </div>
 </section>
 
@@ -526,7 +523,7 @@ math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;f
 .sqs span{display:block;font-size:15px;color:var(--mute)}.sqs b{display:block;font-size:clamp(18px,2vw,24px);line-height:1.3;white-space:nowrap}.sqs span.d{color:var(--fwd);font-weight:700;font-size:17px}
 #aruletx .rule{display:grid;gap:4px;font-size:clamp(19px,2.6vw,28px);font-weight:700;background:var(--bg);border-radius:12px;padding:14px 18px;margin:12px 0}
 #aruletx .rule small{font-size:16px;font-weight:600;color:var(--mute)}
-.arcctl .pre button[aria-pressed=true]{background:var(--wood);color:#fff}
+.arcctl .pre button[aria-pressed=true]{background:var(--woodbg);color:#fff}
 @media(min-width:761px){.arcctl{order:-1}}
 @media(max-width:760px){.arcplay{grid-template-columns:minmax(0,1fr);padding:12px}#acap,#ucap{min-height:0}.sqs{grid-template-columns:repeat(2,minmax(0,1fr))}#usv text{font-size:19px}#atb{font-size:14px}#atb th:first-child{font-size:12px}#asv text{font-size:17px}}
 </style>
@@ -1233,7 +1230,7 @@ FT.forEach((q,i)=>{const s=$('ft'+i),hit=e=>{const k=e.target.dataset?.k;if(k!==
  $('fb'+i).addEventListener('click',()=>{const k=found[i].findIndex(v=>!v);if(k>=0)fFind(i,k)})});
 $('fclear').addEventListener('click',fStart);
 
-// ---- Optional: the unit circle ----
+// ---- The unit circle ----
 function drawUC(){
  const d=+$('ucs').value,a=d*Math.PI/180,z=v=>Math.abs(v)<1e-9?0:v,s=z(Math.sin(a)),c=z(Math.cos(a)),R=95,O=135,x=O+R*c,y=O-R*s,ink=css('--ink'),up=css('--up'),fwd=css('--fwd'),bg=css('--card'),n=(v,k=2)=>v.toFixed(k).replace('-','−');
  const tx=(X,Y,q,col,an='middle',sz=14)=>`<text x="${X}" y="${Y}" font-size="${sz}" font-weight="700" text-anchor="${an}" fill="${col}" stroke="${bg}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${q}</text>`;
