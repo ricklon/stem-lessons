@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catapults and the arc</title>
-<meta name="claude:search" content="An illustrated beginner lesson on levers, catapults and the math of a thrown projectile. Visitors slide a fulcrum to see the force-versus-speed trade, follow how a lever becomes a catapult, find the right triangles hidden in a lever, catapult and trebuchet, tilt a fixed-length stick to discover the Pythagorean theorem, step through potential and kinetic energy, launch ballista and onager close-ups, tune a physics-simulated trebuchet, compare fixed, pinned and elastic joints, drag launch angle and speed to watch a parabolic arc, tilt a stick to see sine and cosine, turn it all the way around the unit circle, throw a stone straight up and spread it into an arc, measure an arc to find its symmetry and discover the parabola, turn the numbers in y = x² to see what each one does, and compare the basic formulas with the calculus derivation side by side. Includes a craft-stick build halfway through, and ends by predicting where your own catapult will land its next throw.">
+<meta name="claude:search" content="An illustrated beginner lesson on levers, catapults and the math of a thrown projectile. Visitors slide a fulcrum to see the force-versus-speed trade, follow how a lever becomes a catapult, find the right triangles hidden in a lever, catapult and trebuchet, tilt a fixed-length stick to discover the Pythagorean theorem, step through potential and kinetic energy, launch ballista and onager close-ups, tune a physics-simulated trebuchet, compare fixed, pinned and elastic joints, drag launch angle and speed to watch a parabolic arc, tilt a stick to see sine and cosine, turn it all the way around the unit circle, throw a stone straight up and spread it into an arc, measure an arc to find its symmetry and discover the parabola, turn the measurements into the equation y = 16 − (x − 4)², meet the definition of a parabola, slide its numbers to see what each one does, and compare the basic formulas with the calculus derivation side by side. Includes a craft-stick build halfway through, and ends by predicting where your own catapult will land its next throw.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -625,6 +625,17 @@ math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;f
 
 <style>
 #yxv{width:100%;height:auto;display:block}
+.eqs2{list-style:none;counter-reset:q;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.eqs2 li{counter-increment:q;display:grid;grid-template-columns:2.2em minmax(0,1.3fr) minmax(0,1fr);gap:4px 14px;align-items:center}
+.eqs2 li::before{content:counter(q);font:800 20px/2em Alegreya,serif;width:2em;height:2em;border-radius:50%;background:var(--woodbg);color:#fff;text-align:center}
+#math .eq.big{font-size:clamp(22px,2.8vw,30px)}
+#ckeq math{display:block math;width:max-content;margin:4px 0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.three .eq{margin:4px 0 0}@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+.ckbox,.defn{background:var(--card);border-radius:14px;padding:16px 18px;margin-top:12px}.ckbox .eq,.defn .eq{background:var(--bg)}.defn{border-left:6px solid var(--wood)}.defn p{margin:.3em 0}
+#ckt{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center}
+#ckt th,#ckt td{padding:6px 1px;border-bottom:1px solid light-dark(#e4dccd,#2e323b)}
+#ckt th{width:23%;text-align:left;font-size:15px;line-height:1.2}#ckt .now{background:light-dark(#dbe9fb,#22395c)}#ckt tr:last-child{font-weight:700;color:var(--up)}
+@media(max-width:760px){.eqs2 li{grid-template-columns:2.2em minmax(0,1fr)}.eqs2 .eq{grid-column:2;margin:0}#ckt{font-size:14px}#ckt th{font-size:12px}}
 #yxeq{font-size:clamp(22px,2.6vw,30px);font-weight:700;background:var(--bg);border-radius:12px;padding:12px 14px;margin:0 0 10px;white-space:nowrap}
 .yl{font-weight:600;display:flex;justify-content:space-between;gap:8px;margin-top:10px}
 #yxcap{font-weight:600;min-height:6em;margin:.7em 0 0}
@@ -636,18 +647,41 @@ math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;f
 </style>
 <section class="band" id="math">
  <div class="wrap">
-  <h2>Write it as an equation: <math><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math></h2>
-  <p>Your pattern was <math><mrow><mi class="w">steps</mi><mo>×</mo><mi class="w">steps</mi></mrow></math>. Call the steps <math><mi>x</mi></math> and the answer <math><mi>y</mi></math>, and it becomes <math><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>. That is the plainest parabola there is. Every other one, including your throw, is this curve with a few numbers changed. Slide each number and see what it does.</p>
+  <h2>Write it as an equation</h2>
+  <p>You found a rule in words. To turn it into an equation, give each part a short name, then swap the names in.</p>
+  <ol class="eqs2">
+   <li><div><b>Start with your rule.</b> The medium arc drops by steps × steps from a top of 16.</div><div class="eq"><math><mrow><mi class="w">height</mi><mo>=</mo><mn>16</mn><mo>−</mo><mi class="w">steps</mi><mo>×</mo><mi class="w">steps</mi></mrow></math></div></li>
+   <li><div><b>Name the height.</b> Call it <math><mi>y</mi></math>. And a number times itself is that number squared.</div><div class="eq"><math><mrow><mi>y</mi><mo>=</mo><mn>16</mn><mo>−</mo><msup><mi class="w">steps</mi><mn>2</mn></msup></mrow></math></div></li>
+   <li><div><b>Name the place on the ground.</b> Count the 10-meter marks from the start and call that <math><mi>x</mi></math>. The top is above mark 4, so the steps from the top are how far <math><mi>x</mi></math> is from 4.</div><div class="eq"><math><mrow><mi class="w">steps</mi><mo>=</mo><mi>x</mi><mo>−</mo><mrow style="color:var(--wood)"><mn>4</mn></mrow></mrow></math></div></li>
+   <li><div><b>Swap it in.</b> Now you can find the height above any mark, with no counting from the top.</div><div class="eq big"><math><mrow><mi>y</mi><mo>=</mo><mrow style="color:var(--up)"><mn>16</mn></mrow><mo>−</mo><msup><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mrow style="color:var(--wood)"><mn>4</mn></mrow><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></math></div></li>
+  </ol>
+  <h3 style="margin-top:32px">Check it against your measurements</h3>
+  <div class="ckbox">
+   <label for="ckx" style="font-weight:600;display:flex;justify-content:space-between"><span>Pick a mark</span> <span class="m" id="ckv"></span></label>
+   <input type="range" id="ckx" min="0" max="8" step="1" value="1">
+   <div class="eq" id="ckeq"></div>
+   <table id="ckt" class="m"><tbody></tbody></table>
+   <p id="cksay" aria-live="polite" style="font-weight:600;min-height:3.2em;margin:.7em 0 0"></p>
+  </div>
+  <h3 style="margin-top:32px">What makes it a parabola</h3>
+  <p>Do the same with your other two arcs. Their drops are steps × steps × 0.5 and steps × steps × 2, so that number goes in front:</p>
+  <div class="three"><div><b>Low</b><div class="eq"><math><mrow><mi>y</mi><mo>=</mo><mrow style="color:var(--up)"><mn>8</mn></mrow><mo>−</mo><mrow style="color:var(--fwd)"><mn>0.5</mn></mrow><mo>&#x2062;</mo><msup><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mrow style="color:var(--wood)"><mn>4</mn></mrow><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></math></div></div><div><b>Medium</b><div class="eq"><math><mrow><mi>y</mi><mo>=</mo><mrow style="color:var(--up)"><mn>16</mn></mrow><mo>−</mo><msup><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mrow style="color:var(--wood)"><mn>4</mn></mrow><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></math></div></div><div><b>High</b><div class="eq"><math><mrow><mi>y</mi><mo>=</mo><mrow style="color:var(--up)"><mn>32</mn></mrow><mo>−</mo><mrow style="color:var(--fwd)"><mn>2</mn></mrow><mo>&#x2062;</mo><msup><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mrow style="color:var(--wood)"><mn>4</mn></mrow><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></math></div></div></div>
+  <p>The numbers change, but the form stays the same. That form is the definition:</p>
+  <div class="defn"><p><b>A parabola</b> is a curve whose equation can be written as</p>
+   <div class="eq big"><math><mrow><mi>y</mi><mo>=</mo><mrow style="color:var(--fwd)"><mi>a</mi></mrow><mo>&#x2062;</mo><msup><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mrow style="color:var(--wood)"><mi>p</mi></mrow><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mrow style="color:var(--up)"><mi>h</mi></mrow></mrow></math></div>
+   <p>where <math><mi>a</mi></math>, <math><mi>p</mi></math> and <math><mi>h</mi></math> are any numbers you like, except that <math><mi>a</mi></math> can't be 0.</p>
+   <p style="font-size:15px;color:var(--mute)">This is for parabolas that open up or down, like every throw. Tip one on its side and it is still a parabola, but its equation looks different.</p></div>
+  <p>In your medium arc, <math><mrow><mrow style="color:var(--fwd)"><mi>a</mi></mrow><mo>=</mo><mo form="prefix">−</mo><mn>1</mn></mrow></math>, <math><mrow><mrow style="color:var(--wood)"><mi>p</mi></mrow><mo>=</mo><mn>4</mn></mrow></math> and <math><mrow><mrow style="color:var(--up)"><mi>h</mi></mrow><mo>=</mo><mn>16</mn></mrow></math>. The simplest parabola of all has <math><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow></math> and zeros for the other two, which leaves just <math><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>. Start from that one, slide each number to see what it does, and build your arc back up.</p>
   <div class="arcplay">
    <div><svg id="yxv" viewBox="0 0 450 330" role="img" aria-label="Graph of the parabola for the chosen numbers, with y equals x squared shown faintly behind it"></svg></div>
    <div class="arcctl">
     <p id="yxeq" class="m" aria-live="polite"></p>
     <div class="pre" role="group" aria-label="Build your arc step by step"><button type="button" class="yk" data-v="1,0,0">1. <math><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math></button><button type="button" class="yk" data-v="-1,16,0">2. Flip and lift it</button><button type="button" class="yk" data-v="-1,16,4">3. Slide it over</button></div>
-    <label for="yxa" class="yl"><span style="color:var(--fwd)">Multiplier: how it bends</span> <span class="m" id="yxav"></span></label>
+    <label for="yxa" class="yl"><span style="color:var(--fwd)"><math><mi>a</mi></math>, the multiplier: how it bends</span> <span class="m" id="yxav"></span></label>
     <input type="range" id="yxa" min="-2" max="2" step="0.25" value="1">
-    <label for="yxh" class="yl"><span style="color:var(--up)">Added number: up</span> <span class="m" id="yxhv"></span></label>
+    <label for="yxh" class="yl"><span style="color:var(--up)"><math><mi>h</mi></math>, the added number: up</span> <span class="m" id="yxhv"></span></label>
     <input type="range" id="yxh" min="0" max="16" step="1" value="0">
-    <label for="yxp" class="yl"><span style="color:var(--wood)">Number inside: sideways</span> <span class="m" id="yxpv"></span></label>
+    <label for="yxp" class="yl"><span style="color:var(--wood)"><math><mi>p</mi></math>, the number inside: sideways</span> <span class="m" id="yxpv"></span></label>
     <input type="range" id="yxp" min="-4" max="4" step="1" value="0">
     <p id="yxcap" aria-live="polite"></p>
    </div>
@@ -1349,6 +1383,18 @@ document.querySelectorAll('.uk').forEach(b=>b.addEventListener('click',()=>{$('u
  for(const n of['pointerup','pointercancel'])h.addEventListener(n,()=>on=false)}
 
 // ---- y = x² and what its numbers do: y = a(x − p)² + h ----
+// ---- Check y = 16 − (x − 4)² against the heights measured on the medium arc ----
+function drawCk(){
+ const x=+$('ckx').value,m=v=>String(v).replace('-','−'),n=x-4,y=16-n*n,X=[0,1,2,3,4,5,6,7,8];
+ $('ckv').innerHTML=tex(`x=${x}`)+` (${x*10} m along)`;
+ $('ckeq').innerHTML=tex(`y=16-{(${x}-4)}^2`)+tex(`y=16-${n<0?`{(${n})}`:n}^2=16-${n*n}=\\c{up}{${y}}`);
+ const row=(h,f)=>`<tr><th scope="row">${h}</th>${X.map(q=>`<td class="${q===x?'now':''}">${f(q)}</td>`).join('')}</tr>`;
+ $('ckt').tBodies[0].innerHTML=row('Mark, '+tex('x'),q=>q)+row('Steps, '+tex('x-4'),q=>m(q-4))+row('Squared, '+tex('{(x-4)}^2'),q=>(q-4)**2)+row('Height, '+tex('y'),q=>16-(q-4)**2);
+ $('cksay').innerHTML=!n?'At the top there are no steps, so nothing is taken away: 16 m, the height you measured.'
+ :n<0?`Before the top, ${tex('x-4')} comes out negative: ${m(n)} means ${-n} step${n<-1?'s':''} back. Squaring makes it positive, so the height is ${y} m, just as you measured.`
+ :`After the top, ${tex('x-4')} is positive. Mark ${8-x} gives ${m(-n)} and this one gives ${n}, but both square to ${n*n}. That is why the two sides match.`}
+$('ckx').addEventListener('input',drawCk);
+
 let yLast='';
 function drawYX(){
  const a=+$('yxa').value,h=+$('yxh').value,p=+$('yxp').value,ink=css('--ink'),up=css('--up'),fwd=css('--fwd'),wood=css('--wood'),bg=css('--card'),X=x=>180+30*x,Y=y=>265-14*y,F=x=>a*(x-p)**2+h,m=v=>String(v).replace('-','−');
@@ -1571,7 +1617,7 @@ function drawPy(){
 }
 pa.addEventListener('input',drawPy);pb.addEventListener('input',drawPy);
 document.querySelectorAll('#pyth .pre button').forEach(bt=>bt.addEventListener('click',()=>{pa.value=bt.dataset.a;pb.value=bt.dataset.b;drawPy()}));
-twSet();fStart();drawTilt();drawUp();drawUC();drawYX();aGo();update();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawTwist();drawCw();drawPy();drawPr();
+drawCk();twSet();fStart();drawTilt();drawUp();drawUC();drawYX();aGo();update();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawTwist();drawCw();drawPy();drawPr();
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{FT.forEach((_,i)=>drawFind(i));drawTilt();drawUp();drawUC();drawYX();drawArc();draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawTwist();drawCw();drawPy();drawPr()});
 new MutationObserver(()=>{FT.forEach((_,i)=>drawFind(i));drawTilt();drawUp();drawUC();drawYX();drawArc();draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawTwist();drawCw();drawPy();drawPr()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 }
