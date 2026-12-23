@@ -235,9 +235,9 @@ math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;f
    <article>
     <svg class="big" id="osv" viewBox="0 0 300 180" role="img" aria-label="Onager seen from the side: a winch pulls the arm down, twisting a rope bundle; released, the arm swings up, hits the padded crossbar and the stone flies on"></svg>
     <div class="row"><button class="btn" id="ogo" type="button">Launch</button><div class="eg">stored<span><i id="obar"></i></span></div></div>
-    <p class="cap" id="ocap">Ready. Seen from the side.</p>
-    <h3>Torsion</h3><p>Pulling the arm down <b>twists</b> a thick bundle of rope. Released, it untwists, the arm slams into the padded crossbar and stops, and the stone keeps going.</p>
-    <p class="link">Same as a wound-up rubber band: energy stored by <b>twisting</b>.</p>
+    <p class="cap" id="ocap">Ready. Side view, twist exaggerated.</p>
+    <h3>Torsion</h3><p>The arm is stuck through a thick bundle of rope. Pulling it down <b>twists</b> the rope tighter. Released, the rope untwists, the arm slams into the padded crossbar and stops, and the stone keeps going.</p>
+    <p class="link">Same as a stick wound up in a rubber band: energy stored by <b>twisting</b>. Try it below.</p>
     <small>Ballista (two rope springs), onager (one)</small>
    </article>
    <article>
@@ -248,6 +248,18 @@ math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;f
     <p class="link">Same as lifting a book onto a shelf: energy stored by <b>lifting</b>. Gravity pulls the same every time.</p>
     <small>Counterweight trebuchet</small>
    </article>
+  </div>
+  <div class="arcplay" id="twist">
+   <div><svg id="twv" viewBox="0 0 460 210" role="img" aria-label="A rubber band stretched between two posts with a craft stick through its middle; winding the stick twists both halves of the band"></svg></div>
+   <div class="arcctl">
+    <h3>Feel torsion with a rubber band</h3>
+    <p style="margin-top:0">Stretch a rubber band between two chair legs. Slip a craft stick through the middle and wind it, end over end. The band <b>twists</b>, and you can feel it push back harder with every turn.</p>
+    <label for="tws" style="font-weight:600;display:flex;justify-content:space-between"><span>Wind the stick</span> <span class="m" id="twn"></span></label>
+    <input type="range" id="tws" min="0" max="5" step="0.25" value="0">
+    <button class="bgo" id="twgo" type="button">Let go</button>
+    <p id="twcap" aria-live="polite" style="font-weight:600;min-height:4.8em;margin:.4em 0"></p>
+   </div>
+   <p style="grid-column:1/-1;max-width:none;margin:0"><b>Now make it huge.</b> Swap the rubber band for a thick bundle of rope and the craft stick for a throwing arm, and you have an <b>onager</b>. Its arm can't spin all the way around, because the crossbar stops it. That stop is what sends the stone flying.</p>
   </div>
  </div>
 </section>
@@ -1022,6 +1034,28 @@ function drawTen(){
  ${lbl(tipX+8,y-tipDy+2,TW>.05?'arm bends':'arm','start')}${lbl(40,y+30,'winch')}${lbl(kx-4,y-14,'trigger','end',up)}
  ${lbl((tipX+nock)/2-8,y+tipDy*.83,'bowstring','end')}${bx<240?lbl(bx+58,y+22,'bolt','middle',hot):''}`;
 }
+// Two strands held at both ends and turned by th in the middle, so each half twists. Used for the rubber band and the onager's rope.
+function strands(x0,x1,y,A,th,w,col,edge){
+ const N=120,mid=(x0+x1)/2,H=(x1-x0)/2,P=[];
+ for(const o of[0,Math.PI])for(let i=0;i<N;i++){const at=q=>{const x=x0+(x1-x0)*q/N,f=th*(1-Math.abs(x-mid)/H)+o;return[x,y-A*Math.cos(f),Math.sin(f)]},a=at(i),b=at(i+1);P.push([a[2]+b[2],`M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`])}
+ return P.sort((a,b)=>a[0]-b[0]).map(([,d])=>`<path d="${d}" stroke="${edge}" stroke-width="${w+2}"/><path d="${d}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`).join('')}
+let TWA=0,TWrun=0;
+function drawTwist(){
+ const ink=css('--ink'),w2=css('--wood2'),y=88,L=70,c=Math.cos(TWA),n=TWA/2/Math.PI;
+ const tx=(x,q,a='middle')=>`<text x="${x}" y="200" font-size="15" font-weight="700" text-anchor="${a}" fill="#fff">${q}</text>`;
+ $('twv').innerHTML=`<rect y="180" width="460" height="30" fill="${css('--grass')}"/><rect x="36" y="40" width="16" height="140" rx="3" fill="${w2}"/><rect x="408" y="40" width="16" height="140" rx="3" fill="${w2}"/>
+ <g fill="none">${strands(44,416,y,13,TWA,6,css('--hot'),'#7d1d17')}</g>
+ <line x1="230" x2="230" y1="${y-L*c}" y2="${y+L*c}" stroke="${css('--wood')}" stroke-width="16" stroke-linecap="round"/><circle cx="230" cy="${y-L*c}" r="6" fill="${css('--up')}" stroke="#fff" stroke-width="1.5"/>
+ ${tx(44,'chair leg','middle')}${tx(416,'chair leg','middle')}${tx(230,Math.abs(n)<.05?'craft stick':'both halves of the band twist')}`;
+}
+function twSet(){TWrun++;const n=+$('tws').value;TWA=n*2*Math.PI;drawTwist();$('twgo').disabled=!n;$('twn').textContent=n+(n===1?' turn':' turns');
+ $('twcap').textContent=!n?'The band is flat: two straight strands, no twist, nothing stored. Wind it up.':n<2?'The strands cross over each other. The band wants to untwist, but your fingers hold the stick.':n<4?'Tighter. More twist means more stored energy.':'Wound tight, and hard to hold. With a real one, keep your face and fingers clear when you let go.'}
+$('tws').addEventListener('input',twSet);
+$('twgo').addEventListener('click',()=>{const a=TWA,n=+$('tws').value;$('tws').value=0;twSet();const id=TWrun,cap=$('twcap');if(!n)return;
+ const end='It spun back until the twist was gone. The stored energy became motion, just like the onager\u2019s arm.';
+ if(RM()){cap.textContent=end;return}
+ cap.textContent='Released! The band untwists and spins the stick.';
+ tween(500+n*260,p=>{if(id===TWrun){TWA=a*(1-p*p);drawTwist()}},()=>{if(id!==TWrun)return;tween(900,p=>{if(id===TWrun){TWA=-1.6*Math.sin(p*Math.PI*3)*(1-p)**2;drawTwist()}},()=>{if(id===TWrun)cap.textContent=end})})});
 let OW=0,OS=null,OCR=0,OT=0,OL=false;
 const OPX=150,OPY=136,OLN=96,OSTOP=115,OSW=55; // the arm stops at 115°, still rising, so the stone leaves up and forward
 const oTip=w=>{const p=(OSTOP+OSW*w)*Math.PI/180;return{p,x:OPX+OLN*Math.cos(p),y:OPY-OLN*Math.sin(p)}};
@@ -1030,15 +1064,13 @@ function drawTor(){
  const hx=22+11*Math.cos(OCR),hy=126+11*Math.sin(OCR);
  $('obar').style.width=(Math.max(0,OW)**2*100)+'%';
  let lines='';for(let k=0;k<4;k++){const a=-ph+k*Math.PI/4;lines+=`<line x1="${OPX-15*Math.cos(a)}" y1="${OPY-15*Math.sin(a)}" x2="${OPX+15*Math.cos(a)}" y2="${OPY+15*Math.sin(a)}" stroke="#7a5a2a" stroke-width="2"/>`}
- let inset='';for(let k=-4;k<8;k++){const x=204+k*10,sl=4+30*OW;inset+=`<line x1="${x}" y1="96" x2="${x+sl}" y2="118" stroke="#7a5a2a" stroke-width="2"/>`}
  const st=OS||[tx+9*Math.sin(ph),ty+9*Math.cos(ph)];
  osv.innerHTML=`<rect x="10" y="${OPY+8}" width="280" height="12" rx="3" fill="${wood2}"/>
  <rect x="158" y="72" width="9" height="${OPY+8-72}" fill="${wood2}"/><rect x="136" y="69" width="34" height="12" rx="2" fill="${wood2}"/>
  <rect x="192" y="88" width="98" height="38" rx="6" fill="none" stroke="${ink}" stroke-width="1" stroke-dasharray="3 3"/>
  <rect x="198" y="92" width="6" height="30" fill="${wood2}"/><rect x="278" y="92" width="6" height="30" fill="${wood2}"/>
- <clipPath id="oclip"><rect x="204" y="96" width="74" height="22"/></clipPath>
- <rect x="204" y="96" width="74" height="22" fill="${rope}"/><g clip-path="url(#oclip)">${inset}</g>
- ${lbl(241,139,'rope from above')}
+ <g fill="none">${strands(204,278,107,6,2*Math.PI*(1+OW),6,rope,'#7a5a2a')}</g><line x1="241" x2="241" y1="107" y2="${107-24*Math.abs(Math.cos(ph))-5}" stroke="${wood}" stroke-width="7" stroke-linecap="round"/>
+ ${lbl(241,139,'from above')}
  ${OL?`<line x1="22" y1="126" x2="${tx}" y2="${ty}" stroke="${ink}" stroke-width="1.6"/>`:''}
  <line x1="${OPX}" y1="${OPY}" x2="${tx}" y2="${ty}" stroke="${wood}" stroke-width="8" stroke-linecap="round"/>
  <path d="M-9 -8 q9 12 18 0" transform="translate(${tx+5*Math.sin(ph)} ${ty+5*Math.cos(ph)}) rotate(${180-deg})" fill="none" stroke="${ink}" stroke-width="3"/>
@@ -1534,9 +1566,9 @@ function drawPy(){
 }
 pa.addEventListener('input',drawPy);pb.addEventListener('input',drawPy);
 document.querySelectorAll('#pyth .pre button').forEach(bt=>bt.addEventListener('click',()=>{pa.value=bt.dataset.a;pb.value=bt.dataset.b;drawPy()}));
-fStart();drawTilt();drawUp();drawUC();drawYX();aGo();update();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy();drawPr();
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{FT.forEach((_,i)=>drawFind(i));drawTilt();drawUp();drawUC();drawYX();drawArc();draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy();drawPr()});
-new MutationObserver(()=>{FT.forEach((_,i)=>drawFind(i));drawTilt();drawUp();drawUC();drawYX();drawArc();draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy();drawPr()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+twSet();fStart();drawTilt();drawUp();drawUC();drawYX();aGo();update();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawTwist();drawCw();drawPy();drawPr();
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{FT.forEach((_,i)=>drawFind(i));drawTilt();drawUp();drawUC();drawYX();drawArc();draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawTwist();drawCw();drawPy();drawPr()});
+new MutationObserver(()=>{FT.forEach((_,i)=>drawFind(i));drawTilt();drawUp();drawUC();drawYX();drawArc();draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawTwist();drawCw();drawPy();drawPr()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
