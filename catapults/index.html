@@ -519,6 +519,7 @@ math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;f
 .sqs>div{background:var(--bg);border-radius:12px;padding:12px 8px;text-align:center}
 .sqs svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto 6px}
 .sqs span{display:block;font-size:15px;color:var(--mute)}.sqs b{display:block;font-size:clamp(18px,2vw,24px);line-height:1.3;white-space:nowrap}.sqs span.d{color:var(--fwd);font-weight:700;font-size:17px}
+@media(max-width:760px){.sqs .at{min-height:3.2em}}.sqs>div{border:2px solid transparent}.sqs>.none{border:2px dashed light-dark(#cfc4b0,#444a58);background:none}.sqs>.on{border-color:var(--fwd)}#anext:focus{outline:none}#anext p{margin:.6em 0}
 #aruletx .rule{display:grid;gap:4px;font-size:clamp(19px,2.6vw,28px);font-weight:700;background:var(--bg);border-radius:12px;padding:14px 18px;margin:12px 0}
 #aruletx .rule small{font-size:16px;font-weight:600;color:var(--mute)}
 .arcctl .pre button[aria-pressed=true]{background:var(--woodbg);color:#fff}
@@ -543,7 +544,7 @@ math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;f
   <p>Throw harder sideways, 10 meters every tick, with the same climb. Walk along the ground, stop every 10 meters, and measure how <b style="color:var(--up)">high</b> the stone is above you. Then look for patterns in your numbers.</p>
   <div class="arcplay">
    <div>
-    <svg id="asv" viewBox="0 42 460 214" role="img" aria-label="The arc of a stone over level ground marked every 10 meters, with a measuring pole at the chosen distance"></svg>
+    <svg id="asv" viewBox="0 36 460 220" role="img" aria-label="The arc of a stone over level ground marked every 10 meters, with a measuring pole at the chosen distance"></svg>
     <table id="atb" class="m"><tbody></tbody></table>
    </div>
    <div class="arcctl">
@@ -555,7 +556,7 @@ math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;f
     <p style="font-weight:600;margin-bottom:0">Does it work for other arcs?</p>
     <div class="pre" role="group" aria-label="Choose an arc"><button type="button" class="ak" data-h="8">Low</button><button type="button" class="ak" data-h="16">Medium</button><button type="button" class="ak" data-h="32">High</button></div>
    </div>
-   <div id="arule"><h3>4. What's the pattern?</h3><div id="aruletx"></div></div>
+   <div id="arule"><h3>4. What's the pattern?</h3><p id="aintro"></p><div class="sqs m" id="acards"></div><div id="anext" tabindex="-1"><div id="aruletx"></div></div></div>
   </div>
   <p style="font-size:14px;color:var(--mute);margin-top:12px">This stone starts and lands at ground level, so both sides match. A trebuchet lets go high up, so its stone keeps falling past the match and lands farther out. Air drag is ignored.</p>
  </div>
@@ -1328,22 +1329,23 @@ $('ugo').addEventListener('click',()=>{const id=++uRun;if(RM()){uOn=false;uT=8;d
 
 // ---- From arc to parabola ----
 // Range is always 80 m, so with the top at 40 m the drop is k × steps², where k = height ÷ 16.
-let AH=16,aSeen=new Set([0]),aF=0,aD=0,aRun=0;
+// aF: how far the fold has gone, aD: the count down on the arc, aK: packing the boxes in the cards (stays packed once done).
+let AH=16,aSeen=new Set([0]),aF=0,aD=0,aK=0,aRun=0;
+const aQ=(p,n)=>Math.max(0,Math.min(1,p*4-(n-1))),aPut=(id,h)=>{const e=$(id);if(e.was!==h)e.innerHTML=e.was=h}; // each step takes its turn
 const aN=v=>String(+v.toFixed(1)),aY=d=>AH-AH/16*((d-40)/10)**2,aSt=d=>Math.abs(d-40)/10;
 function drawArc(){
  const d0=+$('ad').value,ink=css('--ink'),up=css('--up'),fwd=css('--fwd'),bg=css('--card'),G=220,X=d=>30+5*d,Y=h=>G-5*h,D=[0,10,20,30,40,50,60,70,80];
  const tx=(x,y,s,c,a='middle',z=14)=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="700" text-anchor="${a}" fill="${c}" stroke="${bg}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${s}</text>`;
  const curve=(a,b,m=d=>d)=>{const p=[];for(let i=0;i<=40;i++){const d=a+(b-a)*i/40;p.push(X(m(d)).toFixed(1)+','+Y(aY(d)).toFixed(1))}return p.join(' ')};
  const pair=d=>d!==40&&aSeen.has(d)&&aSeen.has(80-d),half=D.filter(d=>d<40&&pair(d)),drop=aD>0;
- $('asv').setAttribute('viewBox',drop?'0 -6 460 262':'0 42 460 214');
+ $('asv').setAttribute('viewBox','0 36 460 220');
  $('asv').innerHTML=`<rect x="0" y="${G}" width="460" height="40" fill="${css('--grass')}"/><line x1="0" x2="460" y1="${G}" y2="${G}" stroke="${ink}" stroke-width="2.5"/>
  ${D.map(d=>`<line x1="${X(d)}" x2="${X(d)}" y1="${G}" y2="${G+7}" stroke="#fff" stroke-width="2"/><text x="${X(d)}" y="${G+24}" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">${d}</text>`).join('')}
  <polyline points="${curve(0,80)}" fill="none" stroke="${ink}" stroke-width="2.5" stroke-dasharray="5 5" opacity=".6"/>
  ${half.length||aF?`<line x1="${X(40)}" x2="${X(40)}" y1="${Y(AH)}" y2="${G}" stroke="${ink}" stroke-width="1.5" stroke-dasharray="2 5"/>`:''}
- ${drop?`<line x1="${X(0)}" x2="${X(80)}" y1="${Y(AH)}" y2="${Y(AH)}" stroke="${ink}" stroke-width="1.5"/>${D.map(d=>{const n=aSt(d),T=Y(AH),k5=5*AH/16;let q='';
-  for(let i=1;i<n*n*aD;i++)q+=`<line x1="${X(d)-5}" x2="${X(d)+5}" y1="${T+i*k5}" y2="${T+i*k5}" stroke="${bg}" stroke-width="${k5<4?.7:1.2}"/>`;
-  for(let a=0;a<n;a++)for(let c=0;c<n;c++)q+=`<rect class="abx" x="${X(d)-n*5+c*10}" y="${T-23-n*10+a*10}" width="10" height="10" fill="${fwd}" fill-opacity="${((Math.max(a,c)===n-1?.8:.3)*aD).toFixed(2)}" stroke="${bg}"/>`;
-  return `<line x1="${X(d)}" x2="${X(d)}" y1="${T}" y2="${T+5*(AH-aY(d))*aD}" stroke="${fwd}" stroke-width="10"/>${q}${tx(X(d),T-7,aN(AH-aY(d)),fwd)}`}).join('')}`
+ ${drop?`<line x1="${X(0)}" x2="${X(80)}" y1="${Y(AH)}" y2="${Y(AH)}" stroke="${ink}" stroke-width="1.5"/>${D.map(d=>{const n=aSt(d),z=n?aQ(aD,n):1,T=Y(AH),k5=5*AH/16;let q='';
+  for(let i=1;i<n*n*z;i++)q+=`<line x1="${X(d)-5}" x2="${X(d)+5}" y1="${T+i*k5}" y2="${T+i*k5}" stroke="${bg}" stroke-width="${k5<4?.7:1.2}"/>`;
+  return `<line x1="${X(d)}" x2="${X(d)}" y1="${T}" y2="${T+5*(AH-aY(d))*z}" stroke="${fwd}" stroke-width="10"/>${q}${z?tx(X(d),T-7,aN(AH-aY(d)),fwd):''}`}).join('')}`
  :`${half.map(d=>`<line x1="${X(d)}" x2="${X(80-d)}" y1="${Y(aY(d))}" y2="${Y(aY(d))}" stroke="${up}" stroke-width="1.5" stroke-dasharray="4 4"/>`).join('')}
  ${[...aSeen].map(d=>`<line x1="${X(d)}" x2="${X(d)}" y1="${G}" y2="${Y(aY(d))}" stroke="${up}" stroke-width="2" opacity=".35"/>`).join('')}
  <line x1="${X(d0)}" x2="${X(d0)}" y1="${G}" y2="${Y(aY(d0))}" stroke="${up}" stroke-width="5"/>`}
@@ -1355,38 +1357,47 @@ function drawArc(){
  $('adv').textContent=`${d0} m along: ${aN(aY(d0))} m high`;
  $('afold').setAttribute('aria-pressed',aF>0);$('adrop').setAttribute('aria-pressed',drop);
  document.querySelectorAll('.ak').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===AH));
- const k=AH/16;
- // Each drop is n × n boxes: first as one tall stack, then the same boxes packed into a square. The stronger boxes are the ones the newest step added.
- const box=(x,y,on,B)=>`<rect x="${x}" y="${y}" width="${B}" height="${B}" fill="${fwd}" fill-opacity="${on?.75:.3}" stroke="${css('--bg')}" stroke-width="1.2"/>`;
- const pic=n=>{let g='';for(let i=0;i<n*n;i++){const on=i>=(n-1)**2;g+=box(6,4+i*8,on,8)}
-  for(let r=0;r<n;r++)for(let c=0;c<n;c++)g+=box(50+c*23,4+r*23,Math.max(r,c)===n-1,23);
-  return `<svg viewBox="0 0 146 136" aria-hidden="true"><line x1="0" x2="20" y1="3" y2="3" stroke="${ink}" stroke-width="2"/>${g}<path d="M22 ${4+n*11.5} h18 m-6 -5 l6 5 l-6 5" fill="none" stroke="${ink}" stroke-width="2"/></svg>`};
- const kt=k===1?'':`\\times${k}`;
- $('aruletx').innerHTML=`<p>Here are the boxes from the arc, drawn bigger so you can count. Every box is <b>${k} m</b> of drop. Pack each stack together and it makes a <b>perfect square</b>.</p>
- <div class="sqs m">${[1,2,3,4].map(n=>`<div>${pic(n)}<span>${n} step${n>1?'s':''} from the top</span><b>${tex(`${n}\\times${n}=${n*n}`)}</b><span class="d">${k===1?`drops ${n*n} m`:tex(`${n*n}\\text{ box${n>1?'es':''}}=${aN(k*n*n)}\\text{ m}`)}</span></div>`).join('')}</div>
- <div class="rule m"><div>${tex(`\\c{fwd}{\\text{drop}}=\\text{steps}\\times\\text{steps}${kt}`)}</div><div>${tex(`\\c{up}{\\text{height}}=${AH}-\\c{fwd}{\\text{drop}}`)}</div><small>Check it at 3 steps: ${tex(`\\text{drop}=3\\times3${kt}=${aN(9*k)}`)}, so ${tex(`\\text{height}=${AH}-${aN(9*k)}=${aN(AH-9*k)}`)} m. Is that what you measured?</small></div>
- <p>A curve that drops by <math><mrow><mi class="w">steps</mi><mo>×</mo><mi class="w">steps</mi></mrow></math> from its top is called a <b>parabola</b>. ${k===1?'Try the low and high arcs: do you still get squares?':`This arc has ${k<1?'smaller':'bigger'} boxes, but they still make the same squares, so it is still a parabola.`}</p>
- <p><b>Why squares? Gravity.</b> The bright red boxes are the extra drop in each step: 1, then 3, then 5, then 7. The longer the stone falls, the faster it goes, so every step drops it farther than the one before.</p>`;
+ aCards();
+}
+// One card per step from the top. Measuring fills it in, from either side; counting down packs its boxes into a square.
+const aCells=n=>{const q=[];for(let m=0;m<n;m++){for(let i=0;i<=m;i++)q.push([i,m]);for(let i=m-1;i>=0;i--)q.push([m,i])}return q}; // the newest step's boxes come last
+function aCards(){
+ const k=AH/16,ink=css('--ink'),fwd=css('--fwd'),top=aSeen.has(40),at=n=>[40-10*n,40+10*n].filter(d=>aSeen.has(d)),all=top&&[1,2,3,4].every(n=>at(n).length),kt=k===1?'':`\\times${k}`;
+ const pic=(n,full)=>{const z=aQ(aK,n),e=z*z*(3-2*z),mix=(a,b)=>(a+(b-a)*e).toFixed(1);let g='';
+  const box=(x,y,B,i,o=1)=>`<rect x="${x}" y="${y}" width="${B}" height="${B}" fill="${fwd}" fill-opacity="${(i>=(n-1)**2?.75:.3)*o}" stroke="${css('--bg')}" stroke-width="1.2"/>`;
+  if(full)aCells(n).forEach(([r,c],i)=>{if(z)g+=box(6,4+i*8,8,i,.6);g+=box(mix(6,50+c*23),mix(4+i*8,4+r*23),mix(8,23),i)});
+  return `<svg viewBox="0 0 146 136" aria-hidden="true"><line x1="0" x2="20" y1="3" y2="3" stroke="${ink}" stroke-width="2"/>${full?g:`<line x1="10" x2="10" y1="6" y2="132" stroke="${ink}" stroke-width="2" stroke-dasharray="3 6" opacity=".45"/>`}${z===1?`<path d="M22 ${4+n*11.5} h18 m-6 -5 l6 5 l-6 5" fill="none" stroke="${ink}" stroke-width="2"/>`:''}</svg>`};
+ aPut('aintro',aK===1?`Every box is <b>${aN(k)} m</b> of drop. Every stack packs into a <b>perfect square</b>, with nothing left over.`:'There is one card for each step away from the top. Measure the arc to fill them in: the drop is the height of the top minus the height at that spot.');
+ aPut('acards',[1,2,3,4].map(n=>{const w=at(n),h=aN(aY(40+10*n)),full=top&&w.length>0,z=aQ(aK,n),es=n>1?'es':'';
+  return `<div class="${w.length?z>0&&z<1?'on':'':'none'}">${pic(n,full)}<span>${n} step${n>1?'s':''} from the top</span><b>${full?tex(`${AH}-${h}=${aN(k*n*n)}\\text{ m}`):w.length?`${h} m high`:'?'}</b><span class="d">${full?z===1?tex(`${n}\\times${n}=${n*n}\\text{ box${es}}`):`${n*n} box${es} of ${aN(k)} m`:w.length?'Now measure the top':'Not measured yet'}</span><span class="at">${w.length?`${full?`${h} m high `:''}at ${w.join(' m and ')} m`:`Measure at ${40-10*n} m or ${40+10*n} m`}</span></div>`}).join(''));
+ aPut('aruletx',aK===1?`<div class="rule m"><div>${tex(`\\c{fwd}{\\text{drop}}=\\text{steps}\\times\\text{steps}${kt}`)}</div><div>${tex(`\\c{up}{\\text{height}}=${AH}-\\c{fwd}{\\text{drop}}`)}</div><small>Check it at 3 steps: ${tex(`\\text{drop}=3\\times3${kt}=${aN(9*k)}`)}, so ${tex(`\\text{height}=${AH}-${aN(9*k)}=${aN(AH-9*k)}`)} m. Is that what you measured?</small></div>
+ <p>A curve that drops by ${tex('\\text{steps}\\times\\text{steps}')} from its top is called a <b>parabola</b>. ${k===1?'Try the low and high arcs: do you still get squares?':`This arc has ${k<1?'smaller':'bigger'} boxes, but they still make the same squares, so it is still a parabola.`}</p>
+ <p><b>Why squares? Gravity.</b> The bright red boxes are the extra drop in each step: 1, then 3, then 5, then 7. The longer the stone falls, the faster it goes, so every step drops it farther than the one before.</p>`
+ :aK?'<p><b>Packing the boxes…</b></p>'
+ :all?'<p><b>All four drops are in.</b> Each one is cut into boxes. What shape could you make with 4 boxes? With 9?</p><button class="bgo" id="apack" type="button">Count down and pack the boxes</button>'
+ :'<p>Fill in all four cards, then look for the rule.</p>');
 }
 function aSay(){
  const n=aSeen.size,d=+$('ad').value,m=80-d;
- $('acap').textContent=aD?'Start at the top and count steps out to either side. How far has the stone dropped after 1 step? 2? 3? 4? Each drop is cut into boxes, and the same boxes are packed together above it. What shape do they make?'
+ $('acap').textContent=aD?'Start at the top and count steps out to either side. How far has the stone dropped after 1 step? 2? 3? 4? Each drop is cut into boxes, and the cards below pack them together. What shape do they make?'
  :aF&&aF<1?'Folding the left half over the line through the top. Will it match?'
  :aF?'The left half lands exactly on the right half. The arc is symmetric: the fold line runs straight down from the highest point.'
  :n===9?'All measured. Read the heights from each end toward the middle. What do you notice? Fold the arc to check.'
  :d!==40&&aSeen.has(m)?`Same height at ${Math.min(d,m)} m and ${Math.max(d,m)} m! Both are ${Math.abs(d-40)} m from the middle.`
  :d===40?'This is the highest point, exactly halfway. Keep going: will the other side match?'
  :'Slide the pole, or tap the picture, to measure the next spot.'}
-const aGo=()=>{drawArc();aSay()};
-function aMeasure(d){aRun++;aF=aD=0;$('ad').value=d;aSeen.add(+d);aGo()}
+const aGo=()=>{drawArc();aSay()},aStop=()=>{aRun++;if(aK)aK=1};
+function aMeasure(d){aStop();aF=aD=0;$('ad').value=d;aSeen.add(+d);aGo()}
 const aFill=()=>{for(let d=0;d<=80;d+=10)aSeen.add(d)};
-function aAnim(set){const id=++aRun;if(RM()){set(1);aGo();return}set(.001);aGo();tween(900,p=>{if(id!==aRun)return;set(Math.max(.001,p*p*(3-2*p)));drawArc();if(p===1)aSay()})}
+function aAnim(set,ms=900,ease=p=>p*p*(3-2*p)){aStop();const id=aRun;if(RM()){set(1);aGo();return}set(.001);aGo();tween(ms,p=>{if(id!==aRun)return;set(Math.max(.001,ease(p)));drawArc();if(p===1)aSay()})}
 $('ad').addEventListener('input',()=>aMeasure($('ad').value));
 $('asv').addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('asv').getScreenCTM().inverse());aMeasure(Math.max(0,Math.min(8,Math.round((p.x-30)/50)))*10)});
-$('aall').addEventListener('click',()=>{aRun++;aF=aD=0;aFill();aGo()});
-$('afold').addEventListener('click',()=>{aFill();aD=0;if(aF){aRun++;aF=0;aGo()}else aAnim(v=>aF=v)});
-$('adrop').addEventListener('click',()=>{aFill();aF=0;if(aD){aRun++;aD=0;aGo()}else aAnim(v=>aD=v)});
-document.querySelectorAll('.ak').forEach(b=>b.addEventListener('click',()=>{aRun++;AH=+b.dataset.h;if(aF)aF=1;if(aD)aD=1;aGo()}));
+$('aall').addEventListener('click',()=>{aStop();aF=aD=0;aFill();aGo()});
+$('afold').addEventListener('click',()=>{aFill();aD=0;if(aF){aStop();aF=0;aGo()}else aAnim(v=>aF=v)});
+function aCount(){const first=!aK;aFill();aF=0;aAnim(v=>{aD=v;if(first)aK=v},first?4000:1600,p=>p);$('acards').scrollIntoView({block:'nearest',behavior:RM()?'auto':'smooth'})}
+$('adrop').addEventListener('click',()=>{if(aD){aStop();aD=0;aGo()}else aCount()});
+$('aruletx').addEventListener('click',e=>{if(e.target.id==='apack'){$('anext').focus({preventScroll:true});aCount()}});
+document.querySelectorAll('.ak').forEach(b=>b.addEventListener('click',()=>{aStop();AH=+b.dataset.h;if(aF)aF=1;if(aD)aD=1;aGo()}));
 
 // ---- Tilt the stick: fixed slant, so forward² + up² never changes ----
 let TL=10,tQ=false;
