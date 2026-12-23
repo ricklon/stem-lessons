@@ -48,14 +48,14 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
     <label for="ang">Launch angle <span class="m" id="angv">45°</span></label>
     <input type="range" id="ang" min="5" max="85" value="45">
     <label for="spd">Launch speed <span class="m" id="spdv">20 m/s</span></label>
-    <input type="range" id="spd" min="8" max="30" value="20">
+    <input type="range" id="spd" min="8" max="25" value="20">
     <div class="read">
-     <div><b class="m" id="rR">–</b><span>distance</span></div>
+     <div><b class="m" id="rR">–</b><span>distance along the ground</span></div>
      <div><b class="m" id="rH">–</b><span>peak height</span></div>
      <div><b class="m" id="rT">–</b><span>time in air</span></div>
     </div>
     <button class="btn" id="fire" type="button">Launch</button>
-    <p style="font-size:14px;margin:8px 0 0;color:var(--mute)">All three are measured from the thin line at release height. The machine isn’t drawn to scale.</p>
+    <p style="font-size:14px;margin:8px 0 0;color:var(--mute)">Distance is measured from the ground right under the release point (0 on the ruler). Height is measured from the ground.</p>
    </div>
   </div>
   <svg id="stage" role="img" aria-label="A trebuchet: the falling counterweight swings the arm up, and the stone is released along a curved arc"></svg>
@@ -65,7 +65,8 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 <style>
 #lev .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px);align-items:start}
 .levintro,.levplay,#law,.levread{grid-column:1/-1}#law p{max-width:none}
-.levplay{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px clamp(16px,3vw,36px);align-items:center;background:var(--card);border-radius:14px;padding:14px 18px}
+.levplay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:8px clamp(16px,3vw,36px);align-items:center;background:var(--card);border-radius:14px;padding:14px 18px}
+@media(min-width:761px){.levctl{order:-1}}
 @media(max-width:760px){.levplay{grid-template-columns:minmax(0,1fr)}#lever text{font-size:22px}}
 #lever{width:100%;height:auto;display:block;overflow:visible}
 .lread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}@media(max-width:420px){.lread{grid-template-columns:minmax(0,1fr)}}
@@ -139,20 +140,12 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 <section id="bridge" class="band">
  <div class="wrap">
   <h2>From lever to catapult</h2>
-  <p>Catapults use levers set for <b>speed</b>: a short push near the fulcrum makes the far end move a long way, fast. The first three steps use a class 1 lever, like a trebuchet arm. The last one turns at one end, like an onager arm.</p>
+  <p>Catapults use levers set for <b>speed</b>: a short push near the fulcrum makes the far end move a long way, fast. These four steps build a launcher from a class 1 lever, the same kind as a trebuchet arm.</p>
   <div class="flow">
    <div><svg viewBox="0 -32 160 122" aria-hidden="true"><line x1="10" y1="54" x2="150" y2="54" stroke="var(--wood)" stroke-width="6"/><path d="M122 56 L112 82 H132Z" fill="var(--ink)"/><path d="M142 36 V43" stroke="var(--up)" stroke-width="3"/><path d="M136 41 L142 49 L148 41Z" fill="var(--up)"/><path d="M18 49 V10" stroke="var(--hot)" stroke-width="3"/><path d="M12 12 L18 4 L24 12Z" fill="var(--hot)"/><text x="142" y="30" font-size="11" font-weight="700" text-anchor="middle" fill="var(--up)">push 1</text><text x="30" y="20" font-size="11" font-weight="700" fill="var(--hot)">moves 4</text></svg><h3>A lever</h3><p>Move the fulcrum toward the pushing end for a ratio like 1 : 4. Now a short push makes the far end sweep 4 times as far, 4 times as fast.</p></div>
    <div><svg id="bnd1" viewBox="0 -32 160 122" role="img" aria-label="The long end is held down, so the rubber band on the short end is stretched long and thin. Let go and the band snaps short, pulling the short end down and swinging the long end up"></svg><h3>Store energy</h3><p>A stretched rubber band, twisted rope or raised weight does the pushing for you, all at once.</p><button class="bgo" id="bnd1go" type="button">Let go</button></div>
    <div><svg id="bnd2" viewBox="0 -32 160 122" role="img" aria-label="The same rubber-band lever with a bucket and stone on the long end; let go and the stone flies off"></svg><h3>Add a bucket</h3><p>A cup or bottle cap on the long end holds the stone while the arm speeds up.</p><button class="bgo" id="bnd2go" type="button">Let go</button></div>
-   <div><svg viewBox="0 -32 160 122" role="img" aria-label="Arm swings from start position A up to position B, where it hits the padded crossbar; the bucket is tilted with the arm and the ball leaves it along a curved path"><rect x="0" y="80" width="160" height="6" rx="2" fill="var(--wood2)"/>
-<g opacity=".35"><line x1="70" y1="76" x2="8.9" y2="65.2" stroke="var(--wood)" stroke-width="6" stroke-linecap="round" stroke-dasharray="7 4"/><g transform="translate(8.9 65.2) rotate(10) scale(.7)"><path d="M-9 -8 L-6 3 H6 L9 -8" fill="none" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/></g><circle cx="9.5" cy="61.5" r="4" fill="var(--stone)"/></g>
-<path d="M1.1 63.8 A70 70 0 0 1 57.8 7.1" fill="none" stroke="var(--up)" stroke-width="2" stroke-dasharray="5 4"/><path d="M8 50 A62 62 0 0 1 22 24" fill="none" stroke="var(--up)" stroke-width="1.5" opacity=".6"/><path d="M-3 -4 L5 0 L-3 4Z" transform="translate(58.5 7) rotate(-10)" fill="var(--up)"/>
-<rect x="73" y="37" width="5" height="43" fill="var(--wood2)"/><rect x="63" y="29" width="16" height="8" rx="3" fill="var(--hot)"/>
-<path d="M82 27 l6 -4 M83 33 l7 0 M82 39 l6 4" stroke="var(--ink)" stroke-width="1.5"/>
-<line x1="70" y1="76" x2="59.2" y2="14.9" stroke="var(--wood)" stroke-width="6" stroke-linecap="round"/><circle cx="70" cy="76" r="3.5" fill="var(--ink)"/>
-<g transform="translate(59.2 14.9) rotate(80) scale(.7)"><path d="M-9 -8 L-6 3 H6 L9 -8" fill="var(--card)" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/></g>
-<path d="M65 14 Q116 4 150 26" fill="none" stroke="var(--hot)" stroke-width="2" stroke-dasharray="4 4"/><circle cx="150" cy="26" r="6" fill="var(--stone)" stroke="#0005"/>
-<text x="4" y="78" font-size="11" font-weight="700" fill="var(--up)">A</text><text x="43" y="26" font-size="11" font-weight="700" fill="var(--up)">B</text></svg><h3>Stop the arm</h3><p>The arm swings from A to B and hits the crossbar. It stops; the stone doesn't, so it leaves the tilted bucket in the direction it was already moving, at the arm's top speed.</p></div>
+   <div><svg id="bnd4" viewBox="0 -32 160 122" role="img" aria-label="The rubber-band lever with a bucket, a stone and a padded crossbar. The long end is held down and the band is stretched. Let go and the band whips the arm up into the crossbar; the arm stops and the stone flies on"></svg><h3>Stop the arm</h3><p>The stretched band whips the arm up until it hits the crossbar. The arm stops; the stone doesn't, so it leaves the bucket in the direction it was already moving, at the arm's top speed.</p><button class="bgo" id="bnd4go" type="button">Let go</button></div>
   </div>
   <p class="note"><b>The craft-stick catapult is a lever and a spring at once.</b> Its arm is tied tight at one end, so it can't swing freely. Pressing the cap bends the stick over the block, and the bend stores the energy. Let go and it snaps straight in a few hundredths of a second, too fast to see. A trebuchet arm is stiff and turns on an axle, and a separate falling weight supplies the energy, so you can watch it swing.</p>
  </div>
@@ -163,7 +156,8 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 #energy .joints>div{background:var(--card);border-radius:14px;padding:16px}
 #energy .joints svg{width:100%;height:122px;display:block;margin-bottom:6px}
 #energy .tag{display:inline-block;font-size:14px;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff;margin-bottom:6px}
-.ewrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;margin-top:30px}
+@media(min-width:761px){.ewrap>div{order:-1}}
+.ewrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(16px,4vw,48px);align-items:center;margin-top:30px}
 #esk{width:100%;height:auto;display:block}
 .stages{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
 .stages button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--wood);background:transparent;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
@@ -433,6 +427,7 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
    <div><h3>Peak height</h3><div class="eq">H = (v · sin θ)² ÷ 2g</div><p>A steeper throw climbs higher.</p></div>
    <div><h3>Distance</h3><div class="eq">R = v² · sin 2θ ÷ g</div><p>Biggest at 45°, the even split of up and forward.</p></div>
   </div>
+  <p>These formulas are for a stone that lands at the same height it left. The trebuchet at the top of the page lets go high above the ground, so its stone has extra time to fall: it lands farther than the formula says, and its best angle is below 45°. The slower the throw, the lower the best angle.</p>
   <p style="margin-top:18px"><b style="color:var(--hot)">Speed matters most.</b> Distance grows with the square of speed: throw twice as fast and it goes four times as far. That's why trebuchet builders obsess over arm length, counterweight and sling.</p>
  </div>
 </section>
@@ -540,56 +535,54 @@ const stage=$('stage'),ang=$('ang'),spd=$('spd');
 let anim=null,t0=0;
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let mode='ready',flyp=0,phi=210,K={};
-// Distance, height and time are measured from the release point back down to that same level, as in the formulas in #math.
-const TSC=250; // ms of animation per second of flight
+// The machine and the field share one scale, in metres, so the stone really does land on the ground line.
+const TSC=250,ARM=8,PIV=5.6; // ms of animation per second of flight; long arm and pivot height in metres
 function geom(){
- const W=stage.clientWidth||600,H=stage.clientHeight||300,ground=H-28,L=Math.min(110,Math.max(56,W*.15)),Ls=L*.34;
- const bx=L*.9+24,by=ground-Math.max(L*.5+8,Ls+48),s=Math.min((W-bx-30)/100,(by-14)/48);
- const a=ang.value*Math.PI/180,v=+spd.value,rel=+ang.value+90,rr=rel*Math.PI/180;
- const rx=bx+L*Math.cos(rr),ry=by-L*Math.sin(rr),vx=v*Math.cos(a),vy=v*Math.sin(a),T=2*vy/g;
- return{W,H,ground,L,Ls,bx,by,s,a,v,rel,rx,ry,vx,vy,T,R:vx*T,Hp:vy*vy/(2*g),tp:vy/g,Tg:(vy+Math.sqrt(vy*vy+2*g*(ground-7-ry)/s))/g};
+ const W=stage.clientWidth||600,H=stage.clientHeight||300,ground=H-34,s=Math.min((W-54)/78,(ground-26)/38),L=ARM*s,Ls=L*.34,z=Math.max(.38,L/102);
+ const bx=L+24,by=ground-PIV*s,a=ang.value*Math.PI/180,v=+spd.value,rel=+ang.value+90,rr=rel*Math.PI/180;
+ const rx=bx+L*Math.cos(rr),ry=by-L*Math.sin(rr),h=PIV+ARM*Math.sin(rr),vx=v*Math.cos(a),vy=v*Math.sin(a),T=(vy+Math.sqrt(vy*vy+2*g*h))/g;
+ return{W,H,ground,L,Ls,z,bx,by,s,a,v,rel,rx,ry,h,vx,vy,T,R:vx*T,Hp:h+vy*vy/(2*g),tp:vy/g};
 }
 function calc(){const k=geom();return{T:k.T,R:k.R,H:k.Hp}}
 // A swinging arm that settles to rest: starts off by A, moving at rate w0 per ms
 const settleTo=(A,w0,t,k,w)=>Math.exp(-k*t)*(A*Math.cos(w*t)+(w0+k*A)/w*Math.sin(w*t));
 function draw(){
- const k=geom();K=k;const{W,H,ground,L,Ls,bx,by,s,rx,ry,vx,vy,T,Tg}=k;
+ const k=geom();K=k;const{W,H,ground,L,Ls,z,bx,by,s,rx,ry,vx,vy,T}=k;
  const pos=t=>[rx+vx*t*s,ry-(vy*t-.5*g*t*t)*s];
  const path=(t0,t1)=>{const p=[];for(let i=0;i<=60;i++)p.push(pos(t0+(t1-t0)*i/60).map(n=>n.toFixed(1)).join(','));return p.join(' ')};
- const deg=mode==='ready'?210:phi,ph=deg*Math.PI/180,ink=css('--ink'),hot=css('--hot'),up=css('--up');
+ const deg=mode==='ready'?210:phi,ph=deg*Math.PI/180,ink=css('--ink'),hot=css('--hot'),up=css('--up'),wood=css('--wood'),wood2=css('--wood2');
  const tx=bx+L*Math.cos(ph),ty=by-L*Math.sin(ph),sx=bx-Ls*Math.cos(ph),sy=by+Ls*Math.sin(ph);
- const now=mode==='done'?Tg:mode==='fly'?Tg*flyp:0,st=mode==='ready'||mode==='swing'?[tx,ty]:pos(now);
- const ticks=[];for(let m=10;rx+m*s<W-10;m+=10)ticks.push(m);
+ const now=mode==='done'?T:mode==='fly'?T*flyp:0,sr=Math.max(4.5,7*z),st=mode==='ready'||mode==='swing'?[tx,ty]:pos(now),done=mode==='done';
+ const ticks=[];for(let m=0;rx+m*s<W-10;m+=10)ticks.push(m);
  const pk=pos(k.tp),ex=rx+k.R*s,halo=`stroke="${css('--sky2')}" stroke-width="3" paint-order="stroke"`;
  stage.setAttribute('viewBox',`0 0 ${W} ${H}`);
  stage.innerHTML=`
  <ellipse cx="${W*.78}" cy="${H*.22}" rx="${W*.09}" ry="${H*.05}" fill="#fff" opacity=".35"/>
  <ellipse cx="${W*.55}" cy="${H*.12}" rx="${W*.06}" ry="${H*.035}" fill="#fff" opacity=".3"/>
- <path d="M0 ${ground-14} Q${W*.3} ${ground-34} ${W*.6} ${ground-12} T${W} ${ground-18} V${H} H0Z" fill="${css('--grass')}" opacity=".55"/>
  <rect x="0" y="${ground}" width="${W}" height="${H-ground}" fill="${css('--grass')}"/>
- <line x1="${rx}" x2="${W}" y1="${ry}" y2="${ry}" stroke="${ink}" stroke-width="1" opacity=".45"/>
- ${ticks.map(m=>`<line x1="${rx+m*s}" x2="${rx+m*s}" y1="${ry-4}" y2="${ry+4}" stroke="${ink}" opacity=".6"/>${m%20||rx+m*s<bx+L*.75?'':`<text x="${rx+m*s}" y="${ry+18}" font-size="13" text-anchor="middle" fill="${ink}">${m} m</text>`}`).join('')}
- <polyline points="${path(0,Tg)}" fill="none" stroke="${ink}" stroke-width="2" stroke-dasharray="4 6" opacity=".45"/>
- ${now>0?`<polyline points="${path(0,Math.min(now,T))}" fill="none" stroke="${hot}" stroke-width="3.5" stroke-linecap="round"/>`:''}
- ${now>T?`<polyline points="${path(T,now)}" fill="none" stroke="${hot}" stroke-width="2.5" opacity=".45"/>`:''}
- ${now>=k.tp&&now>0?`<line x1="${pk[0]}" x2="${pk[0]}" y1="${ry}" y2="${pk[1]}" stroke="${up}" stroke-width="2" stroke-dasharray="3 4"/><text x="${Math.max(pk[0],40)}" y="${Math.max(13,pk[1]-9)}" font-size="14" font-weight="700" text-anchor="middle" fill="${up}" ${halo}>peak ${k.Hp.toFixed(1)} m</text>`:''}
- ${now>=T&&now>0?`<circle cx="${ex}" cy="${ry}" r="5" fill="${hot}"/><text x="${Math.min(ex+9,W-54)}" y="${ry-9}" font-size="14" font-weight="700" fill="${hot}" ${halo}>${k.R.toFixed(1)} m</text>`:''}
- <path d="M${bx-30} ${ground} L${bx} ${by} L${bx+30} ${ground}" fill="none" stroke="${css('--wood')}" stroke-width="7" stroke-linejoin="round"/>
- <rect x="${bx-38}" y="${ground-6}" width="76" height="8" rx="2" fill="${css('--wood2')}"/>
- <line x1="${sx}" y1="${sy}" x2="${tx}" y2="${ty}" stroke="${css('--wood2')}" stroke-width="6" stroke-linecap="round"/>
- <line x1="${sx}" y1="${sy}" x2="${sx}" y2="${sy+8}" stroke="${ink}" stroke-width="2"/>
- <rect x="${sx-13}" y="${sy+8}" width="26" height="22" rx="3" fill="${css('--stone')}" stroke="#0005"/>
- <circle cx="${bx}" cy="${by}" r="4" fill="${ink}"/>
- ${mode==='ready'?`<path d="M${tx} ${ty} A${L} ${L} 0 0 1 ${rx} ${ry}" fill="none" stroke="${up}" stroke-width="2" stroke-dasharray="3 5"/><line x1="${rx}" y1="${ry}" x2="${rx+34*Math.cos(k.a)}" y2="${ry-34*Math.sin(k.a)}" stroke="${hot}" stroke-width="3"/><circle cx="${rx}" cy="${ry}" r="4" fill="${hot}"/><text x="${rx+38*Math.cos(k.a)+4}" y="${ry-38*Math.sin(k.a)-4}" font-size="14" font-weight="700" fill="${hot}" ${halo}>${ang.value}°</text><text x="${rx+8}" y="${ry+17}" font-size="13" font-weight="700" fill="${ink}">release</text>`:''}
- <circle cx="${st[0]}" cy="${st[1]}" r="7" fill="${css('--stone')}" stroke="#0006"/>
- ${(()=>{const pts=[];for(let i=0;i<=10;i++){const a=(deg+18*i)*Math.PI/180;pts.push((tx+10*Math.cos(a)).toFixed(1)+','+(ty-10*Math.sin(a)).toFixed(1))}return `<polyline points="${pts.join(' ')}" fill="none" stroke="${css('--wood2')}" stroke-width="3.5" stroke-linecap="round"/>`})()}`;
+ <line x1="0" x2="${W}" y1="${ground}" y2="${ground}" stroke="${ink}" stroke-width="2.5"/>
+ ${ticks.map(m=>`<line x1="${rx+m*s}" x2="${rx+m*s}" y1="${ground}" y2="${ground+(m%20?6:10)}" stroke="#fff" stroke-width="2"/>${m%20?'':`<text x="${Math.max(12,rx+m*s)}" y="${ground+25}" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">${m?m+' m':'0'}</text>`}`).join('')}
+ ${mode==='ready'||done?`<line x1="${rx}" x2="${rx}" y1="${ry}" y2="${ground}" stroke="${ink}" stroke-width="1.5" stroke-dasharray="2 4" opacity=".6"/>`:''}
+ <polyline points="${path(0,T)}" fill="none" stroke="${ink}" stroke-width="2" stroke-dasharray="4 6" opacity=".45"/>
+ ${now>0?`<polyline points="${path(0,now)}" fill="none" stroke="${hot}" stroke-width="3.5" stroke-linecap="round"/>`:''}
+ ${now>=k.tp&&now>0?`<line x1="${pk[0]}" x2="${pk[0]}" y1="${ground}" y2="${pk[1]}" stroke="${up}" stroke-width="2" stroke-dasharray="3 4"/><text x="${Math.max(pk[0],44)}" y="${Math.max(13,pk[1]-9)}" font-size="14" font-weight="700" text-anchor="middle" fill="${up}" ${halo}>peak ${k.Hp.toFixed(1)} m</text>`:''}
+ <path d="M${bx-30*z} ${ground} L${bx} ${by} L${bx+30*z} ${ground}" fill="none" stroke="${wood}" stroke-width="${7*z}" stroke-linejoin="round"/>
+ <rect x="${bx-38*z}" y="${ground-6*z}" width="${76*z}" height="${7*z}" rx="2" fill="${wood2}"/>
+ <line x1="${sx}" y1="${sy}" x2="${tx}" y2="${ty}" stroke="${wood2}" stroke-width="${Math.max(3.5,6*z)}" stroke-linecap="round"/>
+ <line x1="${sx}" y1="${sy}" x2="${sx}" y2="${sy+8*z}" stroke="${ink}" stroke-width="2"/>
+ <rect x="${sx-13*z}" y="${sy+8*z}" width="${26*z}" height="${22*z}" rx="${3*z}" fill="${css('--stone')}" stroke="#0005"/>
+ <circle cx="${bx}" cy="${by}" r="${Math.max(2,4*z)}" fill="${ink}"/>
+ ${mode==='ready'?`<path d="M${tx} ${ty} A${L} ${L} 0 0 1 ${rx} ${ry}" fill="none" stroke="${up}" stroke-width="2" stroke-dasharray="3 5"/><line x1="${rx}" y1="${ry}" x2="${rx+34*Math.cos(k.a)}" y2="${ry-34*Math.sin(k.a)}" stroke="${hot}" stroke-width="3"/><circle cx="${rx}" cy="${ry}" r="4" fill="${hot}"/><text x="${rx+38*Math.cos(k.a)+4}" y="${ry-38*Math.sin(k.a)-4}" font-size="14" font-weight="700" fill="${hot}" ${halo}>${ang.value}°</text>`:''}
+ ${done?`<path d="M${ex} ${ground} V${ground-30} l16 6 l-16 6" fill="${hot}" stroke="${hot}" stroke-width="2"/><text x="${ex+76<W?ex+21:Math.min(ex,W-30)}" y="${ground-(ex+76<W?19:36)}" font-size="14" font-weight="700" text-anchor="${ex+76<W?'start':'middle'}" fill="${hot}" ${halo}>${k.R.toFixed(1)} m</text>`:''}
+ <circle id="hst" cx="${st[0]}" cy="${Math.min(st[1],ground-sr)}" r="${sr}" fill="${css('--stone')}" stroke="${ink}"/>
+ ${(()=>{const pts=[];for(let i=0;i<=10;i++){const a=(deg+18*i)*Math.PI/180;pts.push((tx+(sr+3)*Math.cos(a)).toFixed(1)+','+(ty-(sr+3)*Math.sin(a)).toFixed(1))}return `<polyline points="${pts.join(' ')}" fill="none" stroke="${wood2}" stroke-width="${Math.max(2.5,3.5*z)}" stroke-linecap="round"/>`})()}`;
 }
 function update(){const c=calc();$('angv').textContent=ang.value+'°';$('spdv').textContent=spd.value+' m/s';$('rR').textContent=c.R.toFixed(1)+' m';$('rH').textContent=c.H.toFixed(1)+' m';$('rT').textContent=c.T.toFixed(1)+' s';cancelAnimationFrame(anim);mode='ready';draw()}
 function fire(){
  cancelAnimationFrame(anim);const k=geom(),rel=k.rel,R=Math.PI/180;
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){mode='done';phi=90;draw();return}
  // The tip reaches exactly the stone's launch speed at release, so the stone leaves without a jump
- const u=k.v*k.s/TSC,d=(210-rel)*R*k.L,sw=Math.min(1500,Math.max(500,2*d/u)),n=u*sw/d,fl=k.Tg*TSC,all=Math.max(fl,2400);
+ const u=k.v*k.s/TSC,d=(210-rel)*R*k.L,sw=Math.min(1500,Math.max(500,2*d/u)),n=u*sw/d,fl=k.T*TSC,all=Math.max(fl,2400);
  t0=performance.now();mode='swing';
  const step=now=>{const e=Math.max(0,now-t0);
   if(e<sw){phi=210-(210-rel)*(e/sw)**n;mode='swing'}
@@ -718,30 +711,34 @@ function tween(d,f,done){const s0=performance.now();const st=n=>{const p=Math.ma
 function bandLoop(x1,y1,x2,y2,s){
  const D=Math.hypot(x2-x1,y2-y1),a=Math.atan2(y2-y1,x2-x1)*180/Math.PI-90,w=3+5*(1-s);
  return `<g transform="translate(${x1} ${y1}) rotate(${a})"><path d="M-3 0 C${-w} ${D*.3} ${-w} ${D*.7} -3 ${D} A3 3 0 0 0 3 ${D} C${w} ${D*.7} ${w} ${D*.3} 3 0 A3 3 0 0 0 -3 0Z" fill="none" stroke="${css('--hot')}" stroke-width="${1.7+2*(1-s)}"/></g>`}
-const BND=[1,2,3].map(n=>({n,s:1,u:0,busy:false}));
+// m is where the arm stops: 0 is when the band goes slack; the crossbar in 4 catches it a little sooner.
+const BND=[1,2,3,4].map(n=>({n,s:1,u:0,busy:false,hit:false,m:n===4?.12:0,cup:n===2||n===4}));
 function drawBand(b){
  const R=Math.PI/180,th=(45-67*b.s)*R,px=110,py=50,LL=62,LS=24,c=Math.cos(th),q=Math.sin(th),up=css('--up'),hot=css('--hot'),ink=css('--ink'),wood2=css('--wood2');
- const tx=px-LL*c,ty=py-LL*q,ex=px+LS*c,ey=py+LS*q,B=b.n===2,held=b.s===1;
- const bx=tx+11*q,by=ty-11*c,ball=b.u>0?[bx+40*b.u,by-40*b.u+20*b.u*b.u]:[bx,by];
+ const tx=px-LL*c,ty=py-LL*q,ex=px+LS*c,ey=py+LS*q,B=b.cup,held=b.s===1;
+ const bx=tx+11*q,by=ty-11*c,rel=(45-67*b.m)*R,rq=Math.sin(rel),rc=Math.cos(rel),V=56.6*b.u; // the stone leaves square to the arm
+ const ball=b.u>0?[px-LL*rc+11*rq+V*rq,py-LL*rq-11*rc-V*rc+20*b.u*b.u]:[bx,by];
  const tl=(x,y,s,f,a='middle')=>`<text x="${x}" y="${y}" font-size="11" font-weight="700" text-anchor="${a}" fill="${f}">${s}</text>`;
  $('bnd'+b.n).innerHTML=`<rect x="4" y="80" width="152" height="6" rx="2" fill="${wood2}"/>
+ ${b.n===4?`<rect x="98" y="20" width="5" height="60" fill="${wood2}"/><rect x="83" y="14" width="25" height="7" rx="2" fill="${wood2}"/>`:''}
  <path d="M${px} ${py} L${px-9} 80 H${px+9}Z" fill="${ink}"/>
+ ${b.n===4?`<rect x="-7" y="-11" width="14" height="7" rx="3" transform="translate(${px-38*rc} ${py-38*rq}) rotate(${rel/R})" fill="${hot}"/>${tl(112,19,'crossbar',ink,'start')}`:''}
+ ${b.hit?`<path d="M86 10 l-2 -7 M94 10 l2 -7 M102 10 l5 -6" stroke="${ink}" stroke-width="1.8"/>`:''}
  <line x1="${tx}" y1="${ty}" x2="${ex}" y2="${ey}" stroke="${css('--wood')}" stroke-width="6" stroke-linecap="round"/>
  <circle cx="${px}" cy="${py}" r="2.5" fill="${css('--stone')}"/>
  ${bandLoop(ex,ey,134,79,b.s)}<circle cx="${ex}" cy="${ey}" r="2.6" fill="${ink}"/><circle cx="134" cy="79" r="2.6" fill="${ink}"/>
  ${B?`<path d="M-11 -17 L-8 -3 H8 L11 -17" transform="translate(${tx} ${ty}) rotate(${th/R})" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>${ball[0]<175?`<circle cx="${ball[0]}" cy="${ball[1]}" r="6" fill="${css('--stone')}" stroke="${ink}"/>`:''}`:''}
- ${held?(B?tl(tx,ty-26,'bucket',ink):`<path d="M${tx} ${ty-34} V${ty-16}" stroke="${up}" stroke-width="3"/><path d="M${tx-6} ${ty-17} L${tx} ${ty-7} L${tx+6} ${ty-17}Z" fill="${up}"/>${tl(tx,ty-39,'held down',up)}`):''}
- ${b.s>.7?tl(128,26,'stretched',hot):b.s<.1?tl(126,24,'snaps back',hot):''}`;
+ ${held?(B?tl(tx,ty-26,b.n===4?'held down':'bucket',b.n===4?up:ink):`<path d="M${tx} ${ty-34} V${ty-16}" stroke="${up}" stroke-width="3"/><path d="M${tx-6} ${ty-17} L${tx} ${ty-7} L${tx+6} ${ty-17}Z" fill="${up}"/>${tl(tx,ty-39,'held down',up)}`):''}
+ ${b.s>.7?tl(b.n===4?134:128,b.n===4?33:26,'stretched',hot):b.s<b.m+.1?tl(b.n===4?134:126,b.n===4?33:24,'snaps back',hot):''}`;
 }
 function bandGo(b){
  if(b.busy)return;const bt=$(`bnd${b.n}go`);
- if(RM()){b.s=b.s?0:1;b.u=b.s?0:9;drawBand(b);bt.textContent=b.s?'Let go':'Stretch it';return}
+ if(RM()){const go=b.s===1;b.s=go?b.m:1;b.u=go?9:0;drawBand(b);bt.textContent=go?'Stretch it':'Let go';return}
  b.busy=true;bt.disabled=true;
- const T=420,v=2*67*Math.PI/180*62/T; // tip speed when the band goes slack; the stone keeps it
- tween(T,p=>{b.s=1-p*p;drawBand(b)},()=>{const D=1700;
-  tween(D,p=>{const e=p*D;b.u=e*v*Math.SQRT1_2/40;b.s=.05*Math.exp(-e/250)*Math.sin(e/45)**2;drawBand(b)},()=>{b.u=B2(b)?9:0;
-   tween(1100,p=>{b.s=p*p*(3-2*p);drawBand(b)},()=>{b.s=1;b.u=0;drawBand(b);b.busy=false;bt.disabled=false})})})}
-const B2=b=>b.n===2;
+ const T=420,v=2*67*(1-b.m)*Math.PI/180*62/T; // tip speed when the band goes slack; the stone keeps it
+ tween(T,p=>{b.s=1-(1-b.m)*p*p;drawBand(b)},()=>{const D=1700;
+  tween(D,p=>{const e=p*D;b.u=e*v*Math.SQRT1_2/40;b.hit=b.n===4&&e<300;b.s=b.m+.05*Math.exp(-e/250)*Math.sin(e/45)**2;drawBand(b)},()=>{b.u=9;
+   tween(1100,p=>{b.s=b.m+(1-b.m)*p*p*(3-2*p);drawBand(b)},()=>{b.s=1;b.u=0;drawBand(b);b.busy=false;bt.disabled=false})})})}
 BND.forEach(b=>$(`bnd${b.n}go`).addEventListener('click',()=>bandGo(b)));
 const tsv=$('tsv'),osv=$('osv');
 function lbl(x,y,t,a='middle',c){return `<text x="${x}" y="${y}" font-size="12" font-weight="700" text-anchor="${a}" fill="${c||'currentColor'}">${t}</text>`}
