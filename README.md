@@ -2,7 +2,7 @@
 
 Interactive lessons to go with hands-on builds. Plain HTML, with no build step.
 
-**Site:** https://ricklon.github.io/stem-lessons/ (once GitHub Pages is turned on)
+**Site:** https://ricklon.github.io/stem-lessons/
 
 ## Lessons
 
@@ -22,9 +22,9 @@ Then open http://localhost:8000/.
 2. Use relative paths for its files, such as `lib/thing.js`.
 3. Add a link to it in the top-level `index.html` and in this README.
 
-## Turn on GitHub Pages
+## Deploying
 
-In Settings > Pages, choose "Deploy from a branch", then `main` and `/ (root)`.
+Every push to `main` deploys the site through `.github/workflows/pages.yml`. In Settings > Pages, the source is set to "GitHub Actions".
 
 ## Credits
 
