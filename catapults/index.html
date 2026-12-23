@@ -18,6 +18,7 @@ h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size
 p{max-width:68ch}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:auto}
+.scroll{overflow-x:auto}
 input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 .m{font-variant-numeric:tabular-nums}
@@ -49,11 +50,12 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
     <label for="spd">Launch speed <span class="m" id="spdv">20 m/s</span></label>
     <input type="range" id="spd" min="8" max="30" value="20">
     <div class="read">
-     <div><b class="m" id="rR">–</b><span>distance from release</span></div>
+     <div><b class="m" id="rR">–</b><span>distance</span></div>
      <div><b class="m" id="rH">–</b><span>peak height</span></div>
      <div><b class="m" id="rT">–</b><span>time in air</span></div>
     </div>
     <button class="btn" id="fire" type="button">Launch</button>
+    <p style="font-size:14px;margin:8px 0 0;color:var(--mute)">All three are measured from the thin line at release height. The machine isn’t drawn to scale.</p>
    </div>
   </div>
   <svg id="stage" role="img" aria-label="A trebuchet: the falling counterweight swings the arm up, and the stone is released along a curved arc"></svg>
@@ -61,31 +63,40 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 </section>
 
 <style>
-#lev .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(16px,4vw,48px);align-items:center}
+#lev .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px);align-items:start}
+.levintro,.levplay,#law,.levread{grid-column:1/-1}#law p{max-width:none}
+.levplay{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px clamp(16px,3vw,36px);align-items:center;background:var(--card);border-radius:14px;padding:14px 18px}
+@media(max-width:760px){.levplay{grid-template-columns:minmax(0,1fr)}#lever text{font-size:22px}}
 #lever{width:100%;height:auto;display:block;overflow:visible}
 .lread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}@media(max-width:420px){.lread{grid-template-columns:minmax(0,1fr)}}
 .lread div{background:var(--card);border-radius:12px;padding:10px 12px}.lread b{display:block;font:800 24px Alegreya,serif;color:var(--hot)}.lread span{font-size:14px;color:var(--mute)}
-#law{background:var(--wood2);color:#f6ecdc;border-radius:14px;padding:16px 18px;margin:12px 0}
+#law{background:var(--wood2);color:#f6ecdc;border-radius:14px;padding:16px 18px}
 #law h3{color:#ffd9a0;font-size:26px}#law p{margin:.4em 0}#law .rule{font-size:19px;font-weight:700}
 .lawrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center;margin:10px 0}
 .lawrow div{background:#ffffff14;border-radius:10px;padding:8px 6px}.lawrow b{display:block;font:800 26px Alegreya,serif;color:#ffd9a0}.lawrow span{font-size:14px}
 #lawop{font:800 30px Alegreya,serif;color:#ffd9a0;min-width:1em}
 #zone{font-weight:700}
-.classes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+#lev .classes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
 .classes svg{width:100%;height:70px;display:block}
 .classes p{font-size:15px;margin:.2em 0}
-@media(max-width:760px){#lev .wrap,.classes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#lev .wrap,#lev .classes{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="lev" class="band">
  <div class="wrap">
-  <div>
+  <div class="levintro">
    <h2>It starts with a lever</h2>
    <p>A lever is a stiff bar that pivots on a point called the <b>fulcrum</b>. Push one end and the other end moves. The fulcrum splits the bar into two <b>arms</b>, and their lengths make a <b>ratio</b>. That one number tells you the whole trade: <b>more force</b> or <b>more speed</b>, never both.</p>
+  </div>
+  <div class="levplay">
+   <svg id="lever" viewBox="0 -140 600 352" role="img" aria-label="A lever on a fulcrum with your stack of coins on the left and a load of 10 on the right; arcs show how far each end travels"></svg>
+   <div class="levctl">
    <label for="fp" style="font-weight:600;display:flex;justify-content:space-between">Fulcrum on a 60 cm board <span class="m" id="fpv"></span></label>
    <input type="range" id="fp" min="10" max="50" step="5" value="30">
    <label for="cn" style="font-weight:600;display:flex;justify-content:space-between">Coins on your end <span class="m" id="cnv"></span></label>
-   <input type="range" id="cn" min="0" max="40" value="5">
+   <input type="range" id="cn" min="0" max="60" value="5">
    <p id="tip" style="font-weight:700;margin:.3em 0"></p>
+   </div>
+  </div>
    <div id="law">
     <h3>The Law of the Lever</h3>
     <p class="rule">A lever balances when force × distance from the fulcrum is the same on both sides.</p>
@@ -98,6 +109,7 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
     <p><b>Same work on both sides.</b> Work is force × how far you move something. Push with less force and you have to push farther. Push with more force and you don't have to push as far. <span class="m" id="lawwork"></span></p>
     <p style="font-size:14px">Archimedes proved the balance rule in Greek Sicily around 250 BC.</p>
    </div>
+  <div class="levread">
    <div class="lread">
     <div><b class="m" id="lR">–</b><span>arm ratio (your arm : load arm)</span></div>
     <div><b class="m" id="lF">–</b><span>coins needed on your end to lift the 10</span></div>
@@ -106,20 +118,20 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
    <p id="zone"></p>
    <p style="font-size:14px;color:var(--mute)">The bar's own weight is ignored.</p>
   </div>
-  <svg id="lever" viewBox="0 -60 600 300" role="img" aria-label="A lever on a fulcrum with an effort arrow on the left and a stone on the right; arcs show how far each end travels"></svg>
  </div>
  <div class="wrap classes">
-  <div><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="10" y1="40" x2="190" y2="40" stroke="var(--wood)" stroke-width="6"/><path d="M100 42 L88 64 H112Z" fill="var(--ink)"/><path d="M20 8 V32" stroke="var(--up)" stroke-width="4"/><path d="M14 26 L20 36 L26 26Z" fill="var(--up)"/><rect x="166" y="20" width="22" height="18" rx="3" fill="var(--stone)"/></svg><h3>Class 1: fulcrum in the middle</h3><p>Seesaw, crowbar, scissors. <b>Every catapult and trebuchet arm.</b></p></div>
+  <div><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="10" y1="40" x2="190" y2="40" stroke="var(--wood)" stroke-width="6"/><path d="M100 42 L88 64 H112Z" fill="var(--ink)"/><path d="M20 8 V32" stroke="var(--up)" stroke-width="4"/><path d="M14 26 L20 36 L26 26Z" fill="var(--up)"/><rect x="166" y="20" width="22" height="18" rx="3" fill="var(--stone)"/></svg><h3>Class 1: fulcrum in the middle</h3><p>Seesaw, crowbar, scissors. <b>A trebuchet arm:</b> the weight pulls one end down and the other end throws.</p></div>
   <div><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="10" y1="40" x2="190" y2="40" stroke="var(--wood)" stroke-width="6"/><path d="M14 42 L2 64 H26Z" fill="var(--ink)"/><rect x="89" y="20" width="22" height="18" rx="3" fill="var(--stone)"/><path d="M180 64 V44" stroke="var(--up)" stroke-width="4"/><path d="M174 50 L180 40 L186 50Z" fill="var(--up)"/></svg><h3>Class 2: load in the middle</h3><p>Wheelbarrow, nutcracker. Always gains force.</p></div>
-  <div><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="10" y1="40" x2="190" y2="40" stroke="var(--wood)" stroke-width="6"/><path d="M14 42 L2 64 H26Z" fill="var(--ink)"/><path d="M100 64 V44" stroke="var(--up)" stroke-width="4"/><path d="M94 50 L100 40 L106 50Z" fill="var(--up)"/><rect x="166" y="20" width="22" height="18" rx="3" fill="var(--stone)"/></svg><h3>Class 3: effort in the middle</h3><p>Tweezers, fishing rod, your forearm. Always gains speed.</p></div>
+  <div><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="10" y1="40" x2="190" y2="40" stroke="var(--wood)" stroke-width="6"/><path d="M14 42 L2 64 H26Z" fill="var(--ink)"/><path d="M100 64 V44" stroke="var(--up)" stroke-width="4"/><path d="M94 50 L100 40 L106 50Z" fill="var(--up)"/><rect x="166" y="20" width="22" height="18" rx="3" fill="var(--stone)"/></svg><h3>Class 3: effort in the middle</h3><p>Tweezers, fishing rod, your forearm. Always gains speed. <b>An onager arm is closest to this:</b> it turns at one end, and the twisted rope drives it from close to that end.</p></div>
  </div>
 </section>
 
 <style>
 #bridge{background:var(--card)}
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:16px}
+.bgo{display:block;min-height:44px;padding:0 16px;margin:0 0 10px;border-radius:999px;border:2px solid var(--hot);background:transparent;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}.bgo:disabled{opacity:.5}.bgo:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 .flow div{border-top:4px solid var(--hot);padding-top:10px}
-.flow svg{width:100%;height:90px;display:block;margin-bottom:6px}
+.flow svg{width:100%;height:122px;display:block;margin-bottom:6px}
 .note{background:var(--bg);border-radius:12px;padding:14px 16px;margin-top:22px;max-width:none}
 @media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.flow{grid-template-columns:minmax(0,1fr)}}
@@ -127,12 +139,12 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 <section id="bridge" class="band">
  <div class="wrap">
   <h2>From lever to catapult</h2>
-  <p>A catapult is a class 1 lever with the fulcrum set for <b>speed</b>: a short end you push, a long end that throws. Add a way to store energy and a way to stop the arm, and the seesaw becomes a launcher.</p>
+  <p>Catapults use levers set for <b>speed</b>: a short push near the fulcrum makes the far end move a long way, fast. The first three steps use a class 1 lever, like a trebuchet arm. The last one turns at one end, like an onager arm.</p>
   <div class="flow">
-   <div><svg viewBox="0 0 160 90" aria-hidden="true"><line x1="10" y1="50" x2="150" y2="50" stroke="var(--wood)" stroke-width="6"/><path d="M50 52 L40 78 H60Z" fill="var(--ink)"/></svg><h3>A lever</h3><p>Move the fulcrum toward the pushing end for a ratio like 1 : 4. Now a short push makes the far end sweep 4 times as far, 4 times as fast.</p></div>
-   <div><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="4" y="80" width="152" height="6" rx="2" fill="var(--wood2)"/><line x1="12" y1="58" x2="150" y2="22" stroke="var(--wood)" stroke-width="6"/><path d="M50 50 L40 80 H60Z" fill="var(--ink)"/><path d="M18 57 L22 64 L14 68 L22 72 L14 76 L18 80" fill="none" stroke="var(--hot)" stroke-width="3"/></svg><h3>Store energy</h3><p>A stretched rubber band, twisted rope or raised weight does the pushing for you, all at once.</p></div>
-   <div><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="4" y="80" width="152" height="6" rx="2" fill="var(--wood2)"/><line x1="12" y1="72" x2="122" y2="40" stroke="var(--wood)" stroke-width="6" stroke-linecap="round"/><path d="M52 62 L42 80 H62Z" fill="var(--ink)"/><path d="M110 22 L114 40 H140 L144 22" fill="var(--card)" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/><circle cx="127" cy="31" r="7" fill="var(--stone)" stroke="#0005"/><text x="127" y="14" font-size="11" font-weight="700" text-anchor="middle" fill="var(--hot)">bucket</text></svg><h3>Add a bucket</h3><p>A cup or bottle cap on the long end holds the stone while the arm speeds up.</p></div>
-   <div><svg viewBox="0 0 160 90" role="img" aria-label="Arm swings from start position A up to position B, where it hits the padded crossbar; the bucket is tilted with the arm and the ball leaves it along a curved path"><rect x="0" y="80" width="160" height="6" rx="2" fill="var(--wood2)"/>
+   <div><svg viewBox="0 -32 160 122" aria-hidden="true"><line x1="10" y1="54" x2="150" y2="54" stroke="var(--wood)" stroke-width="6"/><path d="M122 56 L112 82 H132Z" fill="var(--ink)"/><path d="M142 36 V43" stroke="var(--up)" stroke-width="3"/><path d="M136 41 L142 49 L148 41Z" fill="var(--up)"/><path d="M18 49 V10" stroke="var(--hot)" stroke-width="3"/><path d="M12 12 L18 4 L24 12Z" fill="var(--hot)"/><text x="142" y="30" font-size="11" font-weight="700" text-anchor="middle" fill="var(--up)">push 1</text><text x="30" y="20" font-size="11" font-weight="700" fill="var(--hot)">moves 4</text></svg><h3>A lever</h3><p>Move the fulcrum toward the pushing end for a ratio like 1 : 4. Now a short push makes the far end sweep 4 times as far, 4 times as fast.</p></div>
+   <div><svg id="bnd1" viewBox="0 -32 160 122" role="img" aria-label="The long end is held down, so the rubber band on the short end is stretched long and thin. Let go and the band snaps short, pulling the short end down and swinging the long end up"></svg><h3>Store energy</h3><p>A stretched rubber band, twisted rope or raised weight does the pushing for you, all at once.</p><button class="bgo" id="bnd1go" type="button">Let go</button></div>
+   <div><svg id="bnd2" viewBox="0 -32 160 122" role="img" aria-label="The same rubber-band lever with a bucket and stone on the long end; let go and the stone flies off"></svg><h3>Add a bucket</h3><p>A cup or bottle cap on the long end holds the stone while the arm speeds up.</p><button class="bgo" id="bnd2go" type="button">Let go</button></div>
+   <div><svg viewBox="0 -32 160 122" role="img" aria-label="Arm swings from start position A up to position B, where it hits the padded crossbar; the bucket is tilted with the arm and the ball leaves it along a curved path"><rect x="0" y="80" width="160" height="6" rx="2" fill="var(--wood2)"/>
 <g opacity=".35"><line x1="70" y1="76" x2="8.9" y2="65.2" stroke="var(--wood)" stroke-width="6" stroke-linecap="round" stroke-dasharray="7 4"/><g transform="translate(8.9 65.2) rotate(10) scale(.7)"><path d="M-9 -8 L-6 3 H6 L9 -8" fill="none" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/></g><circle cx="9.5" cy="61.5" r="4" fill="var(--stone)"/></g>
 <path d="M1.1 63.8 A70 70 0 0 1 57.8 7.1" fill="none" stroke="var(--up)" stroke-width="2" stroke-dasharray="5 4"/><path d="M8 50 A62 62 0 0 1 22 24" fill="none" stroke="var(--up)" stroke-width="1.5" opacity=".6"/><path d="M-3 -4 L5 0 L-3 4Z" transform="translate(58.5 7) rotate(-10)" fill="var(--up)"/>
 <rect x="73" y="37" width="5" height="43" fill="var(--wood2)"/><rect x="63" y="29" width="16" height="8" rx="3" fill="var(--hot)"/>
@@ -140,16 +152,16 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 <line x1="70" y1="76" x2="59.2" y2="14.9" stroke="var(--wood)" stroke-width="6" stroke-linecap="round"/><circle cx="70" cy="76" r="3.5" fill="var(--ink)"/>
 <g transform="translate(59.2 14.9) rotate(80) scale(.7)"><path d="M-9 -8 L-6 3 H6 L9 -8" fill="var(--card)" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/></g>
 <path d="M65 14 Q116 4 150 26" fill="none" stroke="var(--hot)" stroke-width="2" stroke-dasharray="4 4"/><circle cx="150" cy="26" r="6" fill="var(--stone)" stroke="#0005"/>
-<text x="4" y="78" font-size="11" font-weight="700" fill="var(--up)">A</text><text x="40" y="14" font-size="11" font-weight="700" fill="var(--up)">B</text></svg><h3>Stop the arm</h3><p>The arm swings from A to B and hits the crossbar. It stops; the stone doesn't, so it leaves the tilted bucket in the direction it was already moving, at the arm's top speed.</p></div>
+<text x="4" y="78" font-size="11" font-weight="700" fill="var(--up)">A</text><text x="43" y="26" font-size="11" font-weight="700" fill="var(--up)">B</text></svg><h3>Stop the arm</h3><p>The arm swings from A to B and hits the crossbar. It stops; the stone doesn't, so it leaves the tilted bucket in the direction it was already moving, at the arm's top speed.</p></div>
   </div>
-  <p class="note"><b>The craft-stick catapult is a lever and a spring at once.</b> Its arm is tied tight at one end, so it can't swing freely. Pressing the cap bends the stick over the block, and the bend stores the energy. Let go and it snaps straight in a few hundredths of a second, too fast to see. A real catapult arm is stiff and turns on an axle, and a separate rope, beam or weight supplies the energy, so you can watch it swing.</p>
+  <p class="note"><b>The craft-stick catapult is a lever and a spring at once.</b> Its arm is tied tight at one end, so it can't swing freely. Pressing the cap bends the stick over the block, and the bend stores the energy. Let go and it snaps straight in a few hundredths of a second, too fast to see. A trebuchet arm is stiff and turns on an axle, and a separate falling weight supplies the energy, so you can watch it swing.</p>
  </div>
 </section>
 
 <style>
 #energy .joints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:16px 0 8px}
 #energy .joints>div{background:var(--card);border-radius:14px;padding:16px}
-#energy .joints svg{width:100%;height:96px;display:block;margin-bottom:6px}
+#energy .joints svg{width:100%;height:122px;display:block;margin-bottom:6px}
 #energy .tag{display:inline-block;font-size:14px;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff;margin-bottom:6px}
 .ewrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;margin-top:30px}
 #esk{width:100%;height:auto;display:block}
@@ -167,17 +179,18 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
   <h2>Where the energy lives</h2>
   <p><b>Potential energy</b> is stored energy: in a bent stick, a stretched band, or something lifted high. <b>Kinetic energy</b> is the energy of motion. A catapult is a machine for turning one into the other, fast. How each part is fastened decides where the energy can be stored.</p>
   <div class="joints">
-   <div><svg viewBox="0 0 200 96" aria-hidden="true"><rect x="8" y="30" width="26" height="40" rx="4" fill="var(--wood2)"/><path d="M14 30 V70 M22 30 V70" stroke="var(--hot)" stroke-width="3"/><path d="M30 50 Q110 50 186 78" fill="none" stroke="var(--wood)" stroke-width="7" stroke-linecap="round"/><path d="M30 50 H186" stroke="var(--wood)" stroke-width="2" stroke-dasharray="4 5" opacity=".6"/><path d="M186 30 V62" stroke="var(--up)" stroke-width="4"/><path d="M180 56 L186 68 L192 56Z" fill="var(--up)"/></svg>
+   <div><svg viewBox="0 0 200 96" aria-hidden="true"><rect x="6" y="54" width="46" height="20" rx="3" fill="var(--wood2)"/><path d="M12 50 H46 Q116 50 186 80" fill="none" stroke="var(--wood)" stroke-width="7" stroke-linecap="round"/><path d="M50 50 H186" stroke="var(--wood)" stroke-width="2" stroke-dasharray="4 5" opacity=".6"/><path d="M20 76 L22 45 M26 76 L28 45 M32 76 L34 45" stroke="#7d1711" stroke-width="5" stroke-linecap="round"/><path d="M20 76 L22 45 M26 76 L28 45 M32 76 L34 45" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M186 28 V60" stroke="var(--up)" stroke-width="4"/><path d="M180 56 L186 68 L192 56Z" fill="var(--up)"/></svg>
     <span class="tag" style="background:var(--wood2)">Fixed</span><h3>Tied, knotted or glued</h3><p>The end can't turn. If you push the stick, it has to <b>bend</b>, and the bend stores energy like a spring. This is the craft-stick catapult's tight band.</p></div>
    <div><svg viewBox="0 0 200 96" aria-hidden="true"><path d="M36 50 L180 22" stroke="var(--wood)" stroke-width="7" stroke-linecap="round"/><path d="M36 50 L180 78" stroke="var(--wood)" stroke-width="2" stroke-dasharray="4 5" opacity=".6"/><path d="M168 32 A60 60 0 0 1 168 68" fill="none" stroke="var(--up)" stroke-width="2"/><circle cx="36" cy="50" r="11" fill="var(--stone)" stroke="var(--ink)" stroke-width="2"/><circle cx="36" cy="50" r="3" fill="var(--ink)"/></svg>
-    <span class="tag" style="background:var(--up)">Pinned</span><h3>An axle or pencil</h3><p>The arm <b>turns freely</b> and stays straight. It stores nothing on its own, so something else must push it. This is a real catapult's pivot.</p></div>
-   <div><svg viewBox="0 0 200 96" aria-hidden="true"><rect x="8" y="70" width="184" height="10" rx="3" fill="var(--wood2)"/><path d="M40 72 L44 22" stroke="var(--wood2)" stroke-width="6"/><path d="M44 30 L170 14" stroke="var(--wood)" stroke-width="7" stroke-linecap="round"/><path d="M60 28 Q62 50 58 70 M70 27 Q74 50 66 70" fill="none" stroke="var(--hot)" stroke-width="3"/></svg>
-    <span class="tag" style="background:var(--hot)">Elastic</span><h3>A band that stretches</h3><p>The band itself <b>stretches</b> and stores the energy. Pair it with a pinned arm and the band is the engine while the arm is just the lever.</p></div>
+    <span class="tag" style="background:var(--up)">Pinned</span><h3>An axle or pencil</h3><p>The arm <b>turns freely</b> and stays straight. It stores nothing on its own, so something else must push it. This is a trebuchet's pivot.</p></div>
+   <div><svg id="bnd3" viewBox="20 -8 140 96" role="img" aria-label="A rubber band loop hooked between the short end of a pinned arm and the base; stretched it is long and thin, relaxed it is short and thick"></svg>
+    <span class="tag" style="background:var(--hot)">Elastic</span><h3>A band that stretches</h3><p>The band itself <b>stretches</b>, long and thin, and stores the energy. Let go and it snaps back short, pulling the arm with it. Pair it with a pinned arm and the band is the engine while the arm is just the lever.</p><button class="bgo" id="bnd3go" type="button">Let go</button></div>
   </div>
   <div class="ewrap">
-   <svg id="esk" viewBox="0 0 520 170" role="img" aria-label="Craft-stick catapult at the chosen moment of the throw, with the stone's path"></svg>
+   <svg id="esk" viewBox="0 0 400 260" role="img" aria-label="Craft-stick catapult at the chosen moment of the throw, with the stone's path"></svg>
    <div>
     <h3>Follow the energy through one throw</h3>
+    <button class="btn" id="eplay" type="button">Play the throw</button>
     <div class="stages" role="group" aria-label="Moment in the throw">
      <button type="button" id="st0" aria-pressed="true">Pressed down</button>
      <button type="button" id="st1" aria-pressed="false">Just released</button>
@@ -233,7 +246,7 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
     <small>Ballista (two rope springs), onager (one)</small>
    </article>
    <article>
-    <svg class="big" id="csv" viewBox="0 0 300 180" role="img" aria-label="Counterweight trebuchet seen from the side: winching the arm down lifts the weight; released, the weight falls, the long arm whips up and the sling throws the stone"></svg>
+    <svg class="big" id="csv" viewBox="0 0 300 180" role="img" aria-label="Counterweight trebuchet seen from the side: a winch on the left pulls the long arm down and lifts the weight; released, the weight falls, the long arm whips up, the sling swings around behind it and lets the stone go"></svg>
     <div class="row"><button class="btn" id="cgo" type="button">Launch</button><div class="eg">stored<span><i id="cbar"></i></span></div></div>
     <p class="cap" id="ccap">Ready. The weight hangs at the bottom.</p>
     <h3>Counterweight</h3><p>Winching the long arm down <b>lifts</b> the heavy weight. Let go and gravity pulls the weight down, the long arm whips up, and the sling flings the stone.</p>
@@ -265,11 +278,11 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
   <h2>From catapult to trebuchet</h2>
   <p>Over many centuries, builders kept looking for a steadier, stronger way to store the energy for a throw. The winner turned out to be the simplest: a lever, a sling and a heavy weight.</p>
   <div class="tl">
-   <div><svg viewBox="0 0 160 80" aria-hidden="true"><path d="M30 10 Q70 40 30 70" fill="none" stroke="#c98b4a" stroke-width="7" stroke-linecap="round"/><path d="M30 10 L96 40 L30 70" fill="none" stroke="#f6ecdc" stroke-width="2"/><line x1="96" y1="40" x2="150" y2="40" stroke="#ffb27a" stroke-width="3"/><path d="M146 34 L156 40 L146 46Z" fill="#ffb27a"/></svg>
+   <div><svg viewBox="0 0 160 80" aria-hidden="true"><path d="M80 8 Q126 40 80 72" fill="none" stroke="#c98b4a" stroke-width="7" stroke-linecap="round"/><path d="M80 8 L34 40 L80 72" fill="none" stroke="#f6ecdc" stroke-width="2"/><line x1="34" y1="40" x2="128" y2="40" stroke="#ffb27a" stroke-width="3"/><path d="M126 34 L138 40 L126 46Z" fill="#ffb27a"/></svg>
     <span class="era">Ancient Greece</span><h3>Bend a bow</h3><p>Giant bows such as the Greek belly-bow store energy by <b>bending</b>, like a crossbow.</p><p class="lim">Limit: a bow only stores as much as it can bend without breaking.</p></div>
-   <div><svg viewBox="0 0 160 80" aria-hidden="true"><rect x="10" y="66" width="140" height="8" rx="2" fill="#3b2410"/><circle cx="54" cy="60" r="13" fill="#c9a46a" stroke="#7a5a2a" stroke-width="2"/><path d="M45 51 L63 69 M63 51 L45 69" stroke="#7a5a2a" stroke-width="2"/><line x1="54" y1="60" x2="104" y2="12" stroke="#c98b4a" stroke-width="6" stroke-linecap="round"/><rect x="104" y="20" width="22" height="10" rx="4" fill="#ffb27a"/></svg>
+   <div><svg viewBox="0 0 160 80" aria-hidden="true"><rect x="10" y="66" width="140" height="8" rx="2" fill="#3b2410"/><rect x="100" y="22" width="6" height="44" fill="#3b2410"/><line x1="78" y1="58" x2="58" y2="8" stroke="#c98b4a" stroke-width="6" stroke-linecap="round"/><circle cx="78" cy="58" r="13" fill="#c9a46a" stroke="#7a5a2a" stroke-width="2"/><path d="M69 49 L87 67 M87 49 L69 67" stroke="#7a5a2a" stroke-width="2"/><rect x="69" y="18" width="38" height="10" rx="4" fill="#ffb27a"/></svg>
     <span class="era">Greek and Roman</span><h3>Twist rope</h3><p>Springs of twisted sinew or hair store energy by <b>twisting</b>: two springs on a ballista, one on an onager. An Athenian record from 338–326 BC already lists torsion catapults and their hair springs.</p><p class="lim">Limit: tricky to build and keep tuned. In the West they had mostly given way to the next design by the 6th–8th centuries AD.</p></div>
-   <div><svg viewBox="0 0 160 80" aria-hidden="true"><rect x="10" y="72" width="140" height="6" rx="2" fill="#3b2410"/><path d="M70 72 L80 34 L90 72" fill="none" stroke="#c98b4a" stroke-width="5"/><line x1="30" y1="16" x2="110" y2="44" stroke="#c98b4a" stroke-width="5" stroke-linecap="round"/><path d="M110 44 L122 66 M114 44 L134 64 M118 44 L146 62" stroke="#f6ecdc" stroke-width="1.5"/><g fill="#f6ecdc"><circle cx="122" cy="60" r="4"/><circle cx="134" cy="58" r="4"/><circle cx="146" cy="56" r="4"/></g><path d="M30 16 L24 30" stroke="#f6ecdc" stroke-width="1.5"/><circle cx="24" cy="34" r="5" fill="#b9b2a6"/></svg>
+   <div><svg viewBox="0 0 160 80" aria-hidden="true"><rect x="10" y="72" width="140" height="6" rx="2" fill="#3b2410"/><path d="M70 72 L80 34 L90 72" fill="none" stroke="#c98b4a" stroke-width="5"/><line x1="26" y1="60" x2="110" y2="20" stroke="#c98b4a" stroke-width="5" stroke-linecap="round"/><path d="M26 60 L38 67" stroke="#f6ecdc" stroke-width="1.5"/><circle cx="40" cy="67" r="5" fill="#b9b2a6"/><path d="M110 20 L111 57" stroke="#f6ecdc" stroke-width="1.2"/><circle cx="116" cy="51" r="4" fill="#f6ecdc"/><path d="M116 55 V65 L113 72 M116 65 L119 72 M116 59 L111 57" fill="none" stroke="#f6ecdc" stroke-width="2"/><path d="M110 20 L125 57" stroke="#f6ecdc" stroke-width="1.2"/><circle cx="130" cy="51" r="4" fill="#f6ecdc"/><path d="M130 55 V65 L127 72 M130 65 L133 72 M130 59 L125 57" fill="none" stroke="#f6ecdc" stroke-width="2"/><path d="M110 20 L139 57" stroke="#f6ecdc" stroke-width="1.2"/><circle cx="144" cy="51" r="4" fill="#f6ecdc"/><path d="M144 55 V65 L141 72 M144 65 L147 72 M144 59 L139 57" fill="none" stroke="#f6ecdc" stroke-width="2"/></svg>
     <span class="era">China, 4th century BC</span><h3>Pull ropes</h3><p>The <b>traction trebuchet</b>: a crew yanks ropes on the short arm, and a sling on the long arm throws. It reached across Eurasia by the 6th century AD. In a 1991 test, a practiced crew fired about four shots a minute.</p><p class="lim">Limit: only as strong, and as steady, as the people pulling, so aim was hard to repeat.</p></div>
    <div><svg viewBox="0 0 160 80" aria-hidden="true"><rect x="10" y="72" width="140" height="6" rx="2" fill="#3b2410"/><path d="M66 72 L80 30 L94 72" fill="none" stroke="#c98b4a" stroke-width="5"/><line x1="22" y1="58" x2="112" y2="12" stroke="#c98b4a" stroke-width="5" stroke-linecap="round"/><line x1="112" y1="12" x2="112" y2="22" stroke="#f6ecdc" stroke-width="2"/><rect x="100" y="22" width="24" height="22" rx="3" fill="#b9b2a6"/><path d="M22 58 L28 70" stroke="#f6ecdc" stroke-width="1.5"/><circle cx="30" cy="70" r="5" fill="#b9b2a6"/></svg>
     <span class="era">Egypt and Syria, by 1187</span><h3>Drop a weight</h3><p>The <b>counterweight trebuchet</b> swaps the crew for a heavy box of weight. The oldest known description and drawing is in a manual written around 1187 for Saladin, who ruled Egypt and Syria. Nobody knows for sure where it was invented. It was in use in England by 1217, and Persian engineers built them for the Mongols at the siege of Xiangyang, China, around 1272.</p><p class="lim">Trade-off: winching a heavy weight back up takes time between shots.</p></div>
@@ -441,7 +454,7 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
  <div class="wrap">
   <h2>Two ways to describe the same arc</h2>
   <p>The basic method splits the throw into an up-part and a forward-part and uses formulas. The calculus method starts from one fact, the pull of gravity, and builds everything else from it. Both give the same answers.</p>
-  <table class="stack">
+  <div class="scroll"><table class="stack">
    <thead><tr><th>Question</th><th>Basic method</th><th>Calculus method</th></tr></thead>
    <tbody>
     <tr><th>Splitting the speed</th><td>The speed is the slant of a right triangle; check the split with Pythagoras.<span class="f">forward² + up² = speed²</span></td><td>The same check, as the length of the velocity vector.<span class="f">|v| = √(vx² + vy²)</span></td></tr>
@@ -454,7 +467,7 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
     <tr><th>Stored energy</th><td>Pull back farther, it throws farther.</td><td>Work is the integral of force over the stretch.<span class="f">E = ∫kx dx = ½kx²</span></td></tr>
     <tr><th>With air drag</th><td>No formula; say “a bit shorter and steeper.”</td><td>A differential equation, solved step by step.<span class="f">m·dv/dt = −mg − c·|v|·v</span></td></tr>
    </tbody>
-  </table>
+  </table></div>
   <div class="take">
    <div><h3>Basic method: good for</h3><p>Building, guessing and testing. Kids can measure every quantity with a ruler, a protractor and a stopwatch.</p></div>
    <div><h3>Calculus method: good for</h3><p>Showing <i>why</i> the formulas are true, finding “best” values with derivatives, and handling drag where no formula exists.</p></div>
@@ -495,7 +508,7 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
  <div class="wrap">
   <div class="kit">
    <h2>Build the craft-stick catapult</h2>
-   <svg viewBox="0 0 320 160" role="img" aria-label="Finished craft-stick catapult: two sticks tied tight at the left, a stick block wedged between them as the fulcrum, a bottle cap on the top stick, and a dashed line showing the top stick bent down when pressed"><rect x="0" y="138" width="320" height="22" fill="var(--grass)"/><rect x="24" y="128" width="256" height="10" rx="3" fill="var(--wood)"/><rect x="96" y="104" width="34" height="24" rx="3" fill="var(--wood2)"/><path d="M34 126 L113 104 Q200 110 272 120" fill="none" stroke="var(--wood)" stroke-width="3" stroke-dasharray="5 5" opacity=".8"/><line x1="34" y1="126" x2="280" y2="60" stroke="var(--wood)" stroke-width="10" stroke-linecap="round"/><rect x="26" y="116" width="14" height="22" rx="3" fill="var(--hot)"/><rect x="262" y="48" width="26" height="12" rx="3" fill="var(--up)"/><text x="20" y="154" font-size="12" font-weight="700" fill="#fff">tied tight</text><text x="113" y="154" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">fulcrum</text><text x="272" y="154" font-size="12" font-weight="700" fill="#fff" text-anchor="end">pressed: it bends</text><text x="250" y="40" font-size="12" fill="currentColor">cap</text></svg>
+   <svg viewBox="0 100 320 164" role="img" aria-label="Finished craft-stick catapult: two sticks tied tight at the right by a rubber band wrapped around both, a stick block wedged between them as the fulcrum and held by a rubber band in an X, a bottle cap on the raised left end of the top stick, a dashed line showing the top stick bent down when pressed, and an arrow showing the pom-pom flying up and over the tied end"><rect x="0" y="242" width="320" height="22" fill="var(--grass)"/><rect x="24" y="230" width="190" height="12" rx="3" fill="var(--wood)"/><path d="M138 230 V195.5 L160 208.2 V230Z" fill="var(--wood2)"/><path d="M160 203 Q128 184.4 46 212" fill="none" stroke="var(--wood)" stroke-width="3" stroke-dasharray="5 5"/><line x1="200" y1="226" x2="52.8" y2="141" stroke="var(--wood)" stroke-width="9" stroke-linecap="round"/><path d="M195 243 L197 216 M200 243 L202 216 M205 243 L207 216" stroke="#7d1711" stroke-width="5" stroke-linecap="round"/><path d="M195 243 L197 216 M200 243 L202 216 M205 243 L207 216" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M135 192 L163 238 M163 202 L135 238" stroke="#7d1711" stroke-width="4" stroke-linecap="round"/><path d="M135 192 L163 238 M163 202 L135 238" stroke="var(--hot)" stroke-width="2.6" stroke-linecap="round"/><rect x="-12" y="-15" width="24" height="10" rx="3" transform="translate(52.8 141) rotate(30)" fill="var(--up)"/><path d="M66 126 L76 109" stroke="var(--hot)" stroke-width="3"/><path d="M71 109 L80 102 L81 114Z" fill="var(--hot)"/><g font-size="12" font-weight="700"><text x="200" y="257" fill="#fff" text-anchor="middle">tied tight</text><text x="140" y="257" fill="#fff" text-anchor="middle">fulcrum</text><text x="12" y="257" fill="#fff">pressed: it bends</text><text x="38" y="128" fill="currentColor" text-anchor="end">cap</text><text x="88" y="114" fill="var(--hot)">flies up and over the tied end</text></g></svg>
    <p><b>Each kit:</b> 9 craft sticks, 4–5 rubber bands, a plastic bottle cap, glue dot or tape, and pom-poms or cotton balls to launch.</p>
    <p class="safe">Launch soft things only, never toward faces. Safety glasses are a good habit.</p>
   </div>
@@ -506,7 +519,7 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
     <li><b>Join:</b> pry the 2 arm sticks apart and slide the block between them, crosswise, near the hinge.</li>
     <li><b>Lock:</b> wrap a rubber band in an X where the block and the arm cross.</li>
     <li><b>Bucket:</b> stick the bottle cap to the free end of the top stick.</li>
-    <li><b>Launch:</b> load a pom-pom, press the cap down, let go. The top stick bends over the block, then springs straight.</li>
+    <li><b>Launch:</b> load a pom-pom, press the cap down, let go. The top stick bends over the block, then springs straight. The pom-pom flies up and over the tied end, so aim that end at your target.</li>
    </ol>
    <p>Point out both machines: the <b>block</b> is the lever's fulcrum, and the <b>bent top stick</b> is the spring that stores the energy. The tight band only holds the end still.</p>
   </div>
@@ -527,55 +540,61 @@ const stage=$('stage'),ang=$('ang'),spd=$('spd');
 let anim=null,t0=0;
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let mode='ready',flyp=0,phi=210,K={};
+// Distance, height and time are measured from the release point back down to that same level, as in the formulas in #math.
+const TSC=250; // ms of animation per second of flight
 function geom(){
  const W=stage.clientWidth||600,H=stage.clientHeight||300,ground=H-28,L=Math.min(110,Math.max(56,W*.15)),Ls=L*.34;
- const bx=L*.9+24,by=ground-Math.max(L*.5+8,Ls+48),s=Math.min((W-bx-30)/100,(ground-40)/60);
+ const bx=L*.9+24,by=ground-Math.max(L*.5+8,Ls+48),s=Math.min((W-bx-30)/100,(by-14)/48);
  const a=ang.value*Math.PI/180,v=+spd.value,rel=+ang.value+90,rr=rel*Math.PI/180;
- const rx=bx+L*Math.cos(rr),ry=by-L*Math.sin(rr),h=(ground-ry)/s,vx=v*Math.cos(a),vy=v*Math.sin(a);
- const T=(vy+Math.sqrt(vy*vy+2*g*h))/g;
- return{W,H,ground,L,Ls,bx,by,s,a,v,rel,rx,ry,h,vx,vy,T,R:vx*T,Hp:h+vy*vy/(2*g),tp:vy/g};
+ const rx=bx+L*Math.cos(rr),ry=by-L*Math.sin(rr),vx=v*Math.cos(a),vy=v*Math.sin(a),T=2*vy/g;
+ return{W,H,ground,L,Ls,bx,by,s,a,v,rel,rx,ry,vx,vy,T,R:vx*T,Hp:vy*vy/(2*g),tp:vy/g,Tg:(vy+Math.sqrt(vy*vy+2*g*(ground-7-ry)/s))/g};
 }
 function calc(){const k=geom();return{T:k.T,R:k.R,H:k.Hp}}
+// A swinging arm that settles to rest: starts off by A, moving at rate w0 per ms
+const settleTo=(A,w0,t,k,w)=>Math.exp(-k*t)*(A*Math.cos(w*t)+(w0+k*A)/w*Math.sin(w*t));
 function draw(){
- const k=geom();K=k;const{W,H,ground,L,Ls,bx,by,s,rx,ry,vx,vy,T}=k;
+ const k=geom();K=k;const{W,H,ground,L,Ls,bx,by,s,rx,ry,vx,vy,T,Tg}=k;
  const pos=t=>[rx+vx*t*s,ry-(vy*t-.5*g*t*t)*s];
- const pts=[];for(let i=0;i<=60;i++)pts.push(pos(T*i/60));
- const P=q=>q.map(n=>n.toFixed(1)).join(',');
- const ph=(mode==='ready'?210:phi)*Math.PI/180;
+ const path=(t0,t1)=>{const p=[];for(let i=0;i<=60;i++)p.push(pos(t0+(t1-t0)*i/60).map(n=>n.toFixed(1)).join(','));return p.join(' ')};
+ const deg=mode==='ready'?210:phi,ph=deg*Math.PI/180,ink=css('--ink'),hot=css('--hot'),up=css('--up');
  const tx=bx+L*Math.cos(ph),ty=by-L*Math.sin(ph),sx=bx-Ls*Math.cos(ph),sy=by+Ls*Math.sin(ph);
- let st=[tx,ty];if(mode==='fly')st=pos(T*flyp);if(mode==='done')st=pts[60];
- const shown=mode==='fly'?pts.slice(0,Math.max(1,Math.round(60*flyp))+1):mode==='done'?pts:[];
+ const now=mode==='done'?Tg:mode==='fly'?Tg*flyp:0,st=mode==='ready'||mode==='swing'?[tx,ty]:pos(now);
  const ticks=[];for(let m=10;rx+m*s<W-10;m+=10)ticks.push(m);
- const pk=pos(k.tp);
+ const pk=pos(k.tp),ex=rx+k.R*s,halo=`stroke="${css('--sky2')}" stroke-width="3" paint-order="stroke"`;
  stage.setAttribute('viewBox',`0 0 ${W} ${H}`);
  stage.innerHTML=`
- <ellipse cx="${W*.78}" cy="${H*.22}" rx="${W*.09}" ry="${H*.05}" fill="#fff" opacity=".7"/>
- <ellipse cx="${W*.55}" cy="${H*.12}" rx="${W*.06}" ry="${H*.035}" fill="#fff" opacity=".55"/>
+ <ellipse cx="${W*.78}" cy="${H*.22}" rx="${W*.09}" ry="${H*.05}" fill="#fff" opacity=".35"/>
+ <ellipse cx="${W*.55}" cy="${H*.12}" rx="${W*.06}" ry="${H*.035}" fill="#fff" opacity=".3"/>
  <path d="M0 ${ground-14} Q${W*.3} ${ground-34} ${W*.6} ${ground-12} T${W} ${ground-18} V${H} H0Z" fill="${css('--grass')}" opacity=".55"/>
  <rect x="0" y="${ground}" width="${W}" height="${H-ground}" fill="${css('--grass')}"/>
- ${ticks.map(m=>`<line x1="${rx+m*s}" x2="${rx+m*s}" y1="${ground}" y2="${ground+6}" stroke="#0006"/>${m%20?'':`<text x="${rx+m*s}" y="${ground+20}" font-size="13" text-anchor="middle" fill="#fff">${m} m</text>`}`).join('')}
- <polyline points="${pts.map(P).join(' ')}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 6" opacity="${mode==='done'?0:.75}"/>
- ${shown.length?`<polyline points="${shown.map(P).join(' ')}" fill="none" stroke="${css('--hot')}" stroke-width="3.5" stroke-linecap="round"/>`:''}
- ${mode==='done'?`<line x1="${pk[0]}" x2="${pk[0]}" y1="${ground}" y2="${pk[1]}" stroke="${css('--up')}" stroke-width="2" stroke-dasharray="3 4"/><text x="${pk[0]+6}" y="${pk[1]-8}" font-size="14" font-weight="700" fill="${css('--up')}">peak ${k.Hp.toFixed(1)} m</text>`:''}
- ${mode==='ready'?`<line x1="${rx}" y1="${ry}" x2="${rx+34*Math.cos(k.a)}" y2="${ry-34*Math.sin(k.a)}" stroke="${css('--hot')}" stroke-width="3"/><circle cx="${rx}" cy="${ry}" r="3" fill="${css('--hot')}"/><text x="${rx+38*Math.cos(k.a)+4}" y="${ry-38*Math.sin(k.a)}" font-size="14" font-weight="700" fill="${css('--hot')}">${ang.value}°</text><text x="${rx+6}" y="${ry+18}" font-size="12" font-weight="700" fill="#fff">release</text>`:''}
+ <line x1="${rx}" x2="${W}" y1="${ry}" y2="${ry}" stroke="${ink}" stroke-width="1" opacity=".45"/>
+ ${ticks.map(m=>`<line x1="${rx+m*s}" x2="${rx+m*s}" y1="${ry-4}" y2="${ry+4}" stroke="${ink}" opacity=".6"/>${m%20||rx+m*s<bx+L*.75?'':`<text x="${rx+m*s}" y="${ry+18}" font-size="13" text-anchor="middle" fill="${ink}">${m} m</text>`}`).join('')}
+ <polyline points="${path(0,Tg)}" fill="none" stroke="${ink}" stroke-width="2" stroke-dasharray="4 6" opacity=".45"/>
+ ${now>0?`<polyline points="${path(0,Math.min(now,T))}" fill="none" stroke="${hot}" stroke-width="3.5" stroke-linecap="round"/>`:''}
+ ${now>T?`<polyline points="${path(T,now)}" fill="none" stroke="${hot}" stroke-width="2.5" opacity=".45"/>`:''}
+ ${now>=k.tp&&now>0?`<line x1="${pk[0]}" x2="${pk[0]}" y1="${ry}" y2="${pk[1]}" stroke="${up}" stroke-width="2" stroke-dasharray="3 4"/><text x="${Math.max(pk[0],40)}" y="${Math.max(13,pk[1]-9)}" font-size="14" font-weight="700" text-anchor="middle" fill="${up}" ${halo}>peak ${k.Hp.toFixed(1)} m</text>`:''}
+ ${now>=T&&now>0?`<circle cx="${ex}" cy="${ry}" r="5" fill="${hot}"/><text x="${Math.min(ex+9,W-54)}" y="${ry-9}" font-size="14" font-weight="700" fill="${hot}" ${halo}>${k.R.toFixed(1)} m</text>`:''}
  <path d="M${bx-30} ${ground} L${bx} ${by} L${bx+30} ${ground}" fill="none" stroke="${css('--wood')}" stroke-width="7" stroke-linejoin="round"/>
  <rect x="${bx-38}" y="${ground-6}" width="76" height="8" rx="2" fill="${css('--wood2')}"/>
  <line x1="${sx}" y1="${sy}" x2="${tx}" y2="${ty}" stroke="${css('--wood2')}" stroke-width="6" stroke-linecap="round"/>
- <line x1="${sx}" y1="${sy}" x2="${sx}" y2="${sy+8}" stroke="#222" stroke-width="2"/>
+ <line x1="${sx}" y1="${sy}" x2="${sx}" y2="${sy+8}" stroke="${ink}" stroke-width="2"/>
  <rect x="${sx-13}" y="${sy+8}" width="26" height="22" rx="3" fill="${css('--stone')}" stroke="#0005"/>
- <circle cx="${bx}" cy="${by}" r="4" fill="#222"/>
+ <circle cx="${bx}" cy="${by}" r="4" fill="${ink}"/>
+ ${mode==='ready'?`<path d="M${tx} ${ty} A${L} ${L} 0 0 1 ${rx} ${ry}" fill="none" stroke="${up}" stroke-width="2" stroke-dasharray="3 5"/><line x1="${rx}" y1="${ry}" x2="${rx+34*Math.cos(k.a)}" y2="${ry-34*Math.sin(k.a)}" stroke="${hot}" stroke-width="3"/><circle cx="${rx}" cy="${ry}" r="4" fill="${hot}"/><text x="${rx+38*Math.cos(k.a)+4}" y="${ry-38*Math.sin(k.a)-4}" font-size="14" font-weight="700" fill="${hot}" ${halo}>${ang.value}°</text><text x="${rx+8}" y="${ry+17}" font-size="13" font-weight="700" fill="${ink}">release</text>`:''}
  <circle cx="${st[0]}" cy="${st[1]}" r="7" fill="${css('--stone')}" stroke="#0006"/>
- ${(()=>{const d=(mode==='ready'?210:phi)-90,pts=[];for(let i=0;i<=10;i++){const a=(d+90+18*i)*Math.PI/180;pts.push((tx+10*Math.cos(a)).toFixed(1)+','+(ty-10*Math.sin(a)).toFixed(1))}return `<polyline points="${pts.join(' ')}" fill="none" stroke="${css('--wood2')}" stroke-width="3.5" stroke-linecap="round"/>`})()}`;
+ ${(()=>{const pts=[];for(let i=0;i<=10;i++){const a=(deg+18*i)*Math.PI/180;pts.push((tx+10*Math.cos(a)).toFixed(1)+','+(ty-10*Math.sin(a)).toFixed(1))}return `<polyline points="${pts.join(' ')}" fill="none" stroke="${css('--wood2')}" stroke-width="3.5" stroke-linecap="round"/>`})()}`;
 }
 function update(){const c=calc();$('angv').textContent=ang.value+'°';$('spdv').textContent=spd.value+' m/s';$('rR').textContent=c.R.toFixed(1)+' m';$('rH').textContent=c.H.toFixed(1)+' m';$('rT').textContent=c.T.toFixed(1)+' s';cancelAnimationFrame(anim);mode='ready';draw()}
 function fire(){
- cancelAnimationFrame(anim);const rel=+ang.value+90,end=rel-60;
- if(matchMedia('(prefers-reduced-motion:reduce)').matches){mode='done';phi=end;draw();return}
- const sw=650,fl=Math.max(900,K.T*380||900);t0=performance.now();mode='swing';
- const step=n=>{const e=n-t0;
-  if(e<sw){const p=e/sw;phi=210-(210-rel)*p*p;mode='swing'}
-  else{const q=Math.min(1,(e-sw)/fl),f=Math.min(1,(e-sw)/450);phi=rel-60*(1-(1-f)**2);mode=q<1?'fly':'done';flyp=q}
-  draw();if(mode!=='done')anim=requestAnimationFrame(step)};
+ cancelAnimationFrame(anim);const k=geom(),rel=k.rel,R=Math.PI/180;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){mode='done';phi=90;draw();return}
+ // The tip reaches exactly the stone's launch speed at release, so the stone leaves without a jump
+ const u=k.v*k.s/TSC,d=(210-rel)*R*k.L,sw=Math.min(1500,Math.max(500,2*d/u)),n=u*sw/d,fl=k.Tg*TSC,all=Math.max(fl,2400);
+ t0=performance.now();mode='swing';
+ const step=now=>{const e=Math.max(0,now-t0);
+  if(e<sw){phi=210-(210-rel)*(e/sw)**n;mode='swing'}
+  else{const q=e-sw;phi=90+settleTo((rel-90)*R,-u/k.L,q,.0025,.007)/R;flyp=Math.min(1,q/fl);mode=flyp<1?'fly':'done'}
+  draw();if(e<sw+all)anim=requestAnimationFrame(step)};
  anim=requestAnimationFrame(step)}
 ang.addEventListener('input',update);spd.addEventListener('input',update);$('fire').addEventListener('click',fire);
 const ro=new ResizeObserver(()=>draw());ro.observe(stage);
@@ -590,14 +609,14 @@ function drawStick(){
  <line x1="${ox}" y1="${oy}" x2="${tx}" y2="${ty}" stroke="${css('--wood')}" stroke-width="10" stroke-linecap="round"/>
  <circle cx="${tx}" cy="${ty}" r="7" fill="${css('--stone')}" stroke="#0006"/>
  <path d="M${ox+40} ${oy} A40 40 0 0 0 ${ox+40*co} ${oy-40*s}" fill="none" stroke="currentColor" stroke-width="2"/>
- <text x="${ox+46}" y="${oy-10}" font-size="15" font-weight="700" fill="currentColor">${d}°</text>
- <text x="${Math.min(tx+8,250)}" y="${(oy+ty)/2}" font-size="15" font-weight="700" fill="${css('--up')}">sin</text>
+ <text x="${d<25?ox+70*co-24*s:ox+46}" y="${d<25?oy-70*s-16:oy-10}" font-size="15" font-weight="700" fill="currentColor">${d}°</text>
+ <text x="${tx+10}" y="${Math.min(oy-4,(oy+ty)/2+5)}" font-size="15" font-weight="700" fill="${css('--up')}">sin</text>
  <text x="${(ox+tx)/2-12}" y="${oy+22}" font-size="15" font-weight="700" fill="#fff">cos</text>`;
 }
 tilt.addEventListener('input',drawStick);
 
 const lv=$('lever'),fp=$('fp'),cn=$('cn');let th=0,la=null;
-const LOAD=10,GROUND=60;
+const LOAD=10,GROUND=30;
 function geo(){const f=fp.value/60,x1=40,x2=560,fx=x1+(x2-x1)*f;return{fx,ea:fx-x1,lo:x2-fx}}
 function limits(){const{ea,lo}=geo();return{R:Math.asin(Math.min(1,GROUND/lo))*180/Math.PI,L:-Math.asin(Math.min(1,GROUND/ea))*180/Math.PI}}
 function target(){const{ea,lo}=geo(),tl=cn.value*ea,tr=LOAD*lo,lim=limits();if(Math.abs(tl-tr)<=0.03*Math.max(tl,tr,1))return 0;return tr>tl?lim.R:lim.L}
@@ -628,7 +647,7 @@ function drawLever(){
  $('zone').textContent=cmL>cmE?`Speed zone: the load arm is ${kk}× longer, so the far end moves ${kk}× as far and as fast as your end, and you need ${kk}× the force. This is how a catapult arm is set up.`:cmE>cmL?`Force zone: your arm is ${kk}× longer, so you need only 1/${kk} of the force, but the load moves just 1/${kk} as far. Crowbar territory.`:'Even arms (1 : 1): you need as many coins as the load, and both ends move the same distance.';
  $('zone').style.color=ratio>1.15?css('--hot'):css('--up');
  const nx=-Math.sin(r),ny=Math.cos(r);
- lv.innerHTML=`<rect x="0" y="${y+GROUND}" width="600" height="70" fill="${css('--grass')}"/>
+ lv.innerHTML=`<rect x="0" y="${y+GROUND}" width="600" height="72" fill="${css('--grass')}"/>
  <polyline points="${path(-ea,lim.L,lim.R)}" fill="none" stroke="${css('--up')}" stroke-width="3" stroke-dasharray="5 5" opacity=".7"/>
  <polyline points="${path(lo,lim.L,lim.R)}" fill="none" stroke="${css('--hot')}" stroke-width="3" stroke-dasharray="5 5" opacity=".7"/>
  <path d="M${fx} ${y+4} L${fx-22} ${y+GROUND} H${fx+22}Z" fill="${css('--wood2')}"/>
@@ -650,128 +669,188 @@ function settle(){
  const st=n=>{let p=(n-s)/dur;if(to===0){p=Math.min(1,p);th=from+(to-from)*(1-(1-p)**3)}else if(p<1){th=from+(to-from)*p*p}else{const q=(n-s-dur)/260;th=q<1?to-(to-from)*0.06*Math.sin(Math.PI*q):to;p=q}drawLever();if(p<1)la=requestAnimationFrame(st)};la=requestAnimationFrame(st)}
 fp.addEventListener('input',settle);cn.addEventListener('input',settle);th=target();
 
-const esk=$('esk');let es=0;
+const esk=$('esk');let es=0,EQ=0,eRun=0;
+// EQ is the moment in the throw: 0 pressed, 1 let go, then 1 + u, where u = 1 is the top of the arc
+const EAT=[0,1.1,2,3.38],EMS=1000,ESN=650;
 const ST=[
  {v:[100,0,0,0],c:'All the energy sits in the bent stick, as stored (potential) energy. Nothing moves yet.'},
- {v:[0,80,5,15],c:'The stick snaps straight. Most of its energy becomes motion (kinetic). Some is lost to wobble, sound and a little heat.'},
- {v:[0,40,45,15],c:'Climbing traded motion for height. The stone still keeps its forward speed, so motion never reaches zero.'},
+ {v:[0,80,5,15],c:'The stick snaps straight and the stone leaves up and over the tied end. Most of the energy is now motion (kinetic). Some is lost to wobble, sound and a little heat.'},
+ {v:[0,20,65,15],c:'Climbing traded motion for height. The stone still keeps its forward speed, so motion never reaches zero.'},
  {v:[0,85,0,15],c:'Falling turns height back into motion. Then the landing turns it into a thump, sound and heat.'}];
 function drawEnergy(){
  const s=ST[es];s.v.forEach((n,i)=>{$('e'+i).style.width=n+'%';$('v'+i).textContent=n});$('ecap').textContent=s.c;
  ST.forEach((_,i)=>$('st'+i).setAttribute('aria-pressed',i===es));
- const arm=es===0?'M34 136 L112 116 Q186 116 244 130':'M34 136 L112 116 L248 80';
- const cap=es===0?[244,130]:[248,80],ball=[[244,122],[262,66],[380,45],[498,150]][es];
- esk.innerHTML=`<rect x="0" y="152" width="520" height="18" fill="${css('--grass')}"/>
- ${es>0?`<path d="M250 76 Q386 -24 500 152" fill="none" stroke="${css('--hot')}" stroke-width="2.5" stroke-dasharray="6 6"/>`:''}
- <rect x="24" y="140" width="236" height="10" rx="3" fill="${css('--wood')}"/>
- <rect x="96" y="116" width="32" height="24" rx="3" fill="${css('--wood2')}"/>
- <path d="${arm}" fill="none" stroke="${css('--wood')}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
- <rect x="26" y="128" width="14" height="22" rx="3" fill="${css('--hot')}"/>
- <rect x="${cap[0]-12}" y="${cap[1]-10}" width="24" height="10" rx="3" fill="${css('--up')}"/>
+ const b=Math.min(1,EQ),u=Math.max(0,EQ-1),R=Math.PI/180;
+ // the cap end follows a curve that finishes heading 60° up, the way the stone leaves
+ const q=(p0,p1,p2)=>(1-b)*(1-b)*p0+2*b*(1-b)*p1+b*b*p2,tx=q(46,30,52.8),ty=q(212,180,141);
+ const r=Math.atan2(184.4-ty,128-tx),nx=Math.sin(r),ny=-Math.cos(r);
+ const at=u=>[63.8+115.5*u,122-200*u+100*u*u],ball=u>0?at(u):[tx+22*nx,ty+22*ny];
+ const arc=(a,c)=>{const p=[];for(let i=0;i<=40;i++)p.push(at(a+(c-a)*i/40).map(n=>n.toFixed(1)).join(','));return p.join(' ')};
+ const hot=css('--hot'),up=css('--up');
+ esk.innerHTML=`<rect x="0" y="242" width="400" height="18" fill="${css('--grass')}"/>
+ ${b===1?`<polyline points="${arc(0,2.456)}" fill="none" stroke="${hot}" stroke-width="2" stroke-dasharray="5 6" opacity=".6"/>`:''}
+ ${u>0?`<polyline points="${arc(0,u)}" fill="none" stroke="${hot}" stroke-width="3"/>`:''}
+ <rect x="24" y="230" width="190" height="12" rx="3" fill="${css('--wood')}"/>
+ <path d="M138 230 V195.5 L160 208.2 V230Z" fill="${css('--wood2')}"/>
+ <path d="M200 226 L160 203 Q128 184.4 ${tx} ${ty}" fill="none" stroke="${css('--wood')}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M195 243 L197 216 M200 243 L202 216 M205 243 L207 216" stroke="#7d1711" stroke-width="5" stroke-linecap="round"/><path d="M195 243 L197 216 M200 243 L202 216 M205 243 L207 216" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M135 192 L163 238 M163 202 L135 238" stroke="#7d1711" stroke-width="4" stroke-linecap="round"/><path d="M135 192 L163 238 M163 202 L135 238" stroke="var(--hot)" stroke-width="2.6" stroke-linecap="round"/>
+ <rect x="-12" y="-15" width="24" height="10" rx="3" transform="translate(${tx} ${ty}) rotate(${r/R})" fill="${up}"/>
  <circle cx="${ball[0]}" cy="${ball[1]}" r="8" fill="${css('--stone')}" stroke="#0006"/>
- ${es===0?`<path d="M244 82 V106" stroke="${css('--up')}" stroke-width="4"/><path d="M238 100 L244 112 L250 100Z" fill="${css('--up')}"/><text x="244" y="76" font-size="14" font-weight="700" text-anchor="middle" fill="${css('--up')}">press</text>`:''}
- <text x="112" y="108" font-size="13" text-anchor="middle" fill="currentColor">fulcrum</text>
- <text x="30" y="122" font-size="13" fill="currentColor">fixed</text>`;
+ ${EQ===0?`<path d="M39 140 V166" stroke="${up}" stroke-width="4"/><path d="M32 162 L39 176 L46 162Z" fill="${up}"/><text x="39" y="132" font-size="14" font-weight="700" text-anchor="middle" fill="${up}">press</text>`:''}
+ <text x="149" y="256" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">fulcrum</text>
+ <text x="214" y="222" font-size="13" fill="currentColor">tied end</text>`;
 }
-ST.forEach((_,i)=>$('st'+i).addEventListener('click',()=>{es=i;drawEnergy()}));
-
+function ePlay(to){
+ const id=++eRun,end=EAT[to];let from=EQ;
+ if(RM()||to===0){es=to;EQ=end;drawEnergy();return}
+ if(end<=from)from=EQ=0;
+ // time along the throw: the snap speeds up, then the flight runs at a steady rate
+ const T=q=>q<=1?ESN*Math.sqrt(q):ESN+(q-1)*EMS,Q=t=>t<=ESN?(t/ESN)**2:1+(t-ESN)/EMS,a=T(from),s0=performance.now();
+ const st=n=>{if(id!==eRun)return;const t=a+Math.max(0,n-s0);EQ=t>=T(end)?end:Q(t);
+  es=EQ<1?0:EQ<1.5?1:EQ<2.7?2:3;if(EQ===end)es=to;drawEnergy();if(EQ<end)requestAnimationFrame(st)};
+ requestAnimationFrame(st)}
+ST.forEach((_,i)=>$('st'+i).addEventListener('click',()=>ePlay(i)));
+$('eplay').addEventListener('click',()=>{EQ=0;ePlay(3)});
 
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function tween(d,f,done){const s0=performance.now();const st=n=>{const p=Math.max(0,Math.min(1,(n-s0)/d));f(p);if(p<1)requestAnimationFrame(st);else if(done)done()};requestAnimationFrame(st)}
+// Rubber-band levers. s = 1 stretched (long end held down), 0 band relaxed. A band is a loop: long and thin when stretched, short and fat when not.
+function bandLoop(x1,y1,x2,y2,s){
+ const D=Math.hypot(x2-x1,y2-y1),a=Math.atan2(y2-y1,x2-x1)*180/Math.PI-90,w=3+5*(1-s);
+ return `<g transform="translate(${x1} ${y1}) rotate(${a})"><path d="M-3 0 C${-w} ${D*.3} ${-w} ${D*.7} -3 ${D} A3 3 0 0 0 3 ${D} C${w} ${D*.7} ${w} ${D*.3} 3 0 A3 3 0 0 0 -3 0Z" fill="none" stroke="${css('--hot')}" stroke-width="${1.7+2*(1-s)}"/></g>`}
+const BND=[1,2,3].map(n=>({n,s:1,u:0,busy:false}));
+function drawBand(b){
+ const R=Math.PI/180,th=(45-67*b.s)*R,px=110,py=50,LL=62,LS=24,c=Math.cos(th),q=Math.sin(th),up=css('--up'),hot=css('--hot'),ink=css('--ink'),wood2=css('--wood2');
+ const tx=px-LL*c,ty=py-LL*q,ex=px+LS*c,ey=py+LS*q,B=b.n===2,held=b.s===1;
+ const bx=tx+11*q,by=ty-11*c,ball=b.u>0?[bx+40*b.u,by-40*b.u+20*b.u*b.u]:[bx,by];
+ const tl=(x,y,s,f,a='middle')=>`<text x="${x}" y="${y}" font-size="11" font-weight="700" text-anchor="${a}" fill="${f}">${s}</text>`;
+ $('bnd'+b.n).innerHTML=`<rect x="4" y="80" width="152" height="6" rx="2" fill="${wood2}"/>
+ <path d="M${px} ${py} L${px-9} 80 H${px+9}Z" fill="${ink}"/>
+ <line x1="${tx}" y1="${ty}" x2="${ex}" y2="${ey}" stroke="${css('--wood')}" stroke-width="6" stroke-linecap="round"/>
+ <circle cx="${px}" cy="${py}" r="2.5" fill="${css('--stone')}"/>
+ ${bandLoop(ex,ey,134,79,b.s)}<circle cx="${ex}" cy="${ey}" r="2.6" fill="${ink}"/><circle cx="134" cy="79" r="2.6" fill="${ink}"/>
+ ${B?`<path d="M-11 -17 L-8 -3 H8 L11 -17" transform="translate(${tx} ${ty}) rotate(${th/R})" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>${ball[0]<175?`<circle cx="${ball[0]}" cy="${ball[1]}" r="6" fill="${css('--stone')}" stroke="${ink}"/>`:''}`:''}
+ ${held?(B?tl(tx,ty-26,'bucket',ink):`<path d="M${tx} ${ty-34} V${ty-16}" stroke="${up}" stroke-width="3"/><path d="M${tx-6} ${ty-17} L${tx} ${ty-7} L${tx+6} ${ty-17}Z" fill="${up}"/>${tl(tx,ty-39,'held down',up)}`):''}
+ ${b.s>.7?tl(128,26,'stretched',hot):b.s<.1?tl(126,24,'snaps back',hot):''}`;
+}
+function bandGo(b){
+ if(b.busy)return;const bt=$(`bnd${b.n}go`);
+ if(RM()){b.s=b.s?0:1;b.u=b.s?0:9;drawBand(b);bt.textContent=b.s?'Let go':'Stretch it';return}
+ b.busy=true;bt.disabled=true;
+ const T=420,v=2*67*Math.PI/180*62/T; // tip speed when the band goes slack; the stone keeps it
+ tween(T,p=>{b.s=1-p*p;drawBand(b)},()=>{const D=1700;
+  tween(D,p=>{const e=p*D;b.u=e*v*Math.SQRT1_2/40;b.s=.05*Math.exp(-e/250)*Math.sin(e/45)**2;drawBand(b)},()=>{b.u=B2(b)?9:0;
+   tween(1100,p=>{b.s=p*p*(3-2*p);drawBand(b)},()=>{b.s=1;b.u=0;drawBand(b);b.busy=false;bt.disabled=false})})})}
+const B2=b=>b.n===2;
+BND.forEach(b=>$(`bnd${b.n}go`).addEventListener('click',()=>bandGo(b)));
 const tsv=$('tsv'),osv=$('osv');
 function lbl(x,y,t,a='middle',c){return `<text x="${x}" y="${y}" font-size="12" font-weight="700" text-anchor="${a}" fill="${c||'currentColor'}">${t}</text>`}
-let TW=0,TB=null,TCR=0,Tbusy=false;
+let TW=0,TB=null,TK=null,TCR=0,Tbusy=false;
+const THS=72,TREST=200,TPULL=83; // half the string's length, string at rest, how far it is drawn
+// How far the arms must bend for a string of fixed length to reach the nock
+function bowBend(pull){let a=0,b=1.2;for(let i=0;i<30;i++){const w=(a+b)/2,dy=THS-26*w,reach=28*w+Math.sqrt(Math.max(0,THS*THS-dy*dy));if(reach<pull)a=w;else b=w}return pull<=0?0:(a+b)/2}
 function drawTen(){
- const w=TW,y=90,tipX=226-34*w,tipDy=70-4*w,nock=226-150*w,ink=css('--ink'),wood=css('--wood'),wood2=css('--wood2'),hot=css('--hot'),up=css('--up');
- const bx=TB===null?nock:TB;
- const arm=sg=>`<path d="M212 ${y+sg*12} Q${216-30*w} ${y+sg*44} ${tipX} ${y+sg*tipDy}" fill="none" stroke="${wood}" stroke-width="9" stroke-linecap="round"/>`;
+ const y=90,nock=TREST-TPULL*TW,w=bowBend(TPULL*TW),tipX=TREST-28*w,tipDy=THS-26*w,ink=css('--ink'),wood=css('--wood'),wood2=css('--wood2'),hot=css('--hot'),up=css('--up');
+ const bx=TB===null?nock:TB,kx=TK===null?nock:TK;
+ const arm=sg=>`<path d="M225 ${y+sg*10} Q${222-8*w} ${y+sg*44} ${tipX} ${y+sg*tipDy}" fill="none" stroke="${wood}" stroke-width="9" stroke-linecap="round"/>`;
  const hx=40+13*Math.cos(TCR),hy=y+13*Math.sin(TCR);
- $('tbar').style.width=(w*w*100)+'%';
- tsv.innerHTML=`<rect x="26" y="${y-6}" width="226" height="12" rx="3" fill="${wood2}"/>
- <rect x="204" y="${y-20}" width="16" height="40" rx="3" fill="${wood2}"/>
+ $('tbar').style.width=(TW*TW*100)+'%';
+ tsv.innerHTML=`<rect x="26" y="${y-6}" width="236" height="12" rx="3" fill="${wood2}"/>
  ${arm(-1)}${arm(1)}
- <path d="M${tipX} ${y-tipDy} L${nock} ${y} L${tipX} ${y+tipDy}" fill="none" stroke="${ink}" stroke-width="1.6"/>
- ${w>0.01?`<line x1="52" y1="${y}" x2="${nock-10}" y2="${y}" stroke="${ink}" stroke-width="1.4" stroke-dasharray="3 3"/>`:''}
+ <rect x="217" y="${y-18}" width="16" height="36" rx="3" fill="${wood2}"/>
+ <line x1="52" y1="${y}" x2="${kx-12}" y2="${y}" stroke="${css('--stone')}" stroke-width="2"/>
  <circle cx="40" cy="${y}" r="12" fill="${css('--stone')}" stroke="${ink}" stroke-width="1.5"/>
  <line x1="40" y1="${y}" x2="${hx}" y2="${hy}" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
- <path d="M${nock-12} ${y-7} h10 l4 7 l-4 7 h-10z" fill="${up}"/>
+ <path id="tstr" d="M${tipX} ${y-tipDy} L${nock} ${y} L${tipX} ${y+tipDy}" fill="none" stroke="${ink}" stroke-width="1.8"/>
+ <path d="M${kx-14} ${y-7} h10 l4 7 l-4 7 h-10z" fill="${up}"/>
  ${bx<330?`<line x1="${bx}" y1="${y}" x2="${bx+62}" y2="${y}" stroke="${hot}" stroke-width="4" stroke-linecap="round"/><path d="M${bx+60} ${y-6} L${bx+74} ${y} L${bx+60} ${y+6}Z" fill="${hot}"/>`:''}
- ${lbl(tipX,y-tipDy-8,'arm bends')}${lbl(40,y+30,'winch')}${lbl(Math.max(nock-26,60),y-14,'trigger','middle',up)}
- ${lbl((tipX+nock)/2-6,y+tipDy/2+18,'bowstring','middle')}${bx<300?lbl(Math.min(bx+34,270),y+18,'bolt','middle',hot):''}`;
+ ${lbl(tipX+8,y-tipDy+2,TW>.05?'arm bends':'arm','start')}${lbl(40,y+30,'winch')}${lbl(kx-4,y-14,'trigger','end',up)}
+ ${lbl((tipX+nock)/2-8,y+tipDy*.83,'bowstring','end')}${bx<240?lbl(bx+58,y+22,'bolt','middle',hot):''}`;
 }
-let OW=0,OS=null,OCR=0,OT=0;
+let OW=0,OS=null,OCR=0,OT=0,OL=false;
+const OPX=150,OPY=136,OLN=96,OSTOP=115,OSW=55; // the arm stops at 115°, still rising, so the stone leaves up and forward
+const oTip=w=>{const p=(OSTOP+OSW*w)*Math.PI/180;return{p,x:OPX+OLN*Math.cos(p),y:OPY-OLN*Math.sin(p)}};
 function drawTor(){
- const w=OW,px=130,py=136,L=96,ph=(75+95*w)*Math.PI/180,tx=px+L*Math.cos(ph),ty=py-L*Math.sin(ph),ink=css('--ink'),wood=css('--wood'),wood2=css('--wood2'),hot=css('--hot'),up=css('--up'),rope='#c9a46a';
- const tw=w*Math.PI*3,hx=24+11*Math.cos(OCR),hy=124+11*Math.sin(OCR);
- $('obar').style.width=(w*w*100)+'%';
- let lines='';for(let k=0;k<4;k++){const a=tw+k*Math.PI/4;lines+=`<line x1="${px-15*Math.cos(a)}" y1="${py-15*Math.sin(a)}" x2="${px+15*Math.cos(a)}" y2="${py+15*Math.sin(a)}" stroke="#7a5a2a" stroke-width="2"/>`}
- let inset='';for(let k=-3;k<8;k++){const x=22+k*10,sl=30*w;inset+=`<line x1="${x}" y1="18" x2="${x+sl}" y2="40" stroke="#7a5a2a" stroke-width="2"/>`}
- const st=OS||[tx+Math.cos(ph-Math.PI/2)*0-4*Math.sin(ph),ty-8];
- osv.innerHTML=`<rect x="10" y="${py+8}" width="280" height="12" rx="3" fill="${wood2}"/>
- <rect x="168" y="76" width="9" height="${py+8-76}" fill="${wood2}"/>
- <rect x="8" y="10" width="104" height="38" rx="6" fill="none" stroke="${ink}" stroke-width="1" stroke-dasharray="3 3"/>
- <rect x="16" y="14" width="6" height="30" fill="${wood2}"/><rect x="92" y="14" width="6" height="30" fill="${wood2}"/>
- <rect x="22" y="18" width="70" height="22" fill="${rope}"/><g clip-path="url(#oclip)">${inset}</g>
- <clipPath id="oclip"><rect x="22" y="18" width="70" height="22"/></clipPath>
- ${lbl(8,62,'rope seen from above','start')}
- ${w>0.01?`<line x1="30" y1="124" x2="${tx}" y2="${ty}" stroke="${ink}" stroke-width="1.4" stroke-dasharray="3 3"/>`:''}
- <line x1="${px}" y1="${py}" x2="${tx}" y2="${ty}" stroke="${wood}" stroke-width="8" stroke-linecap="round"/>
- <path d="M${tx-9} ${ty-2} q9 12 18 0" fill="none" stroke="${ink}" stroke-width="3"/>
- <circle cx="${px}" cy="${py}" r="16" fill="${rope}" stroke="#7a5a2a" stroke-width="2"/>${lines}
- <rect x="150" y="62" width="28" height="14" rx="5" fill="${hot}"/>
- ${OT>0?`<path d="M182 60 l10 -8 M184 69 l12 0 M182 78 l10 8" stroke="${ink}" stroke-width="2"/>`:''}
- <circle cx="24" cy="124" r="11" fill="${css('--stone')}" stroke="${ink}" stroke-width="1.5"/><line x1="24" y1="124" x2="${hx}" y2="${hy}" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
+ const {p:ph,x:tx,y:ty}=oTip(OW),deg=OSTOP+OSW*OW,ink=css('--ink'),wood=css('--wood'),wood2=css('--wood2'),hot=css('--hot'),rope='#c9a46a';
+ const hx=22+11*Math.cos(OCR),hy=126+11*Math.sin(OCR);
+ $('obar').style.width=(Math.max(0,OW)**2*100)+'%';
+ let lines='';for(let k=0;k<4;k++){const a=-ph+k*Math.PI/4;lines+=`<line x1="${OPX-15*Math.cos(a)}" y1="${OPY-15*Math.sin(a)}" x2="${OPX+15*Math.cos(a)}" y2="${OPY+15*Math.sin(a)}" stroke="#7a5a2a" stroke-width="2"/>`}
+ let inset='';for(let k=-4;k<8;k++){const x=204+k*10,sl=4+30*OW;inset+=`<line x1="${x}" y1="96" x2="${x+sl}" y2="118" stroke="#7a5a2a" stroke-width="2"/>`}
+ const st=OS||[tx+9*Math.sin(ph),ty+9*Math.cos(ph)];
+ osv.innerHTML=`<rect x="10" y="${OPY+8}" width="280" height="12" rx="3" fill="${wood2}"/>
+ <rect x="158" y="72" width="9" height="${OPY+8-72}" fill="${wood2}"/><rect x="136" y="69" width="34" height="12" rx="2" fill="${wood2}"/>
+ <rect x="192" y="88" width="98" height="38" rx="6" fill="none" stroke="${ink}" stroke-width="1" stroke-dasharray="3 3"/>
+ <rect x="198" y="92" width="6" height="30" fill="${wood2}"/><rect x="278" y="92" width="6" height="30" fill="${wood2}"/>
+ <clipPath id="oclip"><rect x="204" y="96" width="74" height="22"/></clipPath>
+ <rect x="204" y="96" width="74" height="22" fill="${rope}"/><g clip-path="url(#oclip)">${inset}</g>
+ ${lbl(241,139,'rope from above')}
+ ${OL?`<line x1="22" y1="126" x2="${tx}" y2="${ty}" stroke="${ink}" stroke-width="1.6"/>`:''}
+ <line x1="${OPX}" y1="${OPY}" x2="${tx}" y2="${ty}" stroke="${wood}" stroke-width="8" stroke-linecap="round"/>
+ <path d="M-9 -8 q9 12 18 0" transform="translate(${tx+5*Math.sin(ph)} ${ty+5*Math.cos(ph)}) rotate(${180-deg})" fill="none" stroke="${ink}" stroke-width="3"/>
+ <circle cx="${OPX}" cy="${OPY}" r="16" fill="${rope}" stroke="#7a5a2a" stroke-width="2"/>${lines}
+ <rect x="0" y="-9" width="12" height="18" rx="4" transform="translate(126.5 76) rotate(${90-OSTOP})" fill="${hot}"/>
+ ${OT>0?`<path d="M146 62 l6 -9 M156 64 l10 -7 M136 60 l1 -10" stroke="${ink}" stroke-width="2"/>`:''}
+ <circle cx="22" cy="126" r="11" fill="${css('--stone')}" stroke="${ink}" stroke-width="1.5"/><line x1="22" y1="126" x2="${hx}" y2="${hy}" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
  ${st[0]<320?`<circle cx="${st[0]}" cy="${st[1]}" r="7" fill="${css('--stone')}" stroke="#0006"/>`:''}
- ${lbl(px,174,'twisted rope')}${lbl(200,73,'crossbar','start',hot)}${lbl(26,174,'winch')}`;
+ ${lbl(OPX,174,'twisted rope')}${lbl(175,80,'crossbar','start',hot)}${lbl(26,174,'winch')}`;
 }
-function tGo(){if(Tbusy)return;Tbusy=true;$('tgo').disabled=true;TB=null;const cap=$('tcap');
- const fin=()=>{Tbusy=false;$('tgo').disabled=false};
- if(RM()){TW=0;TB=400;drawTen();cap.textContent='Released: the arms sprang straight and the bolt flew.';fin();return}
+function tGo(){if(Tbusy)return;Tbusy=true;$('tgo').disabled=true;TB=null;TK=null;const cap=$('tcap');
+ const fin=()=>{Tbusy=false;$('tgo').disabled=false},back=TREST-TPULL,snap=550;
+ if(RM()){TW=0;TB=400;TK=back;drawTen();cap.textContent='Released: the arms sprang straight and the bolt flew.';fin();return}
  cap.textContent='Winding back: the arms bend and store energy.';
- tween(1500,p=>{TW=p;TCR=p*Math.PI*8;drawTen()},()=>{cap.textContent='Fully wound. Trigger…';
-  setTimeout(()=>{cap.textContent='Released! The arms spring straight.';
-   tween(110,p=>{TW=1-p*p;drawTen()},()=>{const b0=226;cap.textContent='The bolt keeps going. The energy is now motion.';
-    tween(450,p=>{TB=b0+p*200;drawTen()},()=>{setTimeout(()=>{TB=null;drawTen();cap.textContent='Ready again.';fin()},900)})})},450)})}
+ tween(1500,p=>{TW=p;TCR=-p*Math.PI*8;drawTen()},()=>{cap.textContent='Fully wound. Trigger…';TK=back;
+  setTimeout(()=>{cap.textContent='Released! The arms spring back and the string pushes the bolt. (Slowed down)';
+   tween(snap,p=>{TW=1-p*p;drawTen()},()=>{cap.textContent='The bolt keeps going. The energy is now motion.';
+    tween(130*snap/(2*TPULL),p=>{TB=TREST+p*130;drawTen()},()=>{setTimeout(()=>{
+     tween(400,p=>{TK=back+TPULL*p;TCR=p*Math.PI*4;drawTen()},()=>{TB=null;TK=null;drawTen();cap.textContent='Ready again.';fin()})},700)})})},600)})}
 function oGo(){if($('ogo').disabled)return;$('ogo').disabled=true;OS=null;OT=0;const cap=$('ocap');
- const fin=()=>{$('ogo').disabled=false};
+ const fin=()=>{$('ogo').disabled=false},snap=550;
  if(RM()){OW=0;OS=[400,0];drawTor();cap.textContent='Released: the arm hit the crossbar and the stone flew on.';fin();return}
- cap.textContent='Winching the arm down: the rope twists tighter.';
- tween(1600,p=>{OW=p;OCR=p*Math.PI*8;drawTor()},()=>{cap.textContent='Fully twisted. Trigger…';
-  setTimeout(()=>{cap.textContent='Released! The rope untwists and swings the arm.';
-   tween(150,p=>{OW=1-p*p;drawTor()},()=>{OT=1;const sx=150,sy=28;cap.textContent='Thunk! The arm stops at the crossbar. The stone doesn’t.';
-    tween(90,p=>{OW=.05*Math.sin(Math.PI*p);drawTor()},()=>{OW=0;
-     tween(650,p=>{OS=[sx+190*p,sy-70*p+150*p*p];OT=p<.4?1:0;drawTor()},()=>{setTimeout(()=>{OS=null;OT=0;drawTor();cap.textContent='Ready again.';fin()},900)})})})},450)})}
+ cap.textContent='Winching the arm down: the rope twists tighter.';OL=true;
+ tween(1600,p=>{OW=p;OCR=-p*Math.PI*8;drawTor()},()=>{cap.textContent='Fully twisted. Trigger…';
+  setTimeout(()=>{OL=false;cap.textContent='Released! The rope untwists and swings the arm. (Slowed down)';
+   tween(snap,p=>{OW=1-p*p;drawTor()},()=>{cap.textContent='Thunk! The arm stops at the crossbar. The stone doesn’t.';
+    // the stone leaves with the cup's own speed and direction
+    const t=oTip(0),x0=t.x+9*Math.sin(t.p),y0=t.y+9*Math.cos(t.p),v=2*OSW*Math.PI/180/snap*OLN,vx=v*Math.sin(t.p),vy=v*Math.cos(t.p),D=(325-x0)/vx;
+    tween(D,p=>{const e=p*D;OS=[x0+vx*e,y0+vy*e+.0003*e*e];OW=e<200?.06*Math.sin(Math.PI*e/200):0;OT=e<260?1:0;drawTor()},()=>{setTimeout(()=>{OS=null;OT=0;drawTor();cap.textContent='Ready again.';fin()},900)})})},600)})}
 
-const csv=$('csv');let CP=90,CS=null,CSA=-90,CR=0;const CPX=178,CPY=86,CL=80,CLs=26,CSL=30;
+const csv=$('csv');const CPX=150,CPY=104,CL=56,CLs=19,CSL=24,CGY=154,CCOCK=215,CREL=130;
+// CP arm angle; CSA how far the sling has swung (0 pointing forward, 90 hanging, 180 trailing behind); CS stone in flight; CLD stone loaded; CWL winch rope hooked on
+let CP=90,CS=null,CSA=90,CR=0,CLD=false,CWL=false;
+function cwPose(){
+ const a=CP*Math.PI/180,tx=CPX+CL*Math.cos(a),ty=CPY-CL*Math.sin(a);
+ let q=CSA;const dy=CGY-ty;if(q<=90&&dy<CSL)q=Math.min(q,Math.asin(Math.max(0,dy/CSL))*180/Math.PI); // the ground holds the stone up
+ const s=q*Math.PI/180;return{a,tx,ty,px:tx+CSL*Math.cos(s),py:ty+CSL*Math.sin(s)}}
 function drawCw(){
- const ink=css('--ink'),wood=css('--wood'),wood2=css('--wood2'),hot=css('--hot'),up=css('--up');
- const a=CP*Math.PI/180,tx=CPX+CL*Math.cos(a),ty=CPY-CL*Math.sin(a),sx=CPX-CLs*Math.cos(a),sy=CPY+CLs*Math.sin(a);
- const yLow=CPY+CLs,yHigh=CPY+CLs*Math.sin(215*Math.PI/180);$('cbar').style.width=Math.max(0,Math.min(1,(yLow-sy)/(yLow-yHigh)))*100+'%';
- const sa=CSA*Math.PI/180,st=CS||[tx+CSL*Math.cos(sa),Math.min(156,ty-CSL*Math.sin(sa))];
- const hx=262+10*Math.cos(CR),hy=150+10*Math.sin(CR);
+ const ink=css('--ink'),wood=css('--wood'),wood2=css('--wood2'),hot=css('--hot');
+ const{a,tx,ty,px,py}=cwPose(),sx=CPX-CLs*Math.cos(a),sy=CPY+CLs*Math.sin(a);
+ const yLow=CPY+CLs,yHigh=CPY+CLs*Math.sin(CCOCK*Math.PI/180);$('cbar').style.width=Math.max(0,Math.min(1,(yLow-sy)/(yLow-yHigh)))*100+'%';
+ const hx=30+10*Math.cos(CR),hy=149+10*Math.sin(CR),st=CS||(CLD?[px,py]:null);
  csv.innerHTML=`<rect x="10" y="160" width="280" height="12" rx="3" fill="${wood2}"/>
- <path d="M${CPX-38} 160 L${CPX} ${CPY} L${CPX+38} 160" fill="none" stroke="${wood}" stroke-width="7" stroke-linejoin="round"/>
- <circle cx="262" cy="150" r="10" fill="${css('--stone')}" stroke="${ink}" stroke-width="1.5"/><line x1="262" y1="150" x2="${hx}" y2="${hy}" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
- ${CP>100&&!CS&&CP<230?`<line x1="252" y1="150" x2="${tx}" y2="${ty}" stroke="${ink}" stroke-width="1.2" stroke-dasharray="3 3" opacity="${CR>0?1:0}"/>`:''}
+ <path d="M${CPX-30} 160 L${CPX} ${CPY} L${CPX+30} 160" fill="none" stroke="${wood}" stroke-width="7" stroke-linejoin="round"/>
+ ${CWL?`<line x1="30" y1="149" x2="${tx}" y2="${ty}" stroke="${ink}" stroke-width="1.6"/>`:''}
+ <circle cx="30" cy="149" r="10" fill="${css('--stone')}" stroke="${ink}" stroke-width="1.5"/><line x1="30" y1="149" x2="${hx}" y2="${hy}" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
  <line x1="${sx}" y1="${sy}" x2="${tx}" y2="${ty}" stroke="${wood2}" stroke-width="6" stroke-linecap="round"/>
  <line x1="${sx}" y1="${sy}" x2="${sx}" y2="${sy+8}" stroke="${ink}" stroke-width="2"/>
- <rect x="${sx-15}" y="${sy+8}" width="30" height="26" rx="3" fill="${css('--stone')}" stroke="#0006"/>
+ <rect x="${sx-13}" y="${sy+8}" width="26" height="22" rx="3" fill="${css('--stone')}" stroke="#0006"/>
  <circle cx="${CPX}" cy="${CPY}" r="4" fill="${ink}"/>
- ${CS?'':`<line x1="${tx}" y1="${ty}" x2="${st[0]}" y2="${st[1]}" stroke="${ink}" stroke-width="1.5"/>`}
- ${st[0]<320&&st[1]>-20?`<circle cx="${st[0]}" cy="${st[1]}" r="6" fill="${css('--stone')}" stroke="#0006"/>`:''}
- ${lbl(sx+20,sy+26,'weight','start')}${lbl(CPX-10,CPY-8,'pivot','end')}${lbl(262,134,'winch')}${CS?'':lbl(st[0],Math.min(st[1]+20,152),'sling','middle',hot)}`;
+ ${!CLD&&!CS&&CP<100?'':`<line x1="${tx}" y1="${ty}" x2="${px}" y2="${py}" stroke="${hot}" stroke-width="2"/>`}
+ ${st&&st[0]<320?`<circle cx="${st[0]}" cy="${st[1]}" r="6" fill="${css('--stone')}" stroke="${ink}"/>`:''}
+ ${lbl(188,sy+23,'weight','start')}${lbl(CPX-10,CPY+(CP>170?-8:12),'pivot','end')}${lbl(30,132,'winch')}${CLD&&CP>=CCOCK?lbl(tx-4,ty-9,'sling','end',hot):''}`;
 }
-function cGo(){const b=$('cgo');if(b.disabled)return;b.disabled=true;CS=null;const cap=$('ccap');const fin=()=>{b.disabled=false};
+function cGo(){const b=$('cgo');if(b.disabled)return;b.disabled=true;CS=null;CLD=false;CSA=90;const cap=$('ccap'),R=Math.PI/180;const fin=()=>{b.disabled=false};
  if(RM()){CP=90;CS=[400,0];drawCw();cap.textContent='Released: the falling weight whipped the arm and the stone flew.';fin();return}
- cap.textContent='Winching the long arm down lifts the weight: energy stored by lifting.';
- tween(1600,p=>{CP=90+125*p;CR=p*Math.PI*8;CSA=-90+(-60+90)*p;drawCw()},()=>{CR=0;cap.textContent='Weight fully raised. Trigger…';drawCw();
-  setTimeout(()=>{cap.textContent='Released! Gravity pulls the weight down and the long arm whips up.';
-   tween(520,p=>{const e=p*p;CP=215-(215-128)*e;CSA=-60+(160+60)*Math.pow(p,1.6);drawCw()},()=>{
-    const a=CP*Math.PI/180,tx=CPX+CL*Math.cos(a),ty=CPY-CL*Math.sin(a),sa=CSA*Math.PI/180,x0=tx+CSL*Math.cos(sa),y0=ty-CSL*Math.sin(sa);
-    cap.textContent='The sling lets go. The stone flies on.';
-    tween(800,p=>{CS=[x0+260*p,y0-90*p+150*p*p];CP=128-88*(1-(1-Math.min(1,p*2))**2);drawCw()},()=>{
-     cap.textContent='The weight swings and settles.';
-     tween(900,p=>{CP=90+(40-90)*Math.exp(-3*p)*Math.cos(p*Math.PI*3);drawCw()},()=>{CP=90;CS=null;CSA=-90;drawCw();cap.textContent='Ready again. The weight hangs at the bottom.';fin()})})})},450)})}
+ cap.textContent='Winching the long arm down lifts the weight: energy stored by lifting.';CWL=true;
+ tween(1600,p=>{CP=90+(CCOCK-90)*p;CR=-p*Math.PI*8;drawCw()},()=>{CLD=true;cap.textContent='Weight up, stone loaded in the sling. Trigger…';drawCw();
+  setTimeout(()=>{CWL=false;cap.textContent='Released! The weight falls, the long arm whips up, and the sling swings around behind it.';
+   const q0=Math.asin((CGY-cwPose().ty)/CSL)/R,sw=950,pose=p=>{CP=CCOCK-(CCOCK-CREL)*p*p;CSA=q0+(215-q0)*Math.pow(p,1.8);return cwPose()};
+   tween(sw,p=>{pose(p);drawCw()},()=>{
+    // launch with the speed the sling really had at that moment
+    const e=.002,z0=pose(1-e),z=pose(1),vx=(z.px-z0.px)/(e*sw),vy=(z.py-z0.py)/(e*sw),gr=vy*vy/(2*(z.py-22)),fl=(-vy+Math.sqrt(vy*vy+2*gr*(CGY-z.py)))/gr,w0=-2*(CCOCK-CREL)*R/sw;
+    CLD=false;cap.textContent='The sling lets go. The stone flies on.';let told=false;
+    tween(2400,p=>{const t=p*2400,f=Math.min(t,fl);CS=[z.px+vx*f,z.py+vy*f+.5*gr*f*f];CP=90+settleTo((CREL-90)*R,w0,t,.0022,.006)/R;CSA=215+235*(1-(1-Math.min(1,t/900))**2);
+     if(t>fl&&!told){told=true;cap.textContent='The stone lands. The weight swings and settles.'}drawCw()},()=>{
+     setTimeout(()=>{CP=90;CS=null;CSA=90;CR=0;drawCw();cap.textContent='Ready again. The weight hangs at the bottom.';fin()},500)})})},700)})}
 $('cgo').addEventListener('click',cGo);
 $('tgo').addEventListener('click',tGo);$('ogo').addEventListener('click',oGo);
 
@@ -842,10 +921,10 @@ function sbDraw(){
  if(!sim){return}
  const S=sim,gy=H-30,p=S.pr.getPosition();
  let xmin=-(S.L+S.cwSize+2),xmax=S.L+S.sl+3,ymax=S.Hp+S.L+2;
- for(const q of S.trail){if(q[0]+8>xmax)xmax=q[0]+8;if(q[1]+4>ymax)ymax=q[1]+4}
- if(p.x+6>xmax)xmax=p.x+6;
+ for(const q of S.trail){if(q[0]-1<xmin)xmin=q[0]-1;if(q[0]+8>xmax)xmax=q[0]+8;if(q[1]+4>ymax)ymax=q[1]+4}
+ if(p.x+6>xmax)xmax=p.x+6;if(p.y+4>ymax)ymax=p.y+4;if(p.x-1<xmin)xmin=p.x-1;
  const kt=Math.min((W-32)/(xmax-xmin),(gy-16)/ymax);
- if(!cam)cam={k:kt,x0:xmin};else{cam.k+=(kt-cam.k)*.06;cam.x0+=(xmin-cam.x0)*.06}
+ if(!cam)cam={k:kt,x0:xmin};else{cam.k=kt<cam.k?kt:cam.k+(kt-cam.k)*.06;cam.x0=xmin<cam.x0?xmin:cam.x0+(xmin-cam.x0)*.06} // zoom out at once so the stone never leaves the picture
  const k=cam.k,X=x=>16+(x-cam.x0)*k,Y=y=>gy-y*k;
  c.fillStyle='#7cae54';c.fillRect(0,gy,W,H-gy);
  const st=niceStep(k);c.fillStyle='#fff';c.strokeStyle='rgba(0,0,0,.35)';c.font='600 12px "Source Sans 3",sans-serif';c.textAlign='center';
@@ -861,7 +940,7 @@ function sbDraw(){
  const h=S.cwSize/2,cs=[[-h,-h],[h,-h],[h,h],[-h,h]].map(q=>S.cwb.getWorldPoint(new planck.Vec2(q[0],q[1]))),top=S.cwb.getWorldPoint(new planck.Vec2(0,h));
  c.strokeStyle='#222';c.lineWidth=2;c.beginPath();c.moveTo(X(a1.x),Y(a1.y));c.lineTo(X(top.x),Y(top.y));c.stroke();
  c.fillStyle='#b9b2a6';c.strokeStyle='rgba(0,0,0,.4)';c.beginPath();cs.forEach((q,i)=>i?c.lineTo(X(q.x),Y(q.y)):c.moveTo(X(q.x),Y(q.y)));c.closePath();c.fill();c.stroke();
- c.fillStyle='#1d1a16';c.textAlign='center';c.font='700 12px "Source Sans 3",sans-serif';const cc=S.cwb.getPosition();c.fillText(S.M+' kg',X(cc.x),Y(cc.y)+4);
+ c.fillStyle='#1d1a16';c.textAlign='center';c.font='700 12px "Source Sans 3",sans-serif';const cc=S.cwb.getPosition();if(S.cwSize*k>=40)c.fillText(S.M+' kg',X(cc.x),Y(cc.y)+4);else if(!S.released)c.fillText(S.M+' kg',X(cc.x),Y(cc.y-S.cwSize/2)+15);
  // pivot
  c.fillStyle='#222';c.beginPath();c.arc(X(0),Y(S.Hp),4,0,7);c.fill();
  // trail
@@ -915,13 +994,13 @@ function drawPy(){
  +`<path d="M${X([a-.6,0])} ${Y([a-.6,0])} L${X([a-.6,.6])} ${Y([a-.6,.6])} L${X([a,.6])} ${Y([a,.6])}" fill="none" stroke="${ink}" stroke-width="1.5"/>`
  +lab(cen(sqA),`${a*a}`,fwd,18)+lab(cen(sqB),`${b*b}`,up,18)+lab(cen(sqC),ci?`${c2}`:`${c2}`,ink,18)
  +lab([a/2,-.0001-0.55],`${a}`,fwd)+lab([a+.6,b/2],`${b}`,up)+lab([a/2-.5*b/c*0.9,b/2+.5*a/c*0.9],cs,ink)
- +lab([1.25*Math.cos(Math.atan2(b,a)/2)+.2,1.25*Math.sin(Math.atan2(b,a)/2)],'θ',ink,13);
+ +(Math.min(a,b)<2?'':lab([1.25*Math.cos(Math.atan2(b,a)/2)+.2,1.25*Math.sin(Math.atan2(b,a)/2)],'θ',ink,13));
 }
 pa.addEventListener('input',drawPy);pb.addEventListener('input',drawPy);
 document.querySelectorAll('.pre button').forEach(bt=>bt.addEventListener('click',()=>{pa.value=bt.dataset.a;pb.value=bt.dataset.b;drawPy()}));
-update();drawStick();drawLever();drawEnergy();drawTen();drawTor();drawCw();drawPy();
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{draw();drawStick();drawLever();drawEnergy();drawTen();drawTor();drawCw();drawPy()});
-new MutationObserver(()=>{draw();drawStick();drawLever();drawEnergy();drawTen();drawTor();drawCw();drawPy()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+update();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy();
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy()});
+new MutationObserver(()=>{draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
