@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catapults and the arc</title>
-<meta name="claude:search" content="An illustrated beginner lesson on levers, catapults and the math of a thrown projectile. Visitors slide a fulcrum to see the force-versus-speed trade, follow how a lever becomes a catapult, use the Pythagorean theorem, step through potential and kinetic energy, launch ballista and onager close-ups, tune a physics-simulated trebuchet, compare fixed, pinned and elastic joints, drag launch angle and speed to watch a parabolic arc, tilt a stick to see sine and cosine, and compare the basic formulas with the calculus derivation side by side. Ends with a craft-stick build.">
+<meta name="claude:search" content="An illustrated beginner lesson on levers, catapults and the math of a thrown projectile. Visitors slide a fulcrum to see the force-versus-speed trade, follow how a lever becomes a catapult, find the right triangles hidden in a lever, catapult and trebuchet, use the Pythagorean theorem, step through potential and kinetic energy, launch ballista and onager close-ups, tune a physics-simulated trebuchet, compare fixed, pinned and elastic joints, drag launch angle and speed to watch a parabolic arc, tilt a stick to see sine and cosine, and compare the basic formulas with the calculus derivation side by side. Ends with a craft-stick build.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -344,6 +344,32 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 </section>
 
 <style>
+#find{background:var(--card)}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:16px}
+.fgrid>div{background:var(--bg);border-radius:14px;padding:14px 16px}
+.fgrid svg{width:100%;height:auto;display:block;margin-bottom:8px}
+.fcap{min-height:4.8em;margin:.2em 0 .6em}
+.fhit{cursor:pointer;outline:none}.fhit:focus-visible{stroke:var(--up);stroke-opacity:.35}
+#fdone{font-weight:700;margin-top:18px}
+@media(max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr)}.fcap{min-height:0}}
+</style>
+<section id="find" class="band">
+ <div class="wrap">
+  <h2>Find the triangles</h2>
+  <p>You've tipped a lever, fired a catapult and tuned a trebuchet. All three were hiding the same shape: a <b>right triangle</b>, a triangle with one square corner.</p>
+  <p>Look for something <b>slanted</b>, then tap it. A blue line drops straight down to show how far <b style="color:var(--up)">up</b> it reaches. A red line runs level to show how far <b style="color:var(--fwd)">forward</b> it reaches. Where they meet is the square corner.</p>
+  <p class="m" id="fcount" style="font-weight:700" aria-live="polite"></p>
+  <div class="fgrid">
+   <div><svg id="ft0" viewBox="0 -20 300 215" role="group" aria-label="A tilted lever on a fulcrum with two right triangles to find"></svg><h3>The lever</h3><p class="fcap" id="fc0" aria-live="polite"></p><button class="bgo" id="fb0" type="button">Show me one</button></div>
+   <div><svg id="ft1" viewBox="0 -20 300 215" role="group" aria-label="A craft-stick catapult with two right triangles to find"></svg><h3>The craft-stick catapult</h3><p class="fcap" id="fc1" aria-live="polite"></p><button class="bgo" id="fb1" type="button">Show me one</button></div>
+   <div><svg id="ft2" viewBox="0 -20 300 215" role="group" aria-label="A trebuchet letting go of its stone, with three right triangles to find"></svg><h3>The trebuchet</h3><p class="fcap" id="fc2" aria-live="polite"></p><button class="bgo" id="fb2" type="button">Show me one</button></div>
+  </div>
+  <p id="fdone">Every triangle has the same three sides: forward, up and slant. If you could measure two of them, could you work out the third? That's next.</p>
+  <button class="bgo" id="fclear" type="button">Hide them and look again</button>
+ </div>
+</section>
+
+<style>
 #pyth .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,48px);align-items:start}
 #tri{width:100%;height:auto;max-height:520px;display:block}
 .pre{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
@@ -359,7 +385,7 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
  <div class="wrap">
   <div>
    <h2>Measure it: the right triangle</h2>
-   <p>Lean a stick against a wall and three lengths appear: how far <b style="color:var(--fwd)">forward</b> the bottom sits, how far <b style="color:var(--up)">up</b> the top reaches, and the <b>slanted</b> stick itself. Together they make a <b>right triangle</b>, with a square corner where the wall meets the floor.</p>
+   <p>Every triangle you just found has the same three sides. To measure them, start with the plainest one. Lean a stick against a wall and three lengths appear: how far <b style="color:var(--fwd)">forward</b> the bottom sits, how far <b style="color:var(--up)">up</b> the top reaches, and the <b>slanted</b> stick itself. Together they make a <b>right triangle</b>, with a square corner where the wall meets the floor.</p>
    <p>The <b>Pythagorean theorem</b> links the three: <b>forward² + up² = slant²</b>. Square the two short sides, add them, and you get the square of the long side. Measure any two, and you can work out the third.</p>
    <label for="pa" style="font-weight:600;display:flex;justify-content:space-between"><span style="color:var(--fwd)">Forward side</span> <span class="m" id="pav"></span></label>
    <input type="range" id="pa" min="1" max="12" value="3">
@@ -967,6 +993,55 @@ addEventListener('claude:export',e=>e.detail.setRows('#sbt',throws.map((t,i)=>({
 sbLabels();
 if(window.planck)sbReset();else{$('sbmsg').textContent='The physics engine didn’t load, so the sandbox can’t run here.';sbDraw()}
 
+// ---- Find the triangles ----
+// Each triangle: a = low end of the slant, b = high end. The square corner sits under b, level with a.
+const FT=[
+ [{a:[60,170],b:[120,140],n:'the short side of the board',c:'The short side of the board is the slant. The fulcrum is the <b>up</b> side.'},
+  {a:[120,140],b:[240,80],n:'the long side of the board',c:'The long side has the same tilt as the short side, but its triangle is <b>twice as big</b>. That will matter when we get to sine.'}],
+ [{a:[230,165],b:[170,133],n:'the stick from the tied end to the block',c:'From the tied end to the block. The block is the <b>up</b> side, so a taller block makes a steeper slant.'},
+  {a:[230,165],b:[60,74.3],n:'the whole arm',c:'The whole arm is the slant. Its <b>up</b> side is how high the cap sits when nobody is pressing it.',f:[112,181]}],
+ [{a:[115,172],b:[150,110],n:'a leg of the tower',c:'A tower leg is a slant too. Its <b>up</b> side is how high the pivot stands.',u:[146,156,'end'],s:[116,152,'end'],also:[185,172,150,110]},
+  {a:[150,110],b:[93.4,53.4],n:'the throwing arm',c:'The throwing arm. Its <b>up</b> side is how far the stone rose above the pivot before it left.',also:[150,110,169,129]},
+  {a:[93.4,53.4],b:[148.4,-1.6],n:'the launch arrow',c:'You can’t touch this one: it’s the stone’s <b>launch speed</b>. Part of it goes up and part goes forward. This triangle decides the whole arc.',f:[126,49]}]];
+const found=FT.map(q=>q.map(()=>0)); // 0 hidden … 1 fully drawn
+function fPic(i){
+ const w=css('--wood'),w2=css('--wood2'),st=css('--stone'),ink=css('--ink'),hot=css('--hot'),up=css('--up'),grass=y=>`<rect x="0" y="${y}" width="300" height="${195-y}" fill="${css('--grass')}"/>`;
+ if(i===0)return grass(174)+`<path d="M120 143 L102 174 H138Z" fill="${w2}"/><line x1="60" y1="170" x2="240" y2="80" stroke="${w}" stroke-width="8" stroke-linecap="round"/><circle cx="120" cy="140" r="3.5" fill="${ink}"/><g transform="translate(70 165) rotate(-26.6)">${stack(0,3,6,'#e2b33c')}</g><g transform="translate(230 85) rotate(-26.6)">${stack(0,3,2,st)}</g>`;
+ if(i===1)return grass(176)+`<rect x="44" y="167" width="204" height="9" rx="3" fill="${w}"/><path d="M170 167 V136 L190 146.7 V167Z" fill="${w2}"/><line x1="230" y1="165" x2="60" y2="74.3" stroke="${w}" stroke-width="8" stroke-linecap="round"/><rect x="-12" y="-14" width="24" height="10" rx="3" transform="translate(60 74.3) rotate(28)" fill="${up}"/><path d="M223 177 L225 155 M229 177 L231 158 M235 177 L237 160" stroke="${hot}" stroke-width="3.4" stroke-linecap="round"/>`;
+ return grass(174)+`<rect x="104" y="170" width="92" height="6" rx="2" fill="${w2}"/><path d="M115 172 L150 110 L185 172" fill="none" stroke="${w}" stroke-width="7" stroke-linejoin="round"/><line x1="169" y1="129" x2="93.4" y2="53.4" stroke="${w2}" stroke-width="7" stroke-linecap="round"/><line x1="169" y1="129" x2="169" y2="137" stroke="${ink}" stroke-width="2"/><rect x="157" y="137" width="24" height="21" rx="3" fill="${st}" stroke="${ink}"/><circle cx="150" cy="110" r="3.5" fill="${ink}"/><path d="M148.4 -1.6 Q196 -20 262 40" fill="none" stroke="${ink}" stroke-width="1.6" stroke-dasharray="4 5" opacity=".5"/><line x1="93.4" y1="53.4" x2="143" y2="3.8" stroke="${hot}" stroke-width="3"/><path d="M148.4 -1.6 L144.5 10 L136.8 2.3Z" fill="${hot}"/><circle cx="93.4" cy="53.4" r="7" fill="${st}" stroke="${ink}"/>`;
+}
+function fTri(q,p){
+ if(!p)return '';
+ const[ax,ay]=q.a,[bx,by]=q.b,d=Math.sign(bx-ax),ink=css('--ink'),up=css('--up'),fwd=css('--fwd'),bg=css('--bg');
+ const v=Math.min(1,p*2),h=Math.max(0,p*2-1),L=Math.hypot(bx-ax,by-ay),nx=-d*(ay-by)/L,ny=-Math.abs(bx-ax)/L;
+ const tx=(x,y,s,c,a)=>`<text x="${x}" y="${y}" font-size="14" font-weight="700" text-anchor="${a}" fill="${c}" stroke="${bg}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${s}</text>`;
+ const u=q.u||[bx+d*8,(ay+by)/2+5,d>0?'start':'end'],f=q.f||[(ax+bx)/2,ay+16];
+ return `<g pointer-events="none">${p===1?`<path d="M${ax} ${ay} L${bx} ${by} V${ay}Z" fill="${up}" opacity=".16"/>`:''}
+ <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
+ <line x1="${bx}" y1="${by}" x2="${bx}" y2="${by+(ay-by)*v}" stroke="${up}" stroke-width="4" stroke-linecap="round"/>
+ ${h?`<line x1="${bx}" y1="${ay}" x2="${bx+(ax-bx)*h}" y2="${ay}" stroke="${fwd}" stroke-width="4" stroke-linecap="round"/>`:''}
+ ${p===1?`<path d="M${bx-d*9} ${ay} v-9 h${d*9}" fill="none" stroke="${ink}" stroke-width="1.6"/>${tx(u[0],u[1],'up',up,u[2])}${tx(f[0],f[1],'forward',fwd,'middle')}${q.s?tx(q.s[0],q.s[1],'slant',ink,q.s[2]):tx((ax+bx)/2+nx*9,(ay+by)/2+ny*9,'slant',ink,nx>0?'start':'end')}`:''}</g>`}
+function drawFind(i){
+ const act=document.activeElement?.closest?.('#ft'+i)?.querySelector(':focus')?.dataset.k;
+ // the longest slants go underneath, so a short one on the same stick can still be tapped
+ const order=FT[i].map((q,k)=>k).sort((m,n)=>Math.hypot(FT[i][n].a[0]-FT[i][n].b[0],FT[i][n].a[1]-FT[i][n].b[1])-Math.hypot(FT[i][m].a[0]-FT[i][m].b[0],FT[i][m].a[1]-FT[i][m].b[1]));
+ $('ft'+i).innerHTML=fPic(i)+FT[i].map((q,k)=>fTri(q,found[i][k])).join('')+order.map(k=>{const q=FT[i][k];return `<line class="fhit" data-k="${k}" tabindex="0" role="button" aria-pressed="${found[i][k]>0}" aria-label="Triangle on ${q.n}" x1="${q.a[0]}" y1="${q.a[1]}" x2="${q.b[0]}" y2="${q.b[1]}" stroke="#000" stroke-opacity="0" stroke-width="26" pointer-events="stroke"/>`+(q.also?`<line class="fhit" data-k="${k}" aria-hidden="true" x1="${q.also[0]}" y1="${q.also[1]}" x2="${q.also[2]}" y2="${q.also[3]}" stroke="#000" stroke-opacity="0" stroke-width="16" pointer-events="stroke"/>`:'')}).join('');
+ if(act)$('ft'+i).querySelector(`[data-k="${act}"]`)?.focus();
+ const n=found.flat().filter(Boolean).length,all=found.flat().length;
+ $('fcount').textContent=n===all?`You found all ${all} triangles!`:`Found ${n} of ${all}`;
+ $('fb'+i).disabled=found[i].every(Boolean)}
+function fFind(i,k){
+ $('fc'+i).innerHTML=FT[i][k].c;
+ if(found[i][k])return;
+ if(RM()){found[i][k]=1;drawFind(i);return}
+ found[i][k]=.01;tween(800,p=>{if(!found[i][k])return;found[i][k]=Math.max(.01,p);drawFind(i)})}
+const fStart=()=>FT.forEach((q,i)=>{found[i]=q.map(()=>0);$('fc'+i).textContent=`There are ${q.length} to find.`;drawFind(i)});
+FT.forEach((q,i)=>{const s=$('ft'+i),hit=e=>{const k=e.target.dataset?.k;if(k!==undefined)fFind(i,+k);return k!==undefined};
+ s.addEventListener('click',e=>{if(!hit(e))$('fc'+i).textContent='Not one of the hidden ones. Try a long part that slants, neither flat nor straight up.'});
+ s.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&hit(e))e.preventDefault()});
+ $('fb'+i).addEventListener('click',()=>{const k=found[i].findIndex(v=>!v);if(k>=0)fFind(i,k)})});
+$('fclear').addEventListener('click',fStart);
+
 const tri=$('tri'),pa=$('pa'),pb=$('pb');
 function drawPy(){
  const a=+pa.value,b=+pb.value,c2=a*a+b*b,c=Math.sqrt(c2),ci=Number.isInteger(c),cs=ci?String(c):c.toFixed(2);
@@ -995,9 +1070,9 @@ function drawPy(){
 }
 pa.addEventListener('input',drawPy);pb.addEventListener('input',drawPy);
 document.querySelectorAll('.pre button').forEach(bt=>bt.addEventListener('click',()=>{pa.value=bt.dataset.a;pb.value=bt.dataset.b;drawPy()}));
-update();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy();
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy()});
-new MutationObserver(()=>{draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+fStart();update();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy();
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{FT.forEach((_,i)=>drawFind(i));draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy()});
+new MutationObserver(()=>{FT.forEach((_,i)=>drawFind(i));draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
