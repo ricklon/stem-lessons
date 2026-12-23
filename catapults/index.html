@@ -22,6 +22,7 @@ p{max-width:68ch}
 input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 .m{font-variant-numeric:tabular-nums}
+math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;font-size:.93em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -72,7 +73,7 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 .lread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}@media(max-width:420px){.lread{grid-template-columns:minmax(0,1fr)}}
 .lread div{background:var(--card);border-radius:12px;padding:10px 12px}.lread b{display:block;font:800 24px Alegreya,serif;color:var(--hot)}.lread span{font-size:14px;color:var(--mute)}
 #law{background:var(--wood2);color:#f6ecdc;border-radius:14px;padding:16px 18px}
-#law h3{color:#ffd9a0;font-size:26px}#law p{margin:.4em 0}#law .rule{font-size:19px;font-weight:700}
+#law h3{color:#ffd9a0;font-size:26px}#law p{margin:.4em 0}#law .rule{font-size:19px}#law .rule,#law .rule math{font-weight:700}
 .lawrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center;margin:10px 0}
 .lawrow div{background:#ffffff14;border-radius:10px;padding:8px 6px}.lawrow b{display:block;font:800 26px Alegreya,serif;color:#ffd9a0}.lawrow span{font-size:14px}
 #lawop{font:800 30px Alegreya,serif;color:#ffd9a0;min-width:1em}
@@ -100,14 +101,14 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
   </div>
    <div id="law">
     <h3>The Law of the Lever</h3>
-    <p class="rule">A lever balances when force × distance from the fulcrum is the same on both sides.</p>
+    <p class="rule">A lever balances when <math><mrow><mi class="w">force</mi><mo>×</mo><mi class="w">distance</mi></mrow></math> from the fulcrum is the same on both sides.</p>
     <div class="lawrow m">
      <div><b id="lawA">–</b><span id="lawAt"></span></div>
      <strong id="lawop">=</strong>
      <div><b id="lawB">–</b><span id="lawBt"></span></div>
     </div>
     <p id="lawmsg" style="font-weight:700"></p>
-    <p><b>Same work on both sides.</b> Work is force × how far you move something. Push with less force and you have to push farther. Push with more force and you don't have to push as far. <span class="m" id="lawwork"></span></p>
+    <p><b>Same work on both sides.</b> Work is <math><mrow><mi class="w">force</mi><mo>×</mo><mi class="w">distance moved</mi></mrow></math>. Push with less force and you have to push farther. Push with more force and you don't have to push as far. <span class="m" id="lawwork"></span></p>
     <p style="font-size:14px">Archimedes proved the balance rule in Greek Sicily around 250 BC.</p>
    </div>
   <div class="levread">
@@ -415,7 +416,7 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
   <div>
    <h2>Measure it: the right triangle</h2>
    <p>You kept the stick the same length and tilted it. Now set the two short sides yourself and let the stick be whatever length it needs. Think of a stick leaning on a wall: how far <b style="color:var(--fwd)">forward</b> the bottom sits, how far <b style="color:var(--up)">up</b> the top reaches, and the <b>slanted</b> stick itself. The square corner is where the wall meets the floor.</p>
-   <p>The pattern you found works for every right triangle. It is the <b>Pythagorean theorem</b>: <b>forward² + up² = slant²</b>. Square the two short sides, add them, and you get the square of the long side. Measure any two, and you can work out the third.</p>
+   <p>The pattern you found works for every right triangle. It is the <b>Pythagorean theorem</b>: <math><mrow><msup><mrow style="color:var(--fwd)"><mi class="w">forward</mi></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow style="color:var(--up)"><mi class="w">up</mi></mrow><mn>2</mn></msup><mo>=</mo><msup><mi class="w">slant</mi><mn>2</mn></msup></mrow></math>. Square the two short sides, add them, and you get the square of the long side. Measure any two, and you can work out the third.</p>
    <label for="pa" style="font-weight:600;display:flex;justify-content:space-between"><span style="color:var(--fwd)">Forward side</span> <span class="m" id="pav"></span></label>
    <input type="range" id="pa" min="1" max="12" value="3">
    <label for="pb" style="font-weight:600;display:flex;justify-content:space-between"><span style="color:var(--up)">Up side</span> <span class="m" id="pbv"></span></label>
@@ -426,8 +427,8 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
    <p class="peq m" id="peq"></p>
    <div class="pgrid">
     <div><b class="m" id="pang">–</b><span>angle of the slant</span></div>
-    <div><b class="m" id="psin" style="color:var(--up)">–</b><span>up ÷ slant</span></div>
-    <div><b class="m" id="pcos" style="color:var(--fwd)">–</b><span>forward ÷ slant</span></div>
+    <div><b class="m" id="psin" style="color:var(--up)">–</b><span><math displaystyle="true"><mfrac><mi class="w">up</mi><mi class="w">slant</mi></mfrac></math></span></div>
+    <div><b class="m" id="pcos" style="color:var(--fwd)">–</b><span><math displaystyle="true"><mfrac><mi class="w">forward</mi><mi class="w">slant</mi></mfrac></math></span></div>
    </div>
    <p id="pdbl" style="font-size:15px;margin-top:10px"></p>
   </div>
@@ -445,8 +446,9 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 <style>
 #split{background:var(--card)}
 #split .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.eqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.eqs .eq{background:var(--bg)}@media(max-width:420px){.eqs{grid-template-columns:minmax(0,1fr)}}
 #stick{width:100%;height:280px;display:block}
-.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0;font-weight:600}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0;font-weight:600}
 .bar i{display:block;height:18px;border-radius:9px}
 @media(max-width:760px){#split .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -455,17 +457,20 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
   <div>
    <h2>What “sine” really means</h2>
    <p><b>So far you've used lengths.</b> Know two sides, and you can find the third. Now bring in the <b>angle</b>. When you tilted the stick, its length never changed. Only the angle did, and the forward and up sides changed with it. So lengths and angles are related: choose an angle, and it sets how the sides compare.</p>
-   <p>The triangle above showed that <b>up ÷ slant</b> and <b>forward ÷ slant</b> stay the same for a given angle, however big the triangle is. Those two ratios have names: <b style="color:var(--up)">sine</b> and <b style="color:var(--fwd)">cosine</b>.</p>
+   <p>The triangle above showed that <math><mfrac><mi class="w">up</mi><mi class="w">slant</mi></mfrac></math> and <math><mfrac><mi class="w">forward</mi><mi class="w">slant</mi></mfrac></math> stay the same for a given angle, however big the triangle is. Those two ratios have names: <b style="color:var(--up)">sine</b> and <b style="color:var(--fwd)">cosine</b>.</p>
+   <p>The angle gets a name too: the Greek letter <math><mi>θ</mi></math>, said “theta.” In math the names are cut short to <b>sin</b> and <b>cos</b>, and always written with the angle they belong to:</p>
+   <div class="eqs"><div class="eq"><math displaystyle="true"><mrow><mrow style="color:var(--up)"><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi></mrow></mrow><mo>=</mo><mfrac><mi class="w">up</mi><mi class="w">slant</mi></mfrac></mrow></math></div><div class="eq"><math displaystyle="true"><mrow><mrow style="color:var(--fwd)"><mrow><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi></mrow></mrow><mo>=</mo><mfrac><mi class="w">forward</mi><mi class="w">slant</mi></mfrac></mrow></math></div></div>
    <p>Make the slant exactly 1, a 1-meter stick, and the division disappears: <b style="color:var(--up)">sine</b> is how high the tip reaches and <b style="color:var(--fwd)">cosine</b> is how far out it reaches.</p>
    <p>For a throw, the launch speed is the slant: sine gives the <b style="color:var(--up)">up-part</b> and cosine the <b style="color:var(--fwd)">forward-part</b>. Tilt up and you trade distance for height.</p>
-   <label for="tilt" style="font-weight:600;display:flex;justify-content:space-between">Tilt the stick <span class="m" id="tiltv">30°</span></label>
+   <label for="tilt" style="font-weight:600;display:flex;justify-content:space-between">Tilt the stick <span class="m" id="tiltv"></span></label>
    <input type="range" id="tilt" min="0" max="90" value="30">
-   <div class="bar"><span style="color:var(--up)">sin (up)</span><i id="bs" style="background:var(--up)"></i><span class="m" id="vs"></span></div>
-   <div class="bar"><span style="color:var(--fwd)">cos (forward)</span><i id="bc" style="background:var(--fwd)"></i><span class="m" id="vc"></span></div>
+   <div class="bar"><span style="color:var(--up)"><math><mrow><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi></mrow></math> (up)</span><i id="bs" style="background:var(--up)"></i><span class="m" id="vs"></span></div>
+   <div class="bar"><span style="color:var(--fwd)"><math><mrow><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi></mrow></math> (forward)</span><i id="bc" style="background:var(--fwd)"></i><span class="m" id="vc"></span></div>
    <p class="m" id="sc1" style="font-weight:700;background:var(--bg);border-radius:10px;padding:8px 12px;margin-top:10px"></p>
+   <p style="font-size:15px;margin:6px 0 0"><math><mrow><msup><mi>sin</mi><mn>2</mn></msup><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi></mrow></math> is the short way to write <math><msup><mrow><mo stretchy="false">(</mo><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></math>: find the sine, then square it.</p>
    <p id="sc10" style="margin-top:10px"></p>
   </div>
-  <svg id="stick" viewBox="0 0 300 280" role="img" aria-label="A stick leaning at an angle, with its height and reach marked"></svg>
+  <svg id="stick" viewBox="0 0 320 280" role="img" aria-label="A stick leaning at an angle, with its height and reach marked"></svg>
  </div>
 </section>
 
@@ -487,7 +492,7 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
    <p>Keep tilting the 1-long stick, past straight up and all the way around. Its tip draws a circle with a radius of 1: the <b>unit circle</b>. Every direction you could throw is a point on it. <b style="color:var(--up)">Sine</b> is how far up that point is, and <b style="color:var(--fwd)">cosine</b> is how far forward.</p>
    <div class="arcplay">
     <div class="ucpics">
-     <svg id="ucv" viewBox="0 0 270 270" role="img" aria-label="A circle of radius 1 with a stick from its center to a point on the edge, and the sine and cosine of the angle drawn as up and forward lines"><g id="ucg"></g><circle id="uch" r="20" fill="#000" fill-opacity="0"/></svg>
+     <svg id="ucv" viewBox="-10 0 290 270" role="img" aria-label="A circle of radius 1 with a stick from its center to a point on the edge, and the sine and cosine of the angle drawn as up and forward lines"><g id="ucg"></g><circle id="uch" r="20" fill="#000" fill-opacity="0"/></svg>
      <svg id="uca" viewBox="0 0 270 180" role="img" aria-label="The arc a stone makes when it is thrown in the direction shown on the circle"></svg>
     </div>
     <div class="arcctl">
@@ -518,9 +523,9 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 .sqs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
 .sqs>div{background:var(--bg);border-radius:12px;padding:12px 8px;text-align:center}
 .sqs svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto 6px}
-.sqs span{display:block;font-size:15px;color:var(--mute)}.sqs b{display:block;font-size:24px;line-height:1.3;white-space:nowrap}.sqs span.d{color:var(--fwd);font-weight:700;font-size:17px}
-.rule{display:grid;grid-template-columns:auto auto 1fr;gap:4px 12px;font-size:clamp(19px,2.6vw,28px);font-weight:700;background:var(--bg);border-radius:12px;padding:14px 18px;margin:12px 0}
-.rule small{grid-column:1/-1;font-size:16px;font-weight:600;color:var(--mute)}
+.sqs span{display:block;font-size:15px;color:var(--mute)}.sqs b{display:block;font-size:clamp(18px,2vw,24px);line-height:1.3;white-space:nowrap}.sqs span.d{color:var(--fwd);font-weight:700;font-size:17px}
+#aruletx .rule{display:grid;gap:4px;font-size:clamp(19px,2.6vw,28px);font-weight:700;background:var(--bg);border-radius:12px;padding:14px 18px;margin:12px 0}
+#aruletx .rule small{font-size:16px;font-weight:600;color:var(--mute)}
 .arcctl .pre button[aria-pressed=true]{background:var(--wood);color:#fff}
 @media(min-width:761px){.arcctl{order:-1}}
 @media(max-width:760px){.arcplay{grid-template-columns:minmax(0,1fr);padding:12px}#acap,#ucap{min-height:0}.sqs{grid-template-columns:repeat(2,minmax(0,1fr))}#usv text{font-size:19px}#atb{font-size:14px}#atb th:first-child{font-size:12px}#asv text{font-size:17px}}
@@ -574,13 +579,13 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 </style>
 <section class="band" id="math">
  <div class="wrap">
-  <h2>Write it as an equation: y = x²</h2>
-  <p>Your pattern was <b>steps × steps</b>. Call the steps <b>x</b> and the answer <b>y</b>, and it becomes <b>y = x²</b>. That is the plainest parabola there is. Every other one, including your throw, is this curve with a few numbers changed. Slide each number and see what it does.</p>
+  <h2>Write it as an equation: <math><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math></h2>
+  <p>Your pattern was <math><mrow><mi class="w">steps</mi><mo>×</mo><mi class="w">steps</mi></mrow></math>. Call the steps <math><mi>x</mi></math> and the answer <math><mi>y</mi></math>, and it becomes <math><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>. That is the plainest parabola there is. Every other one, including your throw, is this curve with a few numbers changed. Slide each number and see what it does.</p>
   <div class="arcplay">
-   <div><svg id="yxv" viewBox="0 0 450 330" role="img" aria-label="Graph of the parabola for the chosen numbers, with y = x² shown faintly behind it"></svg></div>
+   <div><svg id="yxv" viewBox="0 0 450 330" role="img" aria-label="Graph of the parabola for the chosen numbers, with y equals x squared shown faintly behind it"></svg></div>
    <div class="arcctl">
     <p id="yxeq" class="m" aria-live="polite"></p>
-    <div class="pre" role="group" aria-label="Build your arc step by step"><button type="button" class="yk" data-v="1,0,0">1. y = x²</button><button type="button" class="yk" data-v="-1,16,0">2. Flip and lift it</button><button type="button" class="yk" data-v="-1,16,4">3. Slide it over</button></div>
+    <div class="pre" role="group" aria-label="Build your arc step by step"><button type="button" class="yk" data-v="1,0,0">1. <math><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math></button><button type="button" class="yk" data-v="-1,16,0">2. Flip and lift it</button><button type="button" class="yk" data-v="-1,16,4">3. Slide it over</button></div>
     <label for="yxa" class="yl"><span style="color:var(--fwd)">Multiplier: how it bends</span> <span class="m" id="yxav"></span></label>
     <input type="range" id="yxa" min="-2" max="2" step="0.25" value="1">
     <label for="yxh" class="yl"><span style="color:var(--up)">Added number: up</span> <span class="m" id="yxhv"></span></label>
@@ -591,12 +596,13 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
    </div>
   </div>
   <h3 style="margin-top:32px">Why a throw makes this shape</h3>
-  <p>Ignoring the air, nothing pushes or pulls the stone sideways, so every tick moves it the same distance. Gravity pulls it down by the same 9.8 m/s every second, so in 2 times the time it falls 4 times as far, and in 3 times the time, 9 times as far. Steady steps sideways and squared drops down: that is y = x², upside down.</p>
+  <p>Ignoring the air, nothing pushes or pulls the stone sideways, so every tick moves it the same distance. Gravity pulls it down by the same 9.8 m/s every second, so in 2 times the time it falls 4 times as far, and in 3 times the time, 9 times as far. Steady steps sideways and squared drops down: that is <math><mrow><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>, upside down.</p>
   <h3 style="margin-top:32px">Formulas for any throw</h3>
+  <p>Here <math><mi>v</mi></math> is the launch speed, <math><mi>θ</mi></math> is the launch angle and <math><mi>g</mi></math> is the pull of gravity, 9.8 m/s every second.</p>
   <div class="steps">
-   <div><h3>Time in the air</h3><div class="eq">T = 2 · v · sin θ ÷ g</div><p>Only the up-part decides how long it stays up.</p></div>
-   <div><h3>Peak height</h3><div class="eq">H = (v · sin θ)² ÷ 2g</div><p>A steeper throw climbs higher.</p></div>
-   <div><h3>Distance</h3><div class="eq">R = v² · sin 2θ ÷ g</div><p>Biggest at 45°, the even split of up and forward.</p></div>
+   <div><h3>Time in the air</h3><div class="eq"><math displaystyle="true"><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><mi>v</mi><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi></mrow><mi>g</mi></mfrac></mrow></math></div><p>Only the up-part decides how long it stays up.</p></div>
+   <div><h3>Peak height</h3><div class="eq"><math displaystyle="true"><mrow><mi>H</mi><mo>=</mo><mfrac><msup><mrow><mo stretchy="false">(</mo><mi>v</mi><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mrow><mn>2</mn><mo>&#x2062;</mo><mi>g</mi></mrow></mfrac></mrow></math></div><p>A steeper throw climbs higher.</p></div>
+   <div><h3>Distance</h3><div class="eq"><math displaystyle="true"><mrow><mi>R</mi><mo>=</mo><mfrac><mrow><msup><mi>v</mi><mn>2</mn></msup><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>sin</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mn>2</mn><mo>&#x2062;</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><mi>g</mi></mfrac></mrow></math></div><p>Biggest at 45°, the even split of up and forward.</p></div>
   </div>
   <p>These formulas are for a stone that lands at the same height it left. The trebuchet at the top of the page lets go high above the ground, so its stone has extra time to fall: it lands farther than the formula says, and its best angle is below 45°. The slower the throw, the lower the best angle.</p>
   <p style="margin-top:18px"><b style="color:var(--hot)">Speed matters most.</b> Distance grows with the square of speed: throw twice as fast and it goes four times as far. That's why trebuchet builders obsess over arm length, counterweight and sling.</p>
@@ -610,7 +616,7 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 #calc thead th{font:800 20px Alegreya,serif;border-bottom:3px solid var(--wood)}
 #calc thead th:nth-child(2){color:var(--up)}#calc thead th:nth-child(3){color:var(--hot)}
 #calc tbody th{font-weight:700;width:16%}
-#calc .f{display:block;font-weight:700;margin-top:4px;white-space:nowrap;overflow-x:auto}
+#calc .f{display:block;margin-top:2px;padding-block:7px;white-space:nowrap;overflow-x:auto}
 #calc td:nth-child(2){width:40%}
 .take{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
 .take div{border-top:4px solid var(--up);padding-top:8px}.take div+div{border-color:var(--hot)}
@@ -623,15 +629,15 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
   <div class="scroll"><table class="stack">
    <thead><tr><th>Question</th><th>Basic method</th><th>Calculus method</th></tr></thead>
    <tbody>
-    <tr><th>Splitting the speed</th><td>The speed is the slant of a right triangle; check the split with Pythagoras.<span class="f">forward² + up² = speed²</span></td><td>The same check, as the length of the velocity vector.<span class="f">|v| = √(vx² + vy²)</span></td></tr>
-    <tr><th>Starting point</th><td>Split the launch speed with sine and cosine.<span class="f">up = v·sin θ, forward = v·cos θ</span></td><td>Gravity is the only acceleration.<span class="f">a(t) = (0, −g)</span></td></tr>
-    <tr><th>How fast it moves</th><td>Forward speed stays the same; up-speed drops by 9.8 m/s every second.<span class="f">v_up = v·sin θ − g·t</span></td><td>Integrate acceleration once; launch speed is the constant.<span class="f">v(t) = ∫a dt = (v·cos θ, v·sin θ − g·t)</span></td></tr>
-    <tr><th>Where it is</th><td>Use the distance-under-steady-pull formula.<span class="f">y = v·sin θ·t − ½g·t²</span></td><td>Integrate velocity; the ½t² comes from integrating t.<span class="f">r(t) = ∫v dt = (v·cos θ·t, v·sin θ·t − ½g·t²)</span></td></tr>
-    <tr><th>Why a parabola</th><td>Steady forward motion plus steady downward pull draws a curve that looks like one.</td><td>Solve x for t and substitute: y is a quadratic in x, so it is a parabola.<span class="f">y = x·tan θ − g·x² ÷ (2v²cos²θ)</span></td></tr>
-    <tr><th>Peak height</th><td>The top is halfway through the flight.<span class="f">H = (v·sin θ)² ÷ 2g</span></td><td>The top is where vertical speed is zero.<span class="f">dy/dt = 0 → t = v·sin θ ÷ g</span></td></tr>
-    <tr><th>Best angle</th><td>Try angles, or note sin 2θ is biggest at 90°.<span class="f">R = v²·sin 2θ ÷ g → 45°</span></td><td>Range stops growing where its derivative is zero.<span class="f">dR/dθ = 2v²·cos 2θ ÷ g = 0 → 45°</span></td></tr>
-    <tr><th>Stored energy</th><td>Pull back farther, it throws farther.</td><td>Work is the integral of force over the stretch.<span class="f">E = ∫kx dx = ½kx²</span></td></tr>
-    <tr><th>With air drag</th><td>No formula; say “a bit shorter and steeper.”</td><td>A differential equation, solved step by step.<span class="f">m·dv/dt = −mg − c·|v|·v</span></td></tr>
+    <tr><th>Splitting the speed</th><td>The speed is the slant of a right triangle; check the split with Pythagoras.<span class="f"><math displaystyle="true"><mrow><msup><mi class="w">forward</mi><mn>2</mn></msup><mo>+</mo><msup><mi class="w">up</mi><mn>2</mn></msup><mo>=</mo><msup><mi class="w">speed</mi><mn>2</mn></msup></mrow></math></span></td><td>The same check, as the length of the velocity vector.<span class="f"><math displaystyle="true"><mrow><mo stretchy="false" form="prefix">|</mo><mover accent="true"><mi>v</mi><mo stretchy="false">→</mo></mover><mo stretchy="false" form="postfix">|</mo><mo>=</mo><msqrt><mrow><msubsup><mi>v</mi><mi>x</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>v</mi><mi>y</mi><mn>2</mn></msubsup></mrow></msqrt></mrow></math></span></td></tr>
+    <tr><th>Starting point</th><td>Split the launch speed with sine and cosine.<span class="f"><math displaystyle="true"><mrow><mi class="w">up</mi><mo>=</mo><mi>v</mi><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi></mrow></math>, <math displaystyle="true"><mrow><mi class="w">forward</mi><mo>=</mo><mi>v</mi><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi></mrow></math></span></td><td>Gravity is the only acceleration.<span class="f"><math displaystyle="true"><mrow><mover accent="true"><mi>a</mi><mo stretchy="false">→</mo></mover><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mo form="prefix">−</mo><mi>g</mi><mo stretchy="false">)</mo></mrow></math></span></td></tr>
+    <tr><th>How fast it moves</th><td>Forward speed stays the same; up-speed drops by 9.8 m/s every second.<span class="f"><math displaystyle="true"><mrow><msub><mi>v</mi><mi class="w">up</mi></msub><mo>=</mo><mi>v</mi><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi><mo>−</mo><mi>g</mi><mo>&#x2062;</mo><mi>t</mi></mrow></math></span></td><td>Integrate acceleration once; launch speed is the constant.<span class="f"><math displaystyle="true"><mrow><mover accent="true"><mi>v</mi><mo stretchy="false">→</mo></mover><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo>∫</mo><mover accent="true"><mi>a</mi><mo stretchy="false">→</mo></mover><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mo stretchy="false">(</mo><mi>v</mi><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi><mo>,</mo><mi>v</mi><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi><mo>−</mo><mi>g</mi><mo>&#x2062;</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math></span></td></tr>
+    <tr><th>Where it is</th><td>Use the distance-under-steady-pull formula.<span class="f"><math displaystyle="true"><mrow><mi>y</mi><mo>=</mo><mo stretchy="false">(</mo><mi>v</mi><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi><mo stretchy="false">)</mo><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>t</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>&#x2062;</mo><mi>g</mi><mo>&#x2062;</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></math></span></td><td>Integrate velocity; the <math><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>&#x2062;</mo><msup><mi>t</mi><mn>2</mn></msup></mrow></math> comes from integrating <math><mi>t</mi></math>.<span class="f"><math displaystyle="true"><mrow><mover accent="true"><mi>r</mi><mo stretchy="false">→</mo></mover><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo>∫</mo><mover accent="true"><mi>v</mi><mo stretchy="false">→</mo></mover><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi>v</mi><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>cos</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi><mo stretchy="false">)</mo><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>t</mi><mo>,</mo><mo stretchy="false">(</mo><mi>v</mi><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi><mo stretchy="false">)</mo><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>t</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>&#x2062;</mo><mi>g</mi><mo>&#x2062;</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></math></span></td></tr>
+    <tr><th>Why a parabola</th><td>Steady forward motion plus steady downward pull draws a curve that looks like one.</td><td>Solve <math><mi>x</mi></math> for <math><mi>t</mi></math> and substitute: <math><mi>y</mi></math> is a quadratic in <math><mi>x</mi></math>, so it is a parabola.<span class="f"><math displaystyle="true"><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>tan</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi><mo>−</mo><mfrac><mrow><mi>g</mi><mo>&#x2062;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mo>&#x2062;</mo><msup><mi>v</mi><mn>2</mn></msup><mo>&#x2062;</mo><mspace width="0.17em"></mspace><msup><mi>cos</mi><mn>2</mn></msup><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi></mrow></mfrac></mrow></math></span></td></tr>
+    <tr><th>Peak height</th><td>The top is halfway through the flight.<span class="f"><math displaystyle="true"><mrow><mi>H</mi><mo>=</mo><mfrac><msup><mrow><mo stretchy="false">(</mo><mi>v</mi><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mrow><mn>2</mn><mo>&#x2062;</mo><mi>g</mi></mrow></mfrac></mrow></math></span></td><td>The top is where vertical speed is zero.<span class="f"><math displaystyle="true"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>0</mn><mo>⟹</mo><mi>t</mi><mo>=</mo><mfrac><mrow><mi>v</mi><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>sin</mi><mo>&#x2061;</mo><mspace width="0.17em"></mspace><mi>θ</mi></mrow><mi>g</mi></mfrac></mrow></math></span></td></tr>
+    <tr><th>Best angle</th><td>Try angles, or note that <math><mrow><mi>sin</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mn>2</mn><mo>&#x2062;</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow></math> is biggest when <math><mrow><mn>2</mn><mo>&#x2062;</mo><mi>θ</mi><mo>=</mo><mn>90°</mn></mrow></math>.<span class="f"><math displaystyle="true"><mrow><mi>R</mi><mo>=</mo><mfrac><mrow><msup><mi>v</mi><mn>2</mn></msup><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>sin</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mn>2</mn><mo>&#x2062;</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><mi>g</mi></mfrac></mrow></math>, biggest at <math displaystyle="true"><mrow><mi>θ</mi><mo>=</mo><mn>45°</mn></mrow></math></span></td><td>Range stops growing where its derivative is zero.<span class="f"><math displaystyle="true"><mrow><mfrac><mrow><mi>d</mi><mi>R</mi></mrow><mrow><mi>d</mi><mi>θ</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mo>&#x2062;</mo><msup><mi>v</mi><mn>2</mn></msup><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>cos</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mn>2</mn><mo>&#x2062;</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow><mi>g</mi></mfrac><mo>=</mo><mn>0</mn><mo>⟹</mo><mi>θ</mi><mo>=</mo><mn>45°</mn></mrow></math></span></td></tr>
+    <tr><th>Stored energy</th><td>Pull back farther, it throws farther.</td><td>Work is the integral of force over the stretch.<span class="f"><math displaystyle="true"><mrow><mi>E</mi><mo>=</mo><mo>∫</mo><mi>k</mi><mo>&#x2062;</mo><mi>x</mi><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>&#x2062;</mo><mi>k</mi><mo>&#x2062;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math></span></td></tr>
+    <tr><th>With air drag</th><td>No formula; say “a bit shorter and steeper.”</td><td>A differential equation, solved step by step.<span class="f"><math displaystyle="true"><mrow><mi>m</mi><mo>&#x2062;</mo><mfrac><mrow><mi>d</mi><mover accent="true"><mi>v</mi><mo stretchy="false">→</mo></mover></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>m</mi><mo>&#x2062;</mo><mover accent="true"><mi>g</mi><mo stretchy="false">→</mo></mover><mo>−</mo><mi>c</mi><mo>&#x2062;</mo><mo stretchy="false" form="prefix">|</mo><mover accent="true"><mi>v</mi><mo stretchy="false">→</mo></mover><mo stretchy="false" form="postfix">|</mo><mo>&#x2062;</mo><mspace width="0.17em"></mspace><mover accent="true"><mi>v</mi><mo stretchy="false">→</mo></mover></mrow></math></span></td></tr>
    </tbody>
   </table></div>
   <div class="take">
@@ -704,6 +710,44 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 const g=9.81,$=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
 const stage=$('stage'),ang=$('ang'),spd=$('spd');
 let anim=null,t0=0;
+// ---- Math: tex('\\sin θ = \\frac{\\text{up}}{\\text{slant}}') returns MathML, which screen readers can read and explore ----
+// A small part of LaTeX: \frac \sqrt \text ^ _ {} \sin \cos \tan \times \int \vec \implies, plus three of our own:
+// \c{up}{…} colors a part, \d t is the d of calculus, and v\of(t) marks a function of t (otherwise side by side means multiply).
+const tex=(src,big)=>{
+ const T=src.match(/\\text\{[^}]*\}|\\c\{\w+\}|\\[A-Za-z]+|\d+(?:\.\d+)?°?|\S/g),END=new Set(['}',undefined]);let i=0;
+ const SYM={'\\times':'×','\\int':'∫','\\implies':'⟹','-':'−','<':'&lt;','>':'&gt;'},thin='<mspace width="0.17em"></mspace>';
+ const row=a=>a.length===1?a[0]:`<mrow>${a.join('')}</mrow>`;
+ const arg=()=>{if(T[i]==='{'){i++;const r=row(list());i++;return r}return atom().m};
+ // an atom: m is its MathML, k is its kind (operand, function, open, close, operator)
+ const atom=()=>{const t=T[i++];
+  if(t==='{'){i--;return{m:arg(),k:'x'}}
+  if(t.startsWith('\\text'))return{m:`<mi class="w">${t.slice(6,-1).replace(/ /g,'\u00a0')}</mi>`,k:'x'};
+  if(t.startsWith('\\c{'))return{m:`<mrow style="color:var(--${t.slice(3,-1)})">${arg()}</mrow>`,k:'x'};
+  if(t==='\\frac'){const a=arg();return{m:`<mfrac>${a}${arg()}</mfrac>`,k:'x'}}
+  if(t==='\\sqrt')return{m:`<msqrt>${arg()}</msqrt>`,k:'x'};
+  if(t==='\\vec')return{m:`<mover accent="true">${arg()}<mo stretchy="false">→</mo></mover>`,k:'x'};
+  if(/^\\(sin|cos|tan)$/.test(t))return{m:`<mi>${t.slice(1)}</mi>`,k:'f'};
+  if(t==='\\d')return{m:'<mi>d</mi>',k:'d'};
+  if(t==='\\of')return{m:'<mo>&#x2061;</mo>',k:'o'};
+  if(/^\d/.test(t))return{m:`<mn>${t}</mn>`,k:'x'};
+  if(/^[A-Za-zθ]$/.test(t))return{m:`<mi>${t}</mi>`,k:'x'};
+  if(t==='(')return{m:'<mo stretchy="false">(</mo>',k:'('};
+  if(t===')')return{m:'<mo stretchy="false">)</mo>',k:')'};
+  return{m:SYM[t]||t,k:'o',op:1}};
+ const list=()=>{const out=[];let was='o',bar=false;
+  while(!END.has(T[i])){
+   if(T[i]==='|'){i++;const join=!bar&&(was==='x'||was===')');out.push(`${join?'<mo>&#x2062;</mo>':''}<mo stretchy="false" form="${bar?'postfix':'prefix'}">|</mo>`);bar=!bar;was=bar?'(':')';continue}
+   const a=atom();let m=a.m;
+   // a sign with nothing before it is a minus sign on the number, not a subtraction
+   if(a.op)m=`<mo${m==='−'&&(was==='o'||was==='(')?' form="prefix"':''}>${m}</mo>`;
+   let sub,sup;while(T[i]==='^'||T[i]==='_'){if(T[i++]==='^')sup=arg();else sub=arg()}
+   if(sub&&sup)m=`<msubsup>${m}${sub}${sup}</msubsup>`;else if(sup)m=`<msup>${m}${sup}</msup>`;else if(sub)m=`<msub>${m}${sub}</msub>`;
+   const opens='xfd('.includes(a.k);
+   if(opens&&(was==='x'||was===')'))out.push('<mo>&#x2062;</mo>'+(a.k==='f'||a.k==='d'||was===')'&&a.k==='x'?thin:''));
+   if(opens&&was==='f')out.push('<mo>&#x2061;</mo>'+(a.k==='('?'':thin));
+   out.push(m);was=a.k}
+  return out};
+ return `<math${big?' displaystyle="true"':''}>${row(list())}</math>`};
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let mode='ready',flyp=0,phi=210,K={};
 // The machine and the field share one scale, in metres, so the stone really does land on the ground line.
@@ -766,17 +810,17 @@ const ro=new ResizeObserver(()=>draw());ro.observe(stage);
 const stick=$('stick'),tilt=$('tilt');
 function drawStick(){
  const d=+tilt.value,a=d*Math.PI/180,L=220,ox=40,oy=250,tx=ox+L*Math.cos(a),ty=oy-L*Math.sin(a),s=Math.sin(a),co=Math.cos(a);
- $('tiltv').textContent=d+'°';$('bs').style.width=(s*100)+'%';$('bc').style.width=(co*100)+'%';$('vs').textContent=s.toFixed(2);$('vc').textContent=co.toFixed(2);$('sc1').textContent=`Pythagoras on the stick: sin² + cos² = ${(s*s).toFixed(2)} + ${(co*co).toFixed(2)} = 1`;
- $('sc10').innerHTML=`<b>From angle back to length:</b> tilt your 10-long stick to ${d}° and it reaches 10 × ${s.toFixed(2)} = <b style="color:var(--up)">${(10*+s.toFixed(2)).toFixed(1)} up</b> and 10 × ${co.toFixed(2)} = <b style="color:var(--fwd)">${(10*+co.toFixed(2)).toFixed(1)} forward</b>.`;
- stick.innerHTML=`<rect x="0" y="${oy}" width="300" height="30" fill="${css('--grass')}"/>
+ $('tiltv').innerHTML=tex(`θ=${d}°`);$('bs').style.width=(s*100)+'%';$('bc').style.width=(co*100)+'%';$('vs').textContent=s.toFixed(2);$('vc').textContent=co.toFixed(2);$('sc1').innerHTML='Pythagoras on the stick: '+tex(`\\c{up}{\\sin^2θ}+\\c{fwd}{\\cos^2θ}=${(s*s).toFixed(2)}+${(co*co).toFixed(2)}=1`);
+ $('sc10').innerHTML=`<b>From angle back to length:</b> tilt your 10-long stick to ${d}° and it reaches ${tex(`10\\sin${d}°=10\\times${s.toFixed(2)}=\\c{up}{${(10*+s.toFixed(2)).toFixed(1)}}`)} <b style="color:var(--up)">up</b> and ${tex(`10\\cos${d}°=10\\times${co.toFixed(2)}=\\c{fwd}{${(10*+co.toFixed(2)).toFixed(1)}}`)} <b style="color:var(--fwd)">forward</b>.`;
+ stick.innerHTML=`<rect x="0" y="${oy}" width="320" height="30" fill="${css('--grass')}"/>
  <line x1="${ox}" y1="${oy}" x2="${tx}" y2="${oy}" stroke="${css('--fwd')}" stroke-width="5"/>
  <line x1="${tx}" y1="${oy}" x2="${tx}" y2="${ty}" stroke="${css('--up')}" stroke-width="5"/>
  <line x1="${ox}" y1="${oy}" x2="${tx}" y2="${ty}" stroke="${css('--wood')}" stroke-width="10" stroke-linecap="round"/>
  <circle cx="${tx}" cy="${ty}" r="7" fill="${css('--stone')}" stroke="#0006"/>
  <path d="M${ox+40} ${oy} A40 40 0 0 0 ${ox+40*co} ${oy-40*s}" fill="none" stroke="currentColor" stroke-width="2"/>
  <text x="${d<25?ox+70*co-24*s:ox+46}" y="${d<25?oy-70*s-16:oy-10}" font-size="15" font-weight="700" fill="currentColor">${d}°</text>
- <text x="${tx+10}" y="${Math.min(oy-4,(oy+ty)/2+5)}" font-size="15" font-weight="700" fill="${css('--up')}">sin</text>
- <text x="${(ox+tx)/2-12}" y="${oy+22}" font-size="15" font-weight="700" fill="#fff">cos</text>`;
+ <text x="${tx+10}" y="${Math.min(oy-4,(oy+ty)/2+5)}" font-size="15" font-weight="700" fill="${css('--up')}">sin<tspan font-style="italic" dx="3">θ</tspan></text>
+ <text x="${(ox+tx)/2}" y="${oy+22}" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">cos<tspan font-style="italic" dx="3">θ</tspan></text>`;
 }
 tilt.addEventListener('input',drawStick);
 
@@ -800,7 +844,7 @@ function drawLever(){
  $('lF').textContent=fr(Math.round(needc*10)/10);
  $('lD').textContent=fr(Math.round(mov*10)/10)+' cm';
  const yl=n*cmE,yr=10*cmL;
- $('lawA').textContent=yl;$('lawB').textContent=yr;$('lawAt').textContent=`you: ${n} coins × ${cmE} cm`;$('lawBt').textContent=`load: 10 coins × ${cmL} cm`;
+ $('lawA').textContent=yl;$('lawB').textContent=yr;$('lawAt').innerHTML='you: '+tex(`${n}\\text{ coins}\\times${cmE}\\text{ cm}`);$('lawBt').innerHTML='load: '+tex(`10\\text{ coins}\\times${cmL}\\text{ cm}`);
  $('lawop').textContent=yl===yr?'=':yl>yr?'>':'<';
  $('lawmsg').textContent=yl===yr?'They match, so it balances.':'Not equal yet, so the bigger side goes down. Slide the coins or the fulcrum until they match.';
  const needx=Number.isInteger(needc)?String(needc):needc.toFixed(1),dE=cmE/gg,dL=cmL/gg;
@@ -809,7 +853,7 @@ function drawLever(){
  $('tip').textContent=bal?'Balanced: both sides turn it equally.':tr>tl?'The load side wins: it tips down toward the load.':'Your side wins: your end goes down and the load lifts.';
  $('tip').style.color=bal?css('--ink'):tr>tl?css('--mute'):css('--up');
  const kk=fr(Math.round((cmL>cmE?cmL/cmE:cmE/cmL)*10)/10);
- $('zone').textContent=cmL>cmE?`Speed zone: the load arm is ${kk}× longer, so the far end moves ${kk}× as far and as fast as your end, and you need ${kk}× the force. This is how a catapult arm is set up.`:cmE>cmL?`Force zone: your arm is ${kk}× longer, so you need only 1/${kk} of the force, but the load moves just 1/${kk} as far. Crowbar territory.`:'Even arms (1 : 1): you need as many coins as the load, and both ends move the same distance.';
+ $('zone').innerHTML=cmL>cmE?`Speed zone: the load arm is ${kk}× longer, so the far end moves ${kk}× as far and as fast as your end, and you need ${kk}× the force. This is how a catapult arm is set up.`:cmE>cmL?`Force zone: your arm is ${kk}× longer, so you need only ${tex(`\\frac1{${kk}}`)} of the force, but the load moves just ${tex(`\\frac1{${kk}}`)} as far. Crowbar territory.`:'Even arms (1 : 1): you need as many coins as the load, and both ends move the same distance.';
  $('zone').style.color=ratio>1.15?css('--hot'):css('--up');
  const nx=-Math.sin(r),ny=Math.cos(r);
  lv.innerHTML=`<rect x="0" y="${y+GROUND}" width="600" height="72" fill="${css('--grass')}"/>
@@ -1200,7 +1244,7 @@ function drawUC(){
  ${sw?`<path d="M${O+r} ${O} A${r} ${r} 0 ${d>180?1:0} 0 ${O+r*c} ${O-r*s}" fill="none" stroke="${ink}" stroke-width="2"/>`:''}
  <line x1="${O}" y1="${O}" x2="${x}" y2="${O}" stroke="${fwd}" stroke-width="5"/><line x1="${x}" y1="${O}" x2="${x}" y2="${y}" stroke="${up}" stroke-width="5"/>
  <line x1="${O}" y1="${O}" x2="${x}" y2="${y}" stroke="${css('--wood')}" stroke-width="6" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="8" fill="${css('--stone')}" stroke="${ink}"/>
- ${Math.abs(c)>.3?tx(O+R*c/2,s<0?O-8:O+18,'cos',fwd):''}${Math.abs(s)>.3?tx(x+(c<0?9:-9),O-R*s/2+(Math.abs(c)<.5?5:12),'sin',up,c<0?'start':'end'):''}`;
+ ${Math.abs(c)>.3?tx(O+R*c/2,s<0?O-8:O+18,'cos<tspan font-style="italic" dx="3">θ</tspan>',fwd):''}${Math.abs(s)>.3?tx(x+(c<0?-9:9),O-R*s/2+5,'sin<tspan font-style="italic" dx="3">θ</tspan>',up,c<0?'end':'start'):''}`;
  $('uch').setAttribute('cx',x);$('uch').setAttribute('cy',y);
  // the throw: 20 m/s in that direction, 2.9 px per meter, same scale both ways
  const v=20,K=2.9,G=140,X0=135,T=2*v*s/g,pts=[];if(s>0)for(let i=0;i<=50;i++){const t=T*i/50;pts.push((X0+K*v*c*t).toFixed(1)+','+(G-K*(v*s*t-g*t*t/2)).toFixed(1))}
@@ -1210,9 +1254,9 @@ function drawUC(){
  ${s>=0?`<line x1="${X0}" y1="${G}" x2="${X0+34*c}" y2="${G-34*s}" stroke="${css('--wood')}" stroke-width="5" stroke-linecap="round"/><circle cx="${X0+K*D}" cy="${G-7}" r="7" fill="${css('--stone')}" stroke="${ink}"/>`:''}
  ${tx(135,48,s>0?`climbs ${H.toFixed(1)} m`:s===0?'no climb: it stays on the ground':'aimed into the ground: no throw',s>0?up:ink)}
  <text x="135" y="${G+26}" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">${s>0?`lands ${Math.abs(D).toFixed(1)} m ${D>.05?'forward':D<-.05?'behind you':'away'}`:''}</text>`;
- $('ucd').textContent=d+'°';
+ $('ucd').innerHTML=tex(`θ=${d}°`);
  const row=(h,col,w)=>`<tr style="color:${col}"><th scope="row">${h}</th><td>${n(w)}</td><td>${n(20*w,1)}</td></tr>`;
- $('uct').tBodies[0].innerHTML=row('sin (up)','var(--up)',s)+row('cos (forward)','var(--fwd)',c);
+ $('uct').tBodies[0].innerHTML=row(tex('\\sin θ')+' (up)','var(--up)',s)+row(tex('\\cos θ')+' (forward)','var(--fwd)',c);
  $('uccap').textContent=d===0||d===360?'Flat: cosine is 1 and sine is 0. All forward, no up.':d===90?'Straight up: sine is 1 and cosine is 0. No forward part at all, so only gravity shapes this throw. That is where the next section starts.'
  :d===180?'Straight backward: cosine is −1. The minus sign just means the other way.':d===270?'Straight down: sine is −1.':d===45?'Halfway: sine and cosine are equal, so up and forward share the throw evenly. It lands farthest.'
  :d===30||d===60?'30° and 60° are partners: their sine and cosine swap places. Both throws land the same distance away.':d<45?'More forward than up: a low, flat arc.':d<90?'More up than forward: a tall, narrow arc.':d<180?'Past straight up, cosine turns negative: the stone goes backward.':'Below the ground line, sine is negative: the tip points down.';
@@ -1241,15 +1285,15 @@ function drawYX(){
  ${curve(F,`stroke="${wood}" stroke-width="4"`)}</g>
  ${[-4,-2,2,4,6,8].map(x=>tx(X(x),Y(0)+18,m(x),ink,'middle',13)).join('')}${[4,8,12,16].map(y=>tx(X(0)-7,Y(y)+5,y,ink,'end',13)).join('')}${tx(440,Y(0)-7,'x',ink)}${tx(X(0)+12,14,'y',ink)}
  ${xs.map(x=>`<circle cx="${X(x)}" cy="${Y(F(x))}" r="4.5" fill="${fwd}" stroke="${bg}"/>`).join('')}<circle cx="${X(p)}" cy="${Y(h)}" r="7" fill="${up}" stroke="${bg}" stroke-width="2"/>`;
- const S=(c,q)=>`<span style="color:var(--${c})">${q}</span>`,sq=p?`(x ${S('wood',(p>0?'− ':'+ ')+Math.abs(p))})²`:'x²',co=Math.abs(a)===1?'':S('fwd',Math.abs(a))+' × ',neg=S('fwd','−');
- $('yxeq').innerHTML='y = '+(!a?S('up',h):a<0?(h?S('up',h)+' '+neg+' ':neg)+co+sq:co+sq+(h?' + '+S('up',h):''));
+ const S=(c,q)=>`\\c{${c}}{${q}}`,sq=p?`{(x${p>0?'-':'+'}${S('wood',Math.abs(p))})}^2`:'x^2',co=Math.abs(a)===1?'':S('fwd',Math.abs(a));
+ $('yxeq').innerHTML=tex('y='+(!a?S('up',h):a<0?(h?S('up',h):'')+'-'+co+sq:co+sq+(h?'+'+S('up',h):'')));
  $('yxav').textContent=m(a);$('yxhv').textContent=h;$('yxpv').textContent=m(p);
  const A=Math.abs(a);
- $('yxcap').textContent=yLast&&!a?`The multiplier is zero, so there is no bend at all: just a flat line at ${h}. With no gravity, a level throw would stay a straight line.`:yLast==='a'?((a<0?'The minus sign flips it, so it opens downward like a throw. ':'Positive opens upward, like a bowl. ')+(A>1?'A bigger number makes it narrower: stronger gravity, or less sideways speed.':A<1?'A smaller number makes it wider: weaker gravity, or more sideways speed.':'At 1 it is the same width as y = x².'))
+ $('yxcap').innerHTML=yLast&&!a?`The multiplier is zero, so there is no bend at all: just a flat line at ${h}. With no gravity, a level throw would stay a straight line.`:yLast==='a'?((a<0?'The minus sign flips it, so it opens downward like a throw. ':'Positive opens upward, like a bowl. ')+(A>1?'A bigger number makes it narrower: stronger gravity, or less sideways speed.':A<1?'A smaller number makes it wider: weaker gravity, or more sideways speed.':'At 1 it is the same width as '+tex('y=x^2')+'.'))
  :yLast==='h'?`The whole curve moves up without changing shape. ${a<0?`In a throw, this is the height of the top: ${h}.`:`Its lowest point is now at ${h}.`}`
  :yLast==='p'?`The whole curve moves sideways without changing shape. ${a<0?'In a throw, this is how far along the top is':'Its turning point is now'}${a<0?': ':' at '}${m(p)}.`
  :a===-1&&h===16&&p===4?'Slide it 4 steps over, and the throw starts at 0, peaks at 4 and lands at 8. This is your medium arc, with every step worth 10 m.'
- :a===-1&&h===16?'The minus sign turns the bowl into a hill, and 16 lifts its top to 16. This is your height = 16 − steps × steps.'
+ :a===-1&&h===16?'The minus sign turns the bowl into a hill, and 16 lifts its top to 16. This is your '+tex('\\text{height}=16-\\text{steps}\\times\\text{steps}')+'.'
  :'Go 1, 2, 3, 4 steps out from the bottom. The curve rises 1, 4, 9, 16: the same squares you found in the arc.';
  document.querySelectorAll('.yk').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===[a,h,p].join()));
 }
@@ -1322,11 +1366,11 @@ function drawArc(){
  const pic=n=>{let g='';for(let i=0;i<n*n;i++){const on=i>=(n-1)**2;g+=box(6,4+i*8,on,8)}
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)g+=box(50+c*23,4+r*23,Math.max(r,c)===n-1,23);
   return `<svg viewBox="0 0 146 136" aria-hidden="true"><line x1="0" x2="20" y1="3" y2="3" stroke="${ink}" stroke-width="2"/>${g}<path d="M22 ${4+n*11.5} h18 m-6 -5 l6 5 l-6 5" fill="none" stroke="${ink}" stroke-width="2"/></svg>`};
- const kt=k===1?'':` × ${k}`;
+ const kt=k===1?'':`\\times${k}`;
  $('aruletx').innerHTML=`<p>Here are the boxes from the arc, drawn bigger so you can count. Every box is <b>${k} m</b> of drop. Pack each stack together and it makes a <b>perfect square</b>.</p>
- <div class="sqs m">${[1,2,3,4].map(n=>`<div>${pic(n)}<span>${n} step${n>1?'s':''} from the top</span><b>${n} × ${n} = ${n*n}</b><span class="d">${k===1?`drops ${n*n} m`:`${n*n} box${n>1?'es':''} = ${aN(k*n*n)} m`}</span></div>`).join('')}</div>
- <div class="rule m"><span style="color:var(--fwd)">drop</span><span>=</span><span>steps × steps${kt}</span><span style="color:var(--up)">height</span><span>=</span><span>${AH} − <span style="color:var(--fwd)">drop</span></span><small>Check it at 3 steps: drop = 3 × 3${kt} = ${aN(9*k)}, so height = ${AH} − ${aN(9*k)} = ${aN(AH-9*k)} m. Is that what you measured?</small></div>
- <p>A curve that drops by <b>steps × steps</b> from its top is called a <b>parabola</b>. ${k===1?'Try the low and high arcs: do you still get squares?':`This arc has ${k<1?'smaller':'bigger'} boxes, but they still make the same squares, so it is still a parabola.`}</p>
+ <div class="sqs m">${[1,2,3,4].map(n=>`<div>${pic(n)}<span>${n} step${n>1?'s':''} from the top</span><b>${tex(`${n}\\times${n}=${n*n}`)}</b><span class="d">${k===1?`drops ${n*n} m`:tex(`${n*n}\\text{ box${n>1?'es':''}}=${aN(k*n*n)}\\text{ m}`)}</span></div>`).join('')}</div>
+ <div class="rule m"><div>${tex(`\\c{fwd}{\\text{drop}}=\\text{steps}\\times\\text{steps}${kt}`)}</div><div>${tex(`\\c{up}{\\text{height}}=${AH}-\\c{fwd}{\\text{drop}}`)}</div><small>Check it at 3 steps: ${tex(`\\text{drop}=3\\times3${kt}=${aN(9*k)}`)}, so ${tex(`\\text{height}=${AH}-${aN(9*k)}=${aN(AH-9*k)}`)} m. Is that what you measured?</small></div>
+ <p>A curve that drops by <math><mrow><mi class="w">steps</mi><mo>×</mo><mi class="w">steps</mi></mrow></math> from its top is called a <b>parabola</b>. ${k===1?'Try the low and high arcs: do you still get squares?':`This arc has ${k<1?'smaller':'bigger'} boxes, but they still make the same squares, so it is still a parabola.`}</p>
  <p><b>Why squares? Gravity.</b> The bright red boxes are the extra drop in each step: 1, then 3, then 5, then 7. The longer the stone falls, the faster it goes, so every step drops it farther than the one before.</p>`;
 }
 function aSay(){
@@ -1376,9 +1420,9 @@ function drawTilt(){
  const row=(h,c,l,s,k='')=>`<tr class="${k}" style="color:${c}"><th scope="row">${h}</th><td>${l}</td>${tQ?`<td>${s}</td>`:''}</tr>`;
  $('tst').tBodies[0].innerHTML=row('Forward','var(--fwd)',n2(f),n(f*f))+row('Up','var(--up)',n2(u),n(u*u))+row('Added together','inherit',n2(f+u),n(TL*TL),'sum')+row('Stick','inherit',TL,TL*TL,'sum');
  const d=+$('tsl').value,whole=(d===37||d===53)&&TL!==8;
- $('tkcap').innerHTML=whole?`Whole numbers! A ${TL}-long stick can reach exactly ${n(Math.min(f,u)).replace('.0','')} and ${n(Math.max(f,u)).replace('.0','')}.${tQ?` ${Math.round(f*f)} + ${Math.round(u*u)} = ${TL*TL}.`:''}`
- :tQ?`The squares trade area as you tilt, but together they always make <b>${TL*TL}</b>, the stick's own square. So forward² + up² = stick².`
- :'As one side grows, the other shrinks. Add them up: does forward + up stay the same as you tilt? Something else does.';
+ $('tkcap').innerHTML=whole?`Whole numbers! A ${TL}-long stick can reach exactly ${n(Math.min(f,u)).replace('.0','')} and ${n(Math.max(f,u)).replace('.0','')}.${tQ?` ${tex(`${Math.round(f*f)}+${Math.round(u*u)}=${TL*TL}`)}.`:''}`
+ :tQ?`The squares trade area as you tilt, but together they always make <b>${TL*TL}</b>, the stick's own square. So ${tex('\\c{fwd}{\\text{forward}}^2+\\c{up}{\\text{up}}^2=\\text{stick}^2')}.`
+ :`As one side grows, the other shrinks. Add them up: does ${tex('\\text{forward}+\\text{up}')} stay the same as you tilt? Something else does.`;
  $('tsl').setAttribute('aria-valuetext',`forward ${n2(f)}, up ${n2(u)}`);
  $('tsq').setAttribute('aria-pressed',tQ);$('tsq').textContent=tQ?'Hide the squares':'2. Square each side';
  document.querySelectorAll('.tk').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===TL));
@@ -1397,7 +1441,7 @@ const tri=$('tri'),pa=$('pa'),pb=$('pb');
 function drawPy(){
  const a=+pa.value,b=+pb.value,c2=a*a+b*b,c=Math.sqrt(c2),ci=Number.isInteger(c),cs=ci?String(c):c.toFixed(2);
  $('pav').textContent=a;$('pbv').textContent=b;
- $('peq').textContent=`${a}² + ${b}² = ${a*a} + ${b*b} = ${c2} = ${cs}²${ci?'':'  (slant ≈ '+cs+')'}`;
+ $('peq').innerHTML=tex(`\\c{fwd}{${a}}^2+\\c{up}{${b}}^2=${a*a}+${b*b}=${c2}${ci?`=${cs}^2`:''}`)+(ci?'':` <span>(${tex(`\\text{slant}=\\sqrt{${c2}}≈${cs}`)})</span>`);
  const ang=Math.atan2(b,a)*180/Math.PI;$('pang').textContent=ang.toFixed(1)+'°';
  $('psin').textContent=(b/c).toFixed(2);$('pcos').textContent=(a/c).toFixed(2);
  $('pdbl').textContent=`Double every side to ${2*a}, ${2*b} and ${ci?2*c:(2*c).toFixed(2)}: the angle stays ${ang.toFixed(1)}°, and the ratios stay ${(b/c).toFixed(2)} and ${(a/c).toFixed(2)}.`;
