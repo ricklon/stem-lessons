@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catapults and the arc</title>
-<meta name="claude:search" content="An illustrated beginner lesson on levers, catapults and the math of a thrown projectile. Visitors slide a fulcrum to see the force-versus-speed trade, follow how a lever becomes a catapult, find the right triangles hidden in a lever, catapult and trebuchet, use the Pythagorean theorem, step through potential and kinetic energy, launch ballista and onager close-ups, tune a physics-simulated trebuchet, compare fixed, pinned and elastic joints, drag launch angle and speed to watch a parabolic arc, tilt a stick to see sine and cosine, and compare the basic formulas with the calculus derivation side by side. Ends with a craft-stick build.">
+<meta name="claude:search" content="An illustrated beginner lesson on levers, catapults and the math of a thrown projectile. Visitors slide a fulcrum to see the force-versus-speed trade, follow how a lever becomes a catapult, find the right triangles hidden in a lever, catapult and trebuchet, use the Pythagorean theorem, step through potential and kinetic energy, launch ballista and onager close-ups, tune a physics-simulated trebuchet, compare fixed, pinned and elastic joints, drag launch angle and speed to watch a parabolic arc, tilt a stick to see sine and cosine, measure an arc to find its symmetry and discover the parabola, and compare the basic formulas with the calculus derivation side by side. Ends with a craft-stick build.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -439,6 +439,44 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 </section>
 
 <style>
+.arcplay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:8px clamp(16px,3vw,36px);align-items:start;background:var(--card);border-radius:14px;padding:16px 18px;margin-top:16px}
+#asv{width:100%;height:auto;display:block;cursor:pointer}
+#atb{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;margin-top:8px}
+#atb th,#atb td{padding:6px 1px;border-bottom:1px solid light-dark(#e4dccd,#2e323b)}
+#atb th:first-child{width:23%;text-align:left;font-size:14px;line-height:1.2}
+#atb .now{background:light-dark(#dbe9fb,#22395c)}#atb .pair{font-weight:700;color:var(--up)}#atb .drop td{font-weight:700;color:var(--fwd)}
+#acap{font-weight:600;min-height:5em;margin:.4em 0}
+.arcctl summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.arcctl summary::before{content:"▸";margin-right:8px}.arcctl details[open] summary::before{content:"▾"}
+.arcctl .pre button[aria-pressed=true]{background:var(--wood);color:#fff}
+@media(min-width:761px){.arcctl{order:-1}}
+@media(max-width:760px){.arcplay{grid-template-columns:minmax(0,1fr);padding:12px}#acap{min-height:0}#atb{font-size:14px}#atb th:first-child{font-size:12px}#asv text{font-size:17px}}
+</style>
+<section id="arc" class="band">
+ <div class="wrap">
+  <h2>From arc to parabola</h2>
+  <p>So far it's just “the arc.” Now measure it. Walk along the ground, stop every 10 meters, and measure how <b style="color:var(--up)">high</b> the stone is above you. Then look for patterns in your numbers.</p>
+  <div class="arcplay">
+   <div>
+    <svg id="asv" viewBox="0 42 460 214" role="img" aria-label="The arc of a stone over level ground marked every 10 meters, with a measuring pole at the chosen distance"></svg>
+    <table id="atb" class="m"><tbody></tbody></table>
+   </div>
+   <div class="arcctl">
+    <label for="ad" style="font-weight:600;display:flex;justify-content:space-between"><span>1. Walk and measure</span> <span class="m" id="adv"></span></label>
+    <input type="range" id="ad" min="0" max="80" step="10" value="0">
+    <button class="bgo" id="aall" type="button">Measure every spot</button>
+    <div class="pre"><button type="button" id="afold" aria-pressed="false">2. Fold it in half</button><button type="button" id="adrop" aria-pressed="false">3. Count down from the top</button></div>
+    <p id="acap" aria-live="polite"></p>
+    <details id="arule"><summary>4. What's the pattern?</summary><p id="aruletx"></p></details>
+    <p style="font-weight:600;margin-bottom:0">Does it work for other arcs?</p>
+    <div class="pre" role="group" aria-label="Choose an arc"><button type="button" class="ak" data-h="8">Low</button><button type="button" class="ak" data-h="16">Medium</button><button type="button" class="ak" data-h="32">High</button></div>
+   </div>
+  </div>
+  <p style="font-size:14px;color:var(--mute);margin-top:12px">This stone starts and lands at ground level, so both sides match. A trebuchet lets go high up, so its stone keeps falling past the match and lands farther out. Air drag is ignored.</p>
+ </div>
+</section>
+
+<style>
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:16px}
 .steps div{border-top:4px solid var(--wood);padding-top:10px}
 .eq{font:700 20px/1.5 "Source Sans 3",sans-serif;background:var(--card);border-radius:10px;padding:10px 14px;margin:8px 0;overflow-x:auto;white-space:nowrap}
@@ -447,7 +485,7 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
 <section class="band" id="math">
  <div class="wrap">
   <h2>Why the path is a parabola</h2>
-  <p>Ignore the air for a moment. Sideways, nothing pushes or pulls the stone, so it keeps a steady forward speed. Up and down, gravity slows the climb and speeds the fall by the same 9.8 m/s every second. Steady sideways motion plus steady downward pull always draws a parabola.</p>
+  <p>You measured the pattern: steps × steps. Here is where it comes from. Ignore the air for a moment. Sideways, nothing pushes or pulls the stone, so it keeps a steady forward speed. Up and down, gravity slows the climb and speeds the fall by the same 9.8 m/s every second. Each step sideways takes the same time, and in 2 times the time a falling stone drops 4 times as far. Steady sideways motion plus steady downward pull always draws a parabola.</p>
   <div class="steps">
    <div><h3>Time in the air</h3><div class="eq">T = 2 · v · sin θ ÷ g</div><p>Only the up-part decides how long it stays up.</p></div>
    <div><h3>Peak height</h3><div class="eq">H = (v · sin θ)² ÷ 2g</div><p>A steeper throw climbs higher.</p></div>
@@ -1042,6 +1080,54 @@ FT.forEach((q,i)=>{const s=$('ft'+i),hit=e=>{const k=e.target.dataset?.k;if(k!==
  $('fb'+i).addEventListener('click',()=>{const k=found[i].findIndex(v=>!v);if(k>=0)fFind(i,k)})});
 $('fclear').addEventListener('click',fStart);
 
+// ---- From arc to parabola ----
+// Range is always 80 m, so with the top at 40 m the drop is k × steps², where k = height ÷ 16.
+let AH=16,aSeen=new Set([0]),aF=0,aD=0,aRun=0;
+const aN=v=>String(+v.toFixed(1)),aY=d=>AH-AH/16*((d-40)/10)**2,aSt=d=>Math.abs(d-40)/10;
+function drawArc(){
+ const d0=+$('ad').value,ink=css('--ink'),up=css('--up'),fwd=css('--fwd'),bg=css('--card'),G=220,X=d=>30+5*d,Y=h=>G-5*h,D=[0,10,20,30,40,50,60,70,80];
+ const tx=(x,y,s,c,a='middle',z=14)=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="700" text-anchor="${a}" fill="${c}" stroke="${bg}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${s}</text>`;
+ const curve=(a,b,m=d=>d)=>{const p=[];for(let i=0;i<=40;i++){const d=a+(b-a)*i/40;p.push(X(m(d)).toFixed(1)+','+Y(aY(d)).toFixed(1))}return p.join(' ')};
+ const pair=d=>d!==40&&aSeen.has(d)&&aSeen.has(80-d),half=D.filter(d=>d<40&&pair(d)),drop=aD>0;
+ $('asv').innerHTML=`<rect x="0" y="${G}" width="460" height="40" fill="${css('--grass')}"/><line x1="0" x2="460" y1="${G}" y2="${G}" stroke="${ink}" stroke-width="2.5"/>
+ ${D.map(d=>`<line x1="${X(d)}" x2="${X(d)}" y1="${G}" y2="${G+7}" stroke="#fff" stroke-width="2"/><text x="${X(d)}" y="${G+24}" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">${d}</text>`).join('')}
+ <polyline points="${curve(0,80)}" fill="none" stroke="${ink}" stroke-width="2.5" stroke-dasharray="5 5" opacity=".6"/>
+ ${half.length||aF?`<line x1="${X(40)}" x2="${X(40)}" y1="${Y(AH)}" y2="${G}" stroke="${ink}" stroke-width="1.5" stroke-dasharray="2 5"/>`:''}
+ ${drop?`<line x1="${X(0)}" x2="${X(80)}" y1="${Y(AH)}" y2="${Y(AH)}" stroke="${ink}" stroke-width="1.5"/>${D.map(d=>`<line x1="${X(d)}" x2="${X(d)}" y1="${Y(AH)}" y2="${Y(AH)+5*(AH-aY(d))*aD}" stroke="${fwd}" stroke-width="5"/>${tx(X(d),Y(AH)-7,aN(AH-aY(d)),fwd)}`).join('')}`
+ :`${half.map(d=>`<line x1="${X(d)}" x2="${X(80-d)}" y1="${Y(aY(d))}" y2="${Y(aY(d))}" stroke="${up}" stroke-width="1.5" stroke-dasharray="4 4"/>`).join('')}
+ ${[...aSeen].map(d=>`<line x1="${X(d)}" x2="${X(d)}" y1="${G}" y2="${Y(aY(d))}" stroke="${up}" stroke-width="2" opacity=".35"/>`).join('')}
+ <line x1="${X(d0)}" x2="${X(d0)}" y1="${G}" y2="${Y(aY(d0))}" stroke="${up}" stroke-width="5"/>`}
+ ${aF?`<polyline points="${curve(0,40,d=>40+(d-40)*Math.cos(Math.PI*aF))}" fill="none" stroke="${fwd}" stroke-width="5" stroke-linecap="round" opacity=".8"/>`:''}
+ ${D.filter(d=>drop||aSeen.has(d)).map(d=>`<circle cx="${X(d)}" cy="${Y(aY(d))}" r="5" fill="${up}" stroke="${bg}" stroke-width="1.5"/>`).join('')}
+ ${drop?'':`<circle cx="${X(d0)}" cy="${Y(aY(d0))}" r="8" fill="${css('--stone')}" stroke="${ink}" stroke-width="1.5"/>${tx(X(d0),Y(aY(d0))-13,aN(aY(d0))+' m',up)}`}`;
+ const row=(h,f,c='')=>`<tr class="${c}"><th scope="row">${h}</th>${D.map(d=>`<td class="${d===d0&&!drop?'now':''} ${!c&&pair(d)?'pair':''}">${f(d)}</td>`).join('')}</tr>`;
+ $('atb').tBodies[0].innerHTML=row('Distance (m)',d=>d)+row('Height (m)',d=>aSeen.has(d)?aN(aY(d)):'?')+(drop?row('Steps from the top',aSt,'stp')+row('Drop from the top (m)',d=>aN(AH-aY(d)),'drop'):'');
+ $('adv').textContent=`${d0} m along: ${aN(aY(d0))} m high`;
+ $('afold').setAttribute('aria-pressed',aF>0);$('adrop').setAttribute('aria-pressed',drop);
+ document.querySelectorAll('.ak').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===AH));
+ const k=AH/16;
+ $('aruletx').innerHTML=`The drop is <b>steps × steps</b>${k===1?'':`, times ${k}`}: `+[1,2,3,4].map(n=>`${n} × ${n}${k===1?'':` × ${k}`} = ${aN(k*n*n)}`).join(', ')+`. So height = ${AH} − ${k===1?'':k+' × '}steps². A curve whose drop grows with the <b>square</b> of the steps from its top is called a <b>parabola</b>. ${k===1?'Try the low and high arcs: does the pattern hold?':'Only the multiplier changed. The squares are still there, so it is still a parabola.'}`;
+}
+function aSay(){
+ const n=aSeen.size,d=+$('ad').value,m=80-d;
+ $('acap').textContent=aD?'Now start at the top and count steps out to either side. How far has the stone dropped after 1 step? 2 steps? 3? 4?'
+ :aF&&aF<1?'Folding the left half over the line through the top. Will it match?'
+ :aF?'The left half lands exactly on the right half. The arc is symmetric: the fold line runs straight down from the highest point.'
+ :n===9?'All measured. Read the heights from each end toward the middle. What do you notice? Fold the arc to check.'
+ :d!==40&&aSeen.has(m)?`Same height at ${Math.min(d,m)} m and ${Math.max(d,m)} m! Both are ${Math.abs(d-40)} m from the middle.`
+ :d===40?'This is the highest point, exactly halfway. Keep going: will the other side match?'
+ :'Slide the pole, or tap the picture, to measure the next spot.'}
+const aGo=()=>{drawArc();aSay()};
+function aMeasure(d){aRun++;aF=aD=0;$('ad').value=d;aSeen.add(+d);aGo()}
+const aFill=()=>{for(let d=0;d<=80;d+=10)aSeen.add(d)};
+function aAnim(set){const id=++aRun;if(RM()){set(1);aGo();return}set(.001);aGo();tween(900,p=>{if(id!==aRun)return;set(Math.max(.001,p*p*(3-2*p)));drawArc();if(p===1)aSay()})}
+$('ad').addEventListener('input',()=>aMeasure($('ad').value));
+$('asv').addEventListener('click',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('asv').getScreenCTM().inverse());aMeasure(Math.max(0,Math.min(8,Math.round((p.x-30)/50)))*10)});
+$('aall').addEventListener('click',()=>{aRun++;aF=aD=0;aFill();aGo()});
+$('afold').addEventListener('click',()=>{aFill();aD=0;if(aF){aRun++;aF=0;aGo()}else aAnim(v=>aF=v)});
+$('adrop').addEventListener('click',()=>{aFill();aF=0;if(aD){aRun++;aD=0;aGo()}else aAnim(v=>aD=v)});
+document.querySelectorAll('.ak').forEach(b=>b.addEventListener('click',()=>{aRun++;AH=+b.dataset.h;if(aF)aF=1;if(aD)aD=1;aGo()}));
+
 const tri=$('tri'),pa=$('pa'),pb=$('pb');
 function drawPy(){
  const a=+pa.value,b=+pb.value,c2=a*a+b*b,c=Math.sqrt(c2),ci=Number.isInteger(c),cs=ci?String(c):c.toFixed(2);
@@ -1070,9 +1156,9 @@ function drawPy(){
 }
 pa.addEventListener('input',drawPy);pb.addEventListener('input',drawPy);
 document.querySelectorAll('.pre button').forEach(bt=>bt.addEventListener('click',()=>{pa.value=bt.dataset.a;pb.value=bt.dataset.b;drawPy()}));
-fStart();update();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy();
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{FT.forEach((_,i)=>drawFind(i));draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy()});
-new MutationObserver(()=>{FT.forEach((_,i)=>drawFind(i));draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+fStart();aGo();update();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy();
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{FT.forEach((_,i)=>drawFind(i));drawArc();draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy()});
+new MutationObserver(()=>{FT.forEach((_,i)=>drawFind(i));drawArc();draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
