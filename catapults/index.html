@@ -495,9 +495,9 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
  <div class="wrap">
   <h2>From arc to parabola</h2>
   <h3>First, throw it straight up</h3>
-  <p>Start with the simplest throw there is. Your hand sends the stone up. Once it leaves your hand, only one thing pulls on it: <b style="color:var(--fwd)">gravity</b>, straight down, the whole time.</p>
+  <p>Start with the simplest throw there is. Your hand sends the stone up. Once it leaves your hand, only one thing pulls on it: <b style="color:var(--fwd)">gravity</b>, straight down, the whole time. A clock ticks as it flies, and each tick is a little under half a second.</p>
   <div class="arcplay">
-   <div><svg id="usv" viewBox="0 22 490 266" role="img" aria-label="A stone thrown up and falling back, with a dot left behind on every beat; adding sideways speed spreads the dots into an arc, with the distance measured along the ground"></svg></div>
+   <div><svg id="usv" viewBox="0 22 490 266" role="img" aria-label="A stone thrown up and falling back, with a dot left behind on every tick; adding sideways speed spreads the dots into an arc, with the distance measured along the ground"></svg></div>
    <div class="arcctl">
     <button class="bgo" id="ugo" type="button">1. Throw it</button>
     <label for="uss" style="font-weight:600;display:flex;justify-content:space-between;margin-top:14px"><span>2. Add sideways speed</span> <span class="m" id="uval"></span></label>
@@ -506,7 +506,7 @@ input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
    </div>
   </div>
   <h3 style="margin-top:36px">Now measure an arc</h3>
-  <p>Throw harder sideways, 10 meters every beat, with the same climb. Walk along the ground, stop every 10 meters, and measure how <b style="color:var(--up)">high</b> the stone is above you. Then look for patterns in your numbers.</p>
+  <p>Throw harder sideways, 10 meters every tick, with the same climb. Walk along the ground, stop every 10 meters, and measure how <b style="color:var(--up)">high</b> the stone is above you. Then look for patterns in your numbers.</p>
   <div class="arcplay">
    <div>
     <svg id="asv" viewBox="0 42 460 214" role="img" aria-label="The arc of a stone over level ground marked every 10 meters, with a measuring pole at the chosen distance"></svg>
@@ -1133,29 +1133,29 @@ FT.forEach((q,i)=>{const s=$('ft'+i),hit=e=>{const k=e.target.dataset?.k;if(k!==
 $('fclear').addEventListener('click',fStart);
 
 // ---- Throw straight up, then add sideways speed ----
-// Beats of 0.45 s: gravity drops a stone 1 m in the first beat after the top, so heights on the beats are 16 − n².
+// Ticks of 0.45 s: gravity drops a stone 1 m in the first tick after the top, so heights on the ticks are 16 − n².
 let uT=0,uRun=0,uOn=false;
 const UB=450,uY=t=>16-(t-4)**2;
 function drawUp(){
  const s=+$('uss').value,ink=css('--ink'),up=css('--up'),fwd=css('--fwd'),bg=css('--card'),G=215,X=t=>72+10*s*t,Y=h=>G-10*h;
  const tx=(x,y,q,c,a='middle')=>`<text x="${x}" y="${y}" font-size="14" font-weight="700" text-anchor="${a}" fill="${c}" stroke="${bg}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${q}</text>`;
- const beats=[];for(let i=0;i<=8;i++)if(uT>0&&i<=uT+1e-6)beats.push(i);
+ const ticks=[];for(let i=0;i<=8;i++)if(uT>0&&i<=uT+1e-6)ticks.push(i);
  const tr=[];for(let i=0;i<=60;i++){const q=uT*i/60;tr.push(X(q).toFixed(1)+','+Y(uY(q)).toFixed(1))}
  const x=X(uT),y=Y(uY(uT)),fly=uOn&&uT<8;
  $('usv').innerHTML=`<rect x="0" y="${G}" width="490" height="75" fill="${css('--grass')}"/><line x1="0" x2="490" y1="${G}" y2="${G}" stroke="${ink}" stroke-width="2.5"/>
  ${[7,12,15,16].filter((h,i)=>uT>i).map(h=>`<line x1="50" x2="480" y1="${Y(h)}" y2="${Y(h)}" stroke="${up}" stroke-width="1.3" stroke-dasharray="4 5" opacity=".7"/>${tx(44,Y(h)+(h===16?-1:h===15?10:5),h+' m',up,'end')}`).join('')}
- ${s?beats.map(i=>`<line x1="${X(i)}" x2="${X(i)}" y1="${G}" y2="${Y(uY(i))}" stroke="${ink}" opacity=".22" stroke-width="1.5"/>`).join(''):''}
+ ${s?ticks.map(i=>`<line x1="${X(i)}" x2="${X(i)}" y1="${G}" y2="${Y(uY(i))}" stroke="${ink}" opacity=".22" stroke-width="1.5"/>`).join(''):''}
  ${[0,5,10,15,20,25,30,35,40].map(m=>`<line x1="${72+10*m}" x2="${72+10*m}" y1="${G}" y2="${G+7}" stroke="#fff" stroke-width="2"/><text x="${72+10*m}" y="${G+24}" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">${m||'0 m'}</text>`).join('')}
  ${s&&uT?`<path d="M${X(0)} ${G+32} v10 m0 -5 H${x} m0 -5 v10" fill="none" stroke="#fff" stroke-width="3"/>`:''}
- <text x="72" y="${G+62}" font-size="15" font-weight="700" fill="#fff">${!uT?'':!s?'distance: 0 m':fly?`distance: ${(s*uT).toFixed(1)} m`:`distance: 8 beats × ${s} m = ${8*s} m`}</text>
+ <text x="72" y="${G+62}" font-size="15" font-weight="700" fill="#fff">${!uT?'':!s?'distance: 0 m':fly?`distance: ${(s*uT).toFixed(1)} m`:`distance: 8 ticks × ${s} m = ${8*s} m`}</text>
  ${uT>0?`<polyline points="${tr.join(' ')}" fill="none" stroke="${ink}" stroke-width="2.5" opacity=".45"/>`:''}
- ${beats.map(i=>`<circle cx="${X(i)}" cy="${Y(uY(i))}" r="5" fill="${up}" stroke="${bg}" stroke-width="1.5"/>`).join('')}
+ ${ticks.map(i=>`<circle cx="${X(i)}" cy="${Y(uY(i))}" r="5" fill="${up}" stroke="${bg}" stroke-width="1.5"/>`).join('')}
  <circle cx="${x}" cy="${y-(uY(uT)<.8?8:0)}" r="8" fill="${css('--stone')}" stroke="${ink}" stroke-width="1.5"/>
  ${fly?`<path d="M${x} ${y+9} v20 m-6 -7 l6 8 l6 -8" fill="none" stroke="${fwd}" stroke-width="3.5"/>${tx(x+14,y+26,'gravity',fwd,'start')}`:''}`;
- $('uval').textContent=s?`${s} m each beat`:'none: straight up';
+ $('uval').textContent=s?`${s} m each tick`:'none: straight up';
  const c=fly?(uT<3.7?'Going up: gravity slows it down.':uT<4.3?'The top: for an instant, it stops climbing.':'Coming down: gravity speeds it up.')
- :!uT?(s?'Throw it and watch the dots.':'Throw it straight up. A dot marks where it is on every beat. What brings it back?')
- :s?'Same beats, same heights: 7, 12, 15, 16. Gravity did exactly what it did before. The sideways steps just spread the up-and-down out into an arc, and they add up to the distance.'
+ :!uT?(s?'Throw it and watch the dots.':'Throw it straight up. A dot marks where it is on every tick of the clock. What brings it back?')
+ :s?'Same ticks, same heights: 7, 12, 15, 16. Gravity did exactly what it did before. The sideways steps just spread the up-and-down out into an arc, and they add up to the distance.'
  :'Straight up, straight down. The dots bunch up near the top, where the stone is slow. Gravity did all of that, and the distance is 0. Now slide in some sideways speed.';
  if($('ucap').textContent!==c)$('ucap').textContent=c;
 }
