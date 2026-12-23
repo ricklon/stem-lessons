@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catapults and the arc</title>
-<meta name="claude:search" content="An illustrated beginner lesson on levers, catapults and the math of a thrown projectile. Visitors slide a fulcrum to see the force-versus-speed trade, follow how a lever becomes a catapult, find the right triangles hidden in a lever, catapult and trebuchet, tilt a fixed-length stick to discover the Pythagorean theorem, step through potential and kinetic energy, launch ballista and onager close-ups, tune a physics-simulated trebuchet, compare fixed, pinned and elastic joints, drag launch angle and speed to watch a parabolic arc, tilt a stick to see sine and cosine, turn it all the way around the unit circle, throw a stone straight up and spread it into an arc, measure an arc to find its symmetry and discover the parabola, turn the numbers in y = x² to see what each one does, and compare the basic formulas with the calculus derivation side by side. Ends with a craft-stick build.">
+<meta name="claude:search" content="An illustrated beginner lesson on levers, catapults and the math of a thrown projectile. Visitors slide a fulcrum to see the force-versus-speed trade, follow how a lever becomes a catapult, find the right triangles hidden in a lever, catapult and trebuchet, tilt a fixed-length stick to discover the Pythagorean theorem, step through potential and kinetic energy, launch ballista and onager close-ups, tune a physics-simulated trebuchet, compare fixed, pinned and elastic joints, drag launch angle and speed to watch a parabolic arc, tilt a stick to see sine and cosine, turn it all the way around the unit circle, throw a stone straight up and spread it into an arc, measure an arc to find its symmetry and discover the parabola, turn the numbers in y = x² to see what each one does, and compare the basic formulas with the calculus derivation side by side. Includes a craft-stick build halfway through, and ends by predicting where your own catapult will land its next throw.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -345,6 +345,52 @@ math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;f
 </section>
 
 <style>
+#build .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,4vw,48px);align-items:start}
+#build ol{padding-left:1.3em}#build li{margin:.45em 0}
+#build ul{padding-left:1.2em}
+.kit{background:var(--card);border-radius:14px;padding:16px 18px}
+.kit svg{width:100%;height:auto;display:block;margin:6px 0 10px}
+.tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px;margin-top:22px}
+.tests div{border-top:4px solid var(--up);padding-top:8px}
+.safe{color:var(--hot);font-weight:700}
+#build .wrap>.segue{grid-column:1/-1}
+.segue{background:var(--card);border-left:6px solid var(--hot);border-radius:14px;padding:18px 22px;margin-top:28px}.segue p{margin:.5em 0}.segue .ask{font:800 clamp(22px,3vw,28px)/1.25 Alegreya,Georgia,serif;margin-top:.7em}
+@media(max-width:760px){#build .wrap,.tests{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="build" class="band">
+ <div class="wrap">
+  <div class="kit">
+   <h2>Build the craft-stick catapult</h2>
+   <svg viewBox="0 100 320 164" role="img" aria-label="Finished craft-stick catapult: two sticks tied tight at the right by a rubber band wrapped around both, a stick block wedged between them as the fulcrum and held by a rubber band in an X, a bottle cap on the raised left end of the top stick, a dashed line showing the top stick bent down when pressed, and an arrow showing the pom-pom flying up and over the tied end"><rect x="0" y="242" width="320" height="22" fill="var(--grass)"/><rect x="24" y="230" width="190" height="12" rx="3" fill="var(--wood)"/><path d="M138 230 V195.5 L160 208.2 V230Z" fill="var(--wood2)"/><path d="M160 203 Q128 184.4 46 212" fill="none" stroke="var(--wood)" stroke-width="3" stroke-dasharray="5 5"/><line x1="200" y1="226" x2="52.8" y2="141" stroke="var(--wood)" stroke-width="9" stroke-linecap="round"/><path d="M195 243 L197 216 M200 243 L202 216 M205 243 L207 216" stroke="#7d1711" stroke-width="5" stroke-linecap="round"/><path d="M195 243 L197 216 M200 243 L202 216 M205 243 L207 216" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M135 192 L163 238 M163 202 L135 238" stroke="#7d1711" stroke-width="4" stroke-linecap="round"/><path d="M135 192 L163 238 M163 202 L135 238" stroke="var(--hot)" stroke-width="2.6" stroke-linecap="round"/><rect x="-12" y="-15" width="24" height="10" rx="3" transform="translate(52.8 141) rotate(30)" fill="var(--up)"/><path d="M66 126 L76 109" stroke="var(--hot)" stroke-width="3"/><path d="M71 109 L80 102 L81 114Z" fill="var(--hot)"/><g font-size="12" font-weight="700"><text x="200" y="257" fill="#fff" text-anchor="middle">tied tight</text><text x="140" y="257" fill="#fff" text-anchor="middle">fulcrum</text><text x="12" y="257" fill="#fff">pressed: it bends</text><text x="38" y="128" fill="currentColor" text-anchor="end">cap</text><text x="88" y="114" fill="var(--hot)">flies up and over the tied end</text></g></svg>
+   <p><b>Each kit:</b> 9 craft sticks, 4–5 rubber bands, a plastic bottle cap, glue dot or tape, and pom-poms or cotton balls to launch.</p>
+   <p class="safe">Launch soft things only, never toward faces. Safety glasses are a good habit.</p>
+  </div>
+  <div>
+   <ol>
+    <li><b>Fulcrum block:</b> stack 7 sticks and wrap a rubber band tightly around each end.</li>
+    <li><b>Arm:</b> stack the last 2 sticks and band them tightly at <b>one end only</b>. That band holds the end fixed; it isn't a free hinge.</li>
+    <li><b>Join:</b> pry the 2 arm sticks apart and slide the block between them, crosswise, near the hinge.</li>
+    <li><b>Lock:</b> wrap a rubber band in an X where the block and the arm cross.</li>
+    <li><b>Bucket:</b> stick the bottle cap to the free end of the top stick.</li>
+    <li><b>Launch:</b> load a pom-pom, press the cap down, let go. The top stick bends over the block, then springs straight. The pom-pom flies up and over the tied end, so aim that end at your target.</li>
+   </ol>
+   <p>Point out both machines: the <b>block</b> is the lever's fulcrum, and the <b>bent top stick</b> is the spring that stores the energy. The tight band only holds the end still.</p>
+  </div>
+ </div>
+ <div class="wrap tests">
+  <div><h3>Move the fulcrum</h3><p>Slide the block toward the hinge, then toward the cap. That changes the ratio of the stick's two parts. Which ratio throws farther? Which needs a harder press?</p></div>
+  <div><h3>Change the angle</h3><p>Try 5, 7 and 9 sticks in the block. A taller block changes the launch angle.</p></div>
+ </div>
+ <div class="wrap"><div class="segue">
+  <h3>Launch it, then ask why</h3>
+  <p>Mark the floor every 50 cm. Launch five times, pressing the same way each time, and write down where each one lands. Now change <b>one</b> thing, the block or how far you press, and launch five more.</p>
+  <p>Why did it land somewhere different? You could keep guessing and testing, the way the first catapult builders did. Or you could work it out.</p>
+  <p class="ask">How could you know where it will land before you let go?</p>
+  <p>The answer starts with a shape hiding in your catapult.</p>
+ </div></div>
+</section>
+
+<style>
 #find{background:var(--card)}
 .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:16px}
 .fgrid>div{background:var(--bg);border-radius:14px;padding:14px 16px}
@@ -357,7 +403,7 @@ math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;f
 <section id="find" class="band">
  <div class="wrap">
   <h2>Find the triangles</h2>
-  <p>You've tipped a lever, fired a catapult and tuned a trebuchet. All three were hiding the same shape: a <b>right triangle</b>, a triangle with one square corner.</p>
+  <p>You've tipped a lever, tuned a trebuchet and built a catapult. All three were hiding the same shape: a <b>right triangle</b>, a triangle with one square corner.</p>
   <p>Look for something <b>slanted</b>, then tap it. A blue line drops straight down to show how far <b style="color:var(--up)">up</b> it reaches. A red line runs level to show how far <b style="color:var(--fwd)">forward</b> it reaches. Where they meet is the square corner.</p>
   <p class="m" id="fcount" style="font-weight:700" aria-live="polite"></p>
   <div class="fgrid">
@@ -656,47 +702,47 @@ math{font-size:1.08em}math .w{font-family:"Source Sans 3",system-ui,sans-serif;f
    <div><h3>Air drag</h3><p>Drag shortens the far end of the arc, so the best angle drops to roughly 35–42° for heavy stones.</p></div>
    <div><h3>High release</h3><p>Letting go above the ground adds distance and nudges the best angle below 45°.</p></div>
    <div><h3>Lost energy</h3><p>A good trebuchet passes very roughly 60–70% of its falling weight's energy to the stone; friction and the arm itself take the rest.</p></div>
-   <div><h3>Try it yourself</h3><p>Build the classic catapult below, tape a protractor to it, and record angle, height and distance. The table you make is sine, discovered by hand.</p></div>
+   <div><h3>Fluffy ammo</h3><p>A pom-pom is light and fluffy, so air slows it much more than a stone. Expect yours to land short of what the formula says.</p></div>
   </div>
  </div>
 </section>
 
 <style>
-#build .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,4vw,48px);align-items:start}
-#build ol{padding-left:1.3em}#build li{margin:.45em 0}
-#build ul{padding-left:1.2em}
-.kit{background:var(--card);border-radius:14px;padding:16px 18px}
-.kit svg{width:100%;height:auto;display:block;margin:6px 0 10px}
-.tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px;margin-top:22px}
-.tests div{border-top:4px solid var(--up);padding-top:8px}
-.safe{color:var(--hot);font-weight:700}
-@media(max-width:760px){#build .wrap,.tests{grid-template-columns:minmax(0,1fr)}}
+#predict .arcplay .eq{background:var(--bg)}
+#predict .eq math{display:block math;width:max-content;margin:6px 0}
+@media(min-width:761px){#predict .arcplay>div:first-child{position:sticky;top:16px}}
+#prv{width:100%;height:auto;display:block}
+#prout{font:800 clamp(24px,3vw,32px)/1.2 Alegreya,Georgia,serif;margin:.5em 0}
+@media(max-width:760px){#prv text{font-size:19px}}
 </style>
-<section id="build" class="band">
+<section id="predict" class="band">
  <div class="wrap">
-  <div class="kit">
-   <h2>Build the craft-stick catapult</h2>
-   <svg viewBox="0 100 320 164" role="img" aria-label="Finished craft-stick catapult: two sticks tied tight at the right by a rubber band wrapped around both, a stick block wedged between them as the fulcrum and held by a rubber band in an X, a bottle cap on the raised left end of the top stick, a dashed line showing the top stick bent down when pressed, and an arrow showing the pom-pom flying up and over the tied end"><rect x="0" y="242" width="320" height="22" fill="var(--grass)"/><rect x="24" y="230" width="190" height="12" rx="3" fill="var(--wood)"/><path d="M138 230 V195.5 L160 208.2 V230Z" fill="var(--wood2)"/><path d="M160 203 Q128 184.4 46 212" fill="none" stroke="var(--wood)" stroke-width="3" stroke-dasharray="5 5"/><line x1="200" y1="226" x2="52.8" y2="141" stroke="var(--wood)" stroke-width="9" stroke-linecap="round"/><path d="M195 243 L197 216 M200 243 L202 216 M205 243 L207 216" stroke="#7d1711" stroke-width="5" stroke-linecap="round"/><path d="M195 243 L197 216 M200 243 L202 216 M205 243 L207 216" stroke="var(--hot)" stroke-width="3.4" stroke-linecap="round"/><path d="M135 192 L163 238 M163 202 L135 238" stroke="#7d1711" stroke-width="4" stroke-linecap="round"/><path d="M135 192 L163 238 M163 202 L135 238" stroke="var(--hot)" stroke-width="2.6" stroke-linecap="round"/><rect x="-12" y="-15" width="24" height="10" rx="3" transform="translate(52.8 141) rotate(30)" fill="var(--up)"/><path d="M66 126 L76 109" stroke="var(--hot)" stroke-width="3"/><path d="M71 109 L80 102 L81 114Z" fill="var(--hot)"/><g font-size="12" font-weight="700"><text x="200" y="257" fill="#fff" text-anchor="middle">tied tight</text><text x="140" y="257" fill="#fff" text-anchor="middle">fulcrum</text><text x="12" y="257" fill="#fff">pressed: it bends</text><text x="38" y="128" fill="currentColor" text-anchor="end">cap</text><text x="88" y="114" fill="var(--hot)">flies up and over the tied end</text></g></svg>
-   <p><b>Each kit:</b> 9 craft sticks, 4–5 rubber bands, a plastic bottle cap, glue dot or tape, and pom-poms or cotton balls to launch.</p>
-   <p class="safe">Launch soft things only, never toward faces. Safety glasses are a good habit.</p>
+  <h2>Now predict your own throw</h2>
+  <p>Back to your craft-stick catapult and the question you started with: how could you know where it will land <b>before</b> you let go? Now you have the math. One test throw tells you the launch speed, and the speed tells you the next throw.</p>
+  <div class="arcplay">
+   <div><svg id="prv" viewBox="0 0 460 250" role="img" aria-label="The arc of your test throw and the arc of the predicted throw, over a floor marked in meters"></svg></div>
+   <div class="arcctl">
+    <p style="margin-top:0"><b>1. Measure a test throw.</b> Film it from the side, pause just as the pom-pom leaves the cap, and hold a protractor to the screen. Then measure how far it landed.</p>
+    <label for="pra" style="font-weight:600;display:flex;justify-content:space-between;gap:8px"><span>Launch angle</span> <span class="m" id="prav"></span></label>
+    <input type="range" id="pra" min="20" max="80" step="1" value="65">
+    <label for="prd" style="font-weight:600;display:flex;justify-content:space-between;gap:8px"><span>Distance it landed</span> <span class="m" id="prdv"></span></label>
+    <input type="range" id="prd" min="50" max="500" step="10" value="200">
+    <p><b>2. Work out the launch speed.</b> This is the distance formula, turned around to find <math><mi>v</mi></math>.</p>
+    <div class="eq" id="preq"></div>
+    <p><b>3. Pick a new angle.</b> Prop one end of the whole catapult on a book and press just as far, so the speed stays the same.</p>
+    <label for="prn" style="font-weight:600;display:flex;justify-content:space-between;gap:8px"><span>New launch angle</span> <span class="m" id="prnv"></span></label>
+    <input type="range" id="prn" min="20" max="80" step="1" value="45">
+    <div class="eq" id="preq2"></div>
+    <p id="prout" aria-live="polite"></p>
+   </div>
   </div>
-  <div>
-   <ol>
-    <li><b>Fulcrum block:</b> stack 7 sticks and wrap a rubber band tightly around each end.</li>
-    <li><b>Arm:</b> stack the last 2 sticks and band them tightly at <b>one end only</b>. That band holds the end fixed; it isn't a free hinge.</li>
-    <li><b>Join:</b> pry the 2 arm sticks apart and slide the block between them, crosswise, near the hinge.</li>
-    <li><b>Lock:</b> wrap a rubber band in an X where the block and the arm cross.</li>
-    <li><b>Bucket:</b> stick the bottle cap to the free end of the top stick.</li>
-    <li><b>Launch:</b> load a pom-pom, press the cap down, let go. The top stick bends over the block, then springs straight. The pom-pom flies up and over the tied end, so aim that end at your target.</li>
-   </ol>
-   <p>Point out both machines: the <b>block</b> is the lever's fulcrum, and the <b>bent top stick</b> is the spring that stores the energy. The tight band only holds the end still.</p>
+  <p><b>4. Test it.</b> Put a cup or a paper target at that distance and launch. How close did you get? If it lands short, that is mostly the air slowing the pom-pom. The formula also assumes it lands at the height it left, so aim for a target about as high as the cap.</p>
+  <p>Try several angles and write down each distance. Divide every distance by your longest one, and your table should come out close to <math><mrow><mi>sin</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mn>2</mn><mo>&#x2062;</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow></math>: sine, discovered with craft sticks.</p>
+  <h3 style="margin-top:32px">Next challenges</h3>
+  <div class="tests" style="margin-top:12px">
+   <div><h3>Stiffer spring</h3><p>Use 3 sticks in the arm instead of 2. A stiffer stick stores more energy for the same press. Work out the new launch speed: how much faster is it?</p></div>
+   <div><h3>Make it pivot</h3><p>Swap the tight band for a pencil axle so the arm swings freely, then power it with a stretched band from the short end to the base. Now you can watch a true catapult swing.</p></div>
   </div>
- </div>
- <div class="wrap tests">
-  <div><h3>Move the fulcrum</h3><p>Slide the block toward the hinge, then toward the cap. That changes the ratio of the stick's two parts. Which ratio throws farther? Which needs a harder press?</p></div>
-  <div><h3>Change the angle</h3><p>Try 5, 7 and 9 sticks in the block. A taller block changes the launch angle.</p></div>
-  <div><h3>Stiffer spring</h3><p>Use 3 sticks in the arm instead of 2. A stiffer stick stores more energy for the same press. Mark the floor every 50 cm and record each distance.</p></div>
-  <div><h3>Make it pivot</h3><p>Swap the tight band for a pencil axle so the arm swings freely, then power it with a stretched band from the short end to the base. Now you can watch a true catapult swing.</p></div>
  </div>
 </section>
 
@@ -1442,6 +1488,24 @@ document.querySelectorAll('.tk').forEach(b=>b.addEventListener('click',()=>{TL=+
   $('tsl').value=Math.round(Math.atan2(Math.max(0,TY-p.y),Math.max(0,p.x-TX))*180/Math.PI);drawTilt()});
  for(const n of['pointerup','pointercancel'])h.addEventListener(n,()=>on=false)}
 
+// ---- Predict your own throw: speed from a test throw, then the distance at a new angle ----
+function drawPr(){
+ const G9=9.8,a=+$('pra').value,R=$('prd').value/100,n=+$('prn').value,S=d=>Math.sin(2*d*Math.PI/180),v=+Math.sqrt(R*G9/S(a)).toFixed(2),N=v*v*S(n)/G9,f=x=>x.toFixed(2),same=a===n;
+ $('prav').innerHTML=tex(`θ=${a}°`);$('prdv').textContent=f(R)+' m';$('prnv').innerHTML=tex(`θ=${n}°`);
+ $('preq').innerHTML=tex(`v=\\sqrt{\\frac{Rg}{\\sin(2θ)}}`,true)+tex(`v=\\sqrt{\\frac{${f(R)}\\times9.8}{\\sin${2*a}°}}≈${f(v)}\\text{ m/s}`,true);
+ $('preq2').innerHTML=tex(`R=\\frac{v^2\\sin(2θ)}{g}`,true)+tex(`R=\\frac{${f(v)}^2\\times\\sin${2*n}°}{9.8}≈${f(N)}\\text{ m}`,true);
+ $('prout').textContent=same?'Same angle, same distance. Pick a new one.':`It should land ${f(N)} m away.`;
+ const ink=css('--ink'),up=css('--up'),hot=css('--hot'),bg=css('--card'),GY=205,top=d=>(v*Math.sin(d*Math.PI/180))**2/(2*G9),W=Math.max(R,N),K=Math.min(390/W,165/Math.max(top(a),top(n))),X=m=>35+K*m;
+ const tx=(x,y,q,c)=>`<text x="${x}" y="${y}" font-size="14" font-weight="700" text-anchor="middle" fill="${c}" stroke="${bg}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${q}</text>`;
+ const arc=(d,D,c,x='')=>{const p=[];for(let i=0;i<=50;i++){const m=D*i/50;p.push(X(m).toFixed(1)+','+(GY-K*4*top(d)*(m/D)*(1-m/D)).toFixed(1))}return `<polyline points="${p.join(' ')}" fill="none" stroke="${c}" stroke-width="3.5" ${x}/>`};
+ const step=[.5,1,2,5].find(q=>q*K>=34)||5;let marks='';for(let m=0;X(m)<=450;m+=step)marks+=`<line x1="${X(m)}" x2="${X(m)}" y1="${GY}" y2="${GY+7}" stroke="#fff" stroke-width="2"/><text x="${X(m)}" y="${GY+25}" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">${m}${m?'':' m'}</text>`;
+ const ya=GY-K*top(a)-9,yn=GY-K*top(n)-9,clash=Math.abs(ya-yn)<17&&Math.abs(X(R/2)-X(N/2))<90;
+ $('prv').innerHTML=`<rect x="0" y="${GY}" width="460" height="45" fill="${css('--grass')}"/><line x1="0" x2="460" y1="${GY}" y2="${GY}" stroke="${ink}" stroke-width="2.5"/>${marks}${arc(a,R,up,'stroke-dasharray="6 6"')}${same?'':arc(n,N,hot)}
+ <circle cx="${X(R)}" cy="${GY-6}" r="6" fill="${up}" stroke="${bg}"/>${same?'':`<circle cx="${X(N)}" cy="${GY-6}" r="6" fill="${hot}" stroke="${bg}"/>`}
+ ${tx(X(R/2),clash&&ya>yn?ya+28:ya,`test: ${a}°`,up)}${same?'':tx(X(N/2),clash&&ya<=yn?yn+28:yn,`predicted: ${n}°`,hot)}`;
+}
+for(const i of['pra','prd','prn'])$(i).addEventListener('input',drawPr);
+
 const tri=$('tri'),pa=$('pa'),pb=$('pb');
 function drawPy(){
  const a=+pa.value,b=+pb.value,c2=a*a+b*b,c=Math.sqrt(c2),ci=Number.isInteger(c),cs=ci?String(c):c.toFixed(2);
@@ -1470,9 +1534,9 @@ function drawPy(){
 }
 pa.addEventListener('input',drawPy);pb.addEventListener('input',drawPy);
 document.querySelectorAll('#pyth .pre button').forEach(bt=>bt.addEventListener('click',()=>{pa.value=bt.dataset.a;pb.value=bt.dataset.b;drawPy()}));
-fStart();drawTilt();drawUp();drawUC();drawYX();aGo();update();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy();
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{FT.forEach((_,i)=>drawFind(i));drawTilt();drawUp();drawUC();drawYX();drawArc();draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy()});
-new MutationObserver(()=>{FT.forEach((_,i)=>drawFind(i));drawTilt();drawUp();drawUC();drawYX();drawArc();draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+fStart();drawTilt();drawUp();drawUC();drawYX();aGo();update();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy();drawPr();
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{FT.forEach((_,i)=>drawFind(i));drawTilt();drawUp();drawUC();drawYX();drawArc();draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy();drawPr()});
+new MutationObserver(()=>{FT.forEach((_,i)=>drawFind(i));drawTilt();drawUp();drawUC();drawYX();drawArc();draw();drawStick();drawLever();drawEnergy();BND.forEach(drawBand);drawTen();drawTor();drawCw();drawPy();drawPr()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

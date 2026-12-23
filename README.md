@@ -6,7 +6,7 @@ Interactive lessons to go with hands-on builds. Plain HTML, with no build step.
 
 ## Lessons
 
-- [Catapults and the arc they throw](catapults/): levers and the Law of the Lever, stored energy, catapult and trebuchet history, a trebuchet physics sandbox, sine and cosine, and a craft-stick catapult build.
+- [Catapults and the arc they throw](catapults/): levers and the Law of the Lever, stored energy, catapult and trebuchet history, a trebuchet physics sandbox, a craft-stick catapult build, sine and cosine, the parabola, and predicting your own throw.
 
 ## Run it locally
 
