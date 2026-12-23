@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catapults and the arc</title>
+<meta name="claude:search" content="An illustrated beginner lesson on levers, catapults and the math of a thrown projectile. Visitors slide a fulcrum to see the force-versus-speed trade, follow how a lever becomes a catapult, use the Pythagorean theorem, step through potential and kinetic energy, launch ballista and onager close-ups, tune a physics-simulated trebuchet, compare fixed, pinned and elastic joints, drag launch angle and speed to watch a parabolic arc, tilt a stick to see sine and cosine, and compare the basic formulas with the calculus derivation side by side. Ends with a craft-stick build.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ef,#14161b);--ink:light-dark(#1d1a16,#efe9de);--sky:light-dark(#9fd3f2,#1b2a44);--sky2:light-dark(#e3f3fc,#2a3d5c);--wood:#8a5a2b;--wood2:#5e3b18;--stone:light-dark(#b9b2a6,#6c6a66);--grass:light-dark(#7cae54,#3f6a2c);--hot:#d6332a;--up:#1f6fd1;--fwd:#d6332a;--card:light-dark(#fff,#1e2128);--mute:light-dark(#5d564c,#b4ac9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+p{max-width:68ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
+input:focus-visible{outline:3px solid var(--up);outline-offset:2px}
+.m{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hero{background:linear-gradient(var(--sky),var(--sky2));padding-bottom:0}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(16px,3vw,40px);align-items:end}
+#hero .lede{font-size:19px}
+#stage{width:100%;height:clamp(260px,42vw,440px);display:block}
+.ctl{background:var(--card);border-radius:14px;padding:14px 16px;margin-top:14px;box-shadow:0 2px 10px #0002}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.read div{text-align:center}.read b{display:block;font:800 26px Alegreya,serif;color:var(--hot)}.read span{font-size:14px;color:var(--mute)}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--hot);color:#fff;font:700 16px "Source Sans 3",sans-serif;cursor:pointer;margin-top:8px}
+@media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="hero" class="band">
+ <div class="wrap">
+  <div>
+   <h1>Catapults and the arc they throw</h1>
+   <p class="lede">A catapult stores energy slowly and lets it go all at once. What happens next, the arc through the air, is some of the most beautiful simple math there is.</p>
+   <div class="ctl">
+    <label for="ang">Launch angle <span class="m" id="angv">45°</span></label>
+    <input type="range" id="ang" min="5" max="85" value="45">
+    <label for="spd">Launch speed <span class="m" id="spdv">20 m/s</span></label>
+    <input type="range" id="spd" min="8" max="30" value="20">
+    <div class="read">
+     <div><b class="m" id="rR">–</b><span>distance from release</span></div>
+     <div><b class="m" id="rH">–</b><span>peak height</span></div>
+     <div><b class="m" id="rT">–</b><span>time in air</span></div>
+    </div>
+    <button class="btn" id="fire" type="button">Launch</button>
+   </div>
+  </div>
+  <svg id="stage" role="img" aria-label="A trebuchet: the falling counterweight swings the arm up, and the stone is released along a curved arc"></svg>
+ </div>
+</section>
+
+<style>
+#lev .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(16px,4vw,48px);align-items:center}
+#lever{width:100%;height:auto;display:block;overflow:visible}
+.lread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}@media(max-width:420px){.lread{grid-template-columns:minmax(0,1fr)}}
+.lread div{background:var(--card);border-radius:12px;padding:10px 12px}.lread b{display:block;font:800 24px Alegreya,serif;color:var(--hot)}.lread span{font-size:14px;color:var(--mute)}
+#law{background:var(--wood2);color:#f6ecdc;border-radius:14px;padding:16px 18px;margin:12px 0}
+#law h3{color:#ffd9a0;font-size:26px}#law p{margin:.4em 0}#law .rule{font-size:19px;font-weight:700}
+.lawrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center;margin:10px 0}
+.lawrow div{background:#ffffff14;border-radius:10px;padding:8px 6px}.lawrow b{display:block;font:800 26px Alegreya,serif;color:#ffd9a0}.lawrow span{font-size:14px}
+#lawop{font:800 30px Alegreya,serif;color:#ffd9a0;min-width:1em}
+#zone{font-weight:700}
+.classes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.classes svg{width:100%;height:70px;display:block}
+.classes p{font-size:15px;margin:.2em 0}
+@media(max-width:760px){#lev .wrap,.classes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="lev" class="band">
+ <div class="wrap">
+  <div>
+   <h2>It starts with a lever</h2>
+   <p>A lever is a stiff bar that pivots on a point called the <b>fulcrum</b>. Push one end and the other end moves. The fulcrum splits the bar into two <b>arms</b>, and their lengths make a <b>ratio</b>. That one number tells you the whole trade: <b>more force</b> or <b>more speed</b>, never both.</p>
+   <label for="fp" style="font-weight:600;display:flex;justify-content:space-between">Fulcrum on a 60 cm board <span class="m" id="fpv"></span></label>
+   <input type="range" id="fp" min="10" max="50" step="5" value="30">
+   <label for="cn" style="font-weight:600;display:flex;justify-content:space-between">Coins on your end <span class="m" id="cnv"></span></label>
+   <input type="range" id="cn" min="0" max="40" value="5">
+   <p id="tip" style="font-weight:700;margin:.3em 0"></p>
+   <div id="law">
+    <h3>The Law of the Lever</h3>
+    <p class="rule">A lever balances when force × distance from the fulcrum is the same on both sides.</p>
+    <div class="lawrow m">
+     <div><b id="lawA">–</b><span id="lawAt"></span></div>
+     <strong id="lawop">=</strong>
+     <div><b id="lawB">–</b><span id="lawBt"></span></div>
+    </div>
+    <p id="lawmsg" style="font-weight:700"></p>
+    <p><b>Same work on both sides.</b> Work is force × how far you move something. Push with less force and you have to push farther. Push with more force and you don't have to push as far. <span class="m" id="lawwork"></span></p>
+    <p style="font-size:14px">Archimedes proved the balance rule in Greek Sicily around 250 BC.</p>
+   </div>
+   <div class="lread">
+    <div><b class="m" id="lR">–</b><span>arm ratio (your arm : load arm)</span></div>
+    <div><b class="m" id="lF">–</b><span>coins needed on your end to lift the 10</span></div>
+    <div><b class="m" id="lD">–</b><span>load end moves when your end moves 1 cm</span></div>
+   </div>
+   <p id="zone"></p>
+   <p style="font-size:14px;color:var(--mute)">The bar's own weight is ignored.</p>
+  </div>
+  <svg id="lever" viewBox="0 -60 600 300" role="img" aria-label="A lever on a fulcrum with an effort arrow on the left and a stone on the right; arcs show how far each end travels"></svg>
+ </div>
+ <div class="wrap classes">
+  <div><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="10" y1="40" x2="190" y2="40" stroke="var(--wood)" stroke-width="6"/><path d="M100 42 L88 64 H112Z" fill="var(--ink)"/><path d="M20 8 V32" stroke="var(--up)" stroke-width="4"/><path d="M14 26 L20 36 L26 26Z" fill="var(--up)"/><rect x="166" y="20" width="22" height="18" rx="3" fill="var(--stone)"/></svg><h3>Class 1: fulcrum in the middle</h3><p>Seesaw, crowbar, scissors. <b>Every catapult and trebuchet arm.</b></p></div>
+  <div><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="10" y1="40" x2="190" y2="40" stroke="var(--wood)" stroke-width="6"/><path d="M14 42 L2 64 H26Z" fill="var(--ink)"/><rect x="89" y="20" width="22" height="18" rx="3" fill="var(--stone)"/><path d="M180 64 V44" stroke="var(--up)" stroke-width="4"/><path d="M174 50 L180 40 L186 50Z" fill="var(--up)"/></svg><h3>Class 2: load in the middle</h3><p>Wheelbarrow, nutcracker. Always gains force.</p></div>
+  <div><svg viewBox="0 0 200 70" aria-hidden="true"><line x1="10" y1="40" x2="190" y2="40" stroke="var(--wood)" stroke-width="6"/><path d="M14 42 L2 64 H26Z" fill="var(--ink)"/><path d="M100 64 V44" stroke="var(--up)" stroke-width="4"/><path d="M94 50 L100 40 L106 50Z" fill="var(--up)"/><rect x="166" y="20" width="22" height="18" rx="3" fill="var(--stone)"/></svg><h3>Class 3: effort in the middle</h3><p>Tweezers, fishing rod, your forearm. Always gains speed.</p></div>
+ </div>
+</section>
+
+<style>
+#bridge{background:var(--card)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:16px}
+.flow div{border-top:4px solid var(--hot);padding-top:10px}
+.flow svg{width:100%;height:90px;display:block;margin-bottom:6px}
+.note{background:var(--bg);border-radius:12px;padding:14px 16px;margin-top:22px;max-width:none}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="bridge" class="band">
+ <div class="wrap">
+  <h2>From lever to catapult</h2>
+  <p>A catapult is a class 1 lever with the fulcrum set for <b>speed</b>: a short end you push, a long end that throws. Add a way to store energy and a way to stop the arm, and the seesaw becomes a launcher.</p>
+  <div class="flow">
+   <div><svg viewBox="0 0 160 90" aria-hidden="true"><line x1="10" y1="50" x2="150" y2="50" stroke="var(--wood)" stroke-width="6"/><path d="M50 52 L40 78 H60Z" fill="var(--ink)"/></svg><h3>A lever</h3><p>Move the fulcrum toward the pushing end for a ratio like 1 : 4. Now a short push makes the far end sweep 4 times as far, 4 times as fast.</p></div>
+   <div><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="4" y="80" width="152" height="6" rx="2" fill="var(--wood2)"/><line x1="12" y1="58" x2="150" y2="22" stroke="var(--wood)" stroke-width="6"/><path d="M50 50 L40 80 H60Z" fill="var(--ink)"/><path d="M18 57 L22 64 L14 68 L22 72 L14 76 L18 80" fill="none" stroke="var(--hot)" stroke-width="3"/></svg><h3>Store energy</h3><p>A stretched rubber band, twisted rope or raised weight does the pushing for you, all at once.</p></div>
+   <div><svg viewBox="0 0 160 90" aria-hidden="true"><rect x="4" y="80" width="152" height="6" rx="2" fill="var(--wood2)"/><line x1="12" y1="72" x2="122" y2="40" stroke="var(--wood)" stroke-width="6" stroke-linecap="round"/><path d="M52 62 L42 80 H62Z" fill="var(--ink)"/><path d="M110 22 L114 40 H140 L144 22" fill="var(--card)" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/><circle cx="127" cy="31" r="7" fill="var(--stone)" stroke="#0005"/><text x="127" y="14" font-size="11" font-weight="700" text-anchor="middle" fill="var(--hot)">bucket</text></svg><h3>Add a bucket</h3><p>A cup or bottle cap on the long end holds the stone while the arm speeds up.</p></div>
+   <div><svg viewBox="0 0 160 90" role="img" aria-label="Arm swings from start position A up to position B, where it hits the padded crossbar; the bucket is tilted with the arm and the ball leaves it along a curved path"><rect x="0" y="80" width="160" height="6" rx="2" fill="var(--wood2)"/>
+<g opacity=".35"><line x1="70" y1="76" x2="8.9" y2="65.2" stroke="var(--wood)" stroke-width="6" stroke-linecap="round" stroke-dasharray="7 4"/><g transform="translate(8.9 65.2) rotate(10) scale(.7)"><path d="M-9 -8 L-6 3 H6 L9 -8" fill="none" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/></g><circle cx="9.5" cy="61.5" r="4" fill="var(--stone)"/></g>
+<path d="M1.1 63.8 A70 70 0 0 1 57.8 7.1" fill="none" stroke="var(--up)" stroke-width="2" stroke-dasharray="5 4"/><path d="M8 50 A62 62 0 0 1 22 24" fill="none" stroke="var(--up)" stroke-width="1.5" opacity=".6"/><path d="M-3 -4 L5 0 L-3 4Z" transform="translate(58.5 7) rotate(-10)" fill="var(--up)"/>
+<rect x="73" y="37" width="5" height="43" fill="var(--wood2)"/><rect x="63" y="29" width="16" height="8" rx="3" fill="var(--hot)"/>
+<path d="M82 27 l6 -4 M83 33 l7 0 M82 39 l6 4" stroke="var(--ink)" stroke-width="1.5"/>
+<line x1="70" y1="76" x2="59.2" y2="14.9" stroke="var(--wood)" stroke-width="6" stroke-linecap="round"/><circle cx="70" cy="76" r="3.5" fill="var(--ink)"/>
+<g transform="translate(59.2 14.9) rotate(80) scale(.7)"><path d="M-9 -8 L-6 3 H6 L9 -8" fill="var(--card)" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/></g>
+<path d="M65 14 Q116 4 150 26" fill="none" stroke="var(--hot)" stroke-width="2" stroke-dasharray="4 4"/><circle cx="150" cy="26" r="6" fill="var(--stone)" stroke="#0005"/>
+<text x="4" y="78" font-size="11" font-weight="700" fill="var(--up)">A</text><text x="40" y="14" font-size="11" font-weight="700" fill="var(--up)">B</text></svg><h3>Stop the arm</h3><p>The arm swings from A to B and hits the crossbar. It stops; the stone doesn't, so it leaves the tilted bucket in the direction it was already moving, at the arm's top speed.</p></div>
+  </div>
+  <p class="note"><b>The craft-stick catapult is a lever and a spring at once.</b> Its arm is tied tight at one end, so it can't swing freely. Pressing the cap bends the stick over the block, and the bend stores the energy. Let go and it snaps straight in a few hundredths of a second, too fast to see. A real catapult arm is stiff and turns on an axle, and a separate rope, beam or weight supplies the energy, so you can watch it swing.</p>
+ </div>
+</section>
+
+<style>
+#energy .joints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:16px 0 8px}
+#energy .joints>div{background:var(--card);border-radius:14px;padding:16px}
+#energy .joints svg{width:100%;height:96px;display:block;margin-bottom:6px}
+#energy .tag{display:inline-block;font-size:14px;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff;margin-bottom:6px}
+.ewrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;margin-top:30px}
+#esk{width:100%;height:auto;display:block}
+.stages{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.stages button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--wood);background:transparent;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.stages button[aria-pressed=true]{background:var(--wood);color:#fff}
+.stages button:focus-visible{outline:3px solid var(--up);outline-offset:2px}
+.eb{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:9px 0;font-weight:600;font-size:15px}
+.eb i{display:block;height:18px;border-radius:9px;transition:width .5s}
+#ecap{font-weight:600;min-height:3.2em}
+@media(max-width:760px){#energy .joints,.ewrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="energy" class="band">
+ <div class="wrap">
+  <h2>Where the energy lives</h2>
+  <p><b>Potential energy</b> is stored energy: in a bent stick, a stretched band, or something lifted high. <b>Kinetic energy</b> is the energy of motion. A catapult is a machine for turning one into the other, fast. How each part is fastened decides where the energy can be stored.</p>
+  <div class="joints">
+   <div><svg viewBox="0 0 200 96" aria-hidden="true"><rect x="8" y="30" width="26" height="40" rx="4" fill="var(--wood2)"/><path d="M14 30 V70 M22 30 V70" stroke="var(--hot)" stroke-width="3"/><path d="M30 50 Q110 50 186 78" fill="none" stroke="var(--wood)" stroke-width="7" stroke-linecap="round"/><path d="M30 50 H186" stroke="var(--wood)" stroke-width="2" stroke-dasharray="4 5" opacity=".6"/><path d="M186 30 V62" stroke="var(--up)" stroke-width="4"/><path d="M180 56 L186 68 L192 56Z" fill="var(--up)"/></svg>
+    <span class="tag" style="background:var(--wood2)">Fixed</span><h3>Tied, knotted or glued</h3><p>The end can't turn. If you push the stick, it has to <b>bend</b>, and the bend stores energy like a spring. This is the craft-stick catapult's tight band.</p></div>
+   <div><svg viewBox="0 0 200 96" aria-hidden="true"><path d="M36 50 L180 22" stroke="var(--wood)" stroke-width="7" stroke-linecap="round"/><path d="M36 50 L180 78" stroke="var(--wood)" stroke-width="2" stroke-dasharray="4 5" opacity=".6"/><path d="M168 32 A60 60 0 0 1 168 68" fill="none" stroke="var(--up)" stroke-width="2"/><circle cx="36" cy="50" r="11" fill="var(--stone)" stroke="var(--ink)" stroke-width="2"/><circle cx="36" cy="50" r="3" fill="var(--ink)"/></svg>
+    <span class="tag" style="background:var(--up)">Pinned</span><h3>An axle or pencil</h3><p>The arm <b>turns freely</b> and stays straight. It stores nothing on its own, so something else must push it. This is a real catapult's pivot.</p></div>
+   <div><svg viewBox="0 0 200 96" aria-hidden="true"><rect x="8" y="70" width="184" height="10" rx="3" fill="var(--wood2)"/><path d="M40 72 L44 22" stroke="var(--wood2)" stroke-width="6"/><path d="M44 30 L170 14" stroke="var(--wood)" stroke-width="7" stroke-linecap="round"/><path d="M60 28 Q62 50 58 70 M70 27 Q74 50 66 70" fill="none" stroke="var(--hot)" stroke-width="3"/></svg>
+    <span class="tag" style="background:var(--hot)">Elastic</span><h3>A band that stretches</h3><p>The band itself <b>stretches</b> and stores the energy. Pair it with a pinned arm and the band is the engine while the arm is just the lever.</p></div>
+  </div>
+  <div class="ewrap">
+   <svg id="esk" viewBox="0 0 520 170" role="img" aria-label="Craft-stick catapult at the chosen moment of the throw, with the stone's path"></svg>
+   <div>
+    <h3>Follow the energy through one throw</h3>
+    <div class="stages" role="group" aria-label="Moment in the throw">
+     <button type="button" id="st0" aria-pressed="true">Pressed down</button>
+     <button type="button" id="st1" aria-pressed="false">Just released</button>
+     <button type="button" id="st2" aria-pressed="false">Top of the arc</button>
+     <button type="button" id="st3" aria-pressed="false">About to land</button>
+    </div>
+    <div class="eb"><span style="color:var(--wood)">Stored in the bend</span><i id="e0" style="background:var(--wood)"></i><span class="m" id="v0"></span></div>
+    <div class="eb"><span style="color:var(--hot)">Motion</span><i id="e1" style="background:var(--hot)"></i><span class="m" id="v1"></span></div>
+    <div class="eb"><span style="color:var(--up)">Height</span><i id="e2" style="background:var(--up)"></i><span class="m" id="v2"></span></div>
+    <div class="eb"><span style="color:var(--mute)">Lost: wobble, sound, heat</span><i id="e3" style="background:var(--stone)"></i><span class="m" id="v3"></span></div>
+    <p id="ecap"></p>
+    <p style="font-size:14px;color:var(--mute)">Shares out of 100 are rounded for teaching, not measured.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px}
+.types article{background:var(--card);border-radius:14px;padding:18px}
+.types svg{width:100%;height:110px;display:block;margin-bottom:8px}
+.types svg.big{height:auto;aspect-ratio:300/180;background:light-dark(#eef7fc,#182231);border-radius:10px}
+.types small{display:block;color:var(--mute);font-size:15px}
+.types .row{display:flex;align-items:center;gap:12px;margin:8px 0 4px}
+.types .row .btn{margin:0}
+.types .cap{font-weight:700;font-size:15px;min-height:1.5em;margin:4px 0}
+.types .eg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--mute);flex:1}
+.types .eg span{display:block;height:12px;border-radius:6px;background:light-dark(#e8e1d4,#2c3039);overflow:hidden}
+.types .eg i{display:block;height:100%;width:0;background:var(--hot)}
+.types .link{border-left:4px solid var(--hot);padding-left:10px;font-size:15px}
+@media(max-width:1000px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.types{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="types">
+ <div class="wrap">
+  <h2>Three ways to store the energy</h2>
+  <p>Every catapult winds up energy and releases it into a throwing arm. They're named for where that energy lives. Press Launch to watch it wind up and let go.</p>
+  <div class="types">
+   <article>
+    <svg class="big" id="tsv" viewBox="0 0 300 180" role="img" aria-label="Bow catapult seen from above: a winch pulls the bowstring back, bending the two arms; the trigger releases and the bolt flies forward"></svg>
+    <div class="row"><button class="btn" id="tgo" type="button">Launch</button><div class="eg">stored<span><i id="tbar"></i></span></div></div>
+    <p class="cap" id="tcap">Ready. Seen from above.</p>
+    <h3>Tension</h3><p>The two arms <b>bend</b> as the winch drags the string back. The trigger lets go, the arms spring straight and whip the string forward.</p>
+    <p class="link">Same as our craft-stick catapult: energy stored by <b>bending</b>.</p>
+    <small>Greek belly-bow (gastraphetes), crossbows</small>
+   </article>
+   <article>
+    <svg class="big" id="osv" viewBox="0 0 300 180" role="img" aria-label="Onager seen from the side: a winch pulls the arm down, twisting a rope bundle; released, the arm swings up, hits the padded crossbar and the stone flies on"></svg>
+    <div class="row"><button class="btn" id="ogo" type="button">Launch</button><div class="eg">stored<span><i id="obar"></i></span></div></div>
+    <p class="cap" id="ocap">Ready. Seen from the side.</p>
+    <h3>Torsion</h3><p>Pulling the arm down <b>twists</b> a thick bundle of rope. Released, it untwists, the arm slams into the padded crossbar and stops, and the stone keeps going.</p>
+    <p class="link">Same as a wound-up rubber band: energy stored by <b>twisting</b>.</p>
+    <small>Ballista (two rope springs), onager (one)</small>
+   </article>
+   <article>
+    <svg class="big" id="csv" viewBox="0 0 300 180" role="img" aria-label="Counterweight trebuchet seen from the side: winching the arm down lifts the weight; released, the weight falls, the long arm whips up and the sling throws the stone"></svg>
+    <div class="row"><button class="btn" id="cgo" type="button">Launch</button><div class="eg">stored<span><i id="cbar"></i></span></div></div>
+    <p class="cap" id="ccap">Ready. The weight hangs at the bottom.</p>
+    <h3>Counterweight</h3><p>Winching the long arm down <b>lifts</b> the heavy weight. Let go and gravity pulls the weight down, the long arm whips up, and the sling flings the stone.</p>
+    <p class="link">Same as lifting a book onto a shelf: energy stored by <b>lifting</b>. Gravity pulls the same every time.</p>
+    <small>Counterweight trebuchet</small>
+   </article>
+  </div>
+ </div>
+</section>
+
+<style>
+#history{background:var(--wood2);color:#f6ecdc}
+#history p{color:#f1e2cb}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
+.tl>div{background:#ffffff12;border-radius:14px;padding:16px}
+.tl svg{width:100%;height:80px;display:block;margin-bottom:6px}
+.tl .era{display:inline-block;font-size:13px;font-weight:700;background:#ffd9a0;color:#3b2410;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.tl h3{color:#ffd9a0}
+.tl .lim{font-size:15px;border-top:1px solid #ffffff33;padding-top:8px;margin-top:8px}
+.won{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.won div{border-top:4px solid #ffb27a;padding-top:8px}
+.won h3{color:#ffd9a0}
+#history a{color:#ffd9a0}
+@media(max-width:960px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.won{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="history" class="band">
+ <div class="wrap">
+  <h2>From catapult to trebuchet</h2>
+  <p>Over many centuries, builders kept looking for a steadier, stronger way to store the energy for a throw. The winner turned out to be the simplest: a lever, a sling and a heavy weight.</p>
+  <div class="tl">
+   <div><svg viewBox="0 0 160 80" aria-hidden="true"><path d="M30 10 Q70 40 30 70" fill="none" stroke="#c98b4a" stroke-width="7" stroke-linecap="round"/><path d="M30 10 L96 40 L30 70" fill="none" stroke="#f6ecdc" stroke-width="2"/><line x1="96" y1="40" x2="150" y2="40" stroke="#ffb27a" stroke-width="3"/><path d="M146 34 L156 40 L146 46Z" fill="#ffb27a"/></svg>
+    <span class="era">Ancient Greece</span><h3>Bend a bow</h3><p>Giant bows such as the Greek belly-bow store energy by <b>bending</b>, like a crossbow.</p><p class="lim">Limit: a bow only stores as much as it can bend without breaking.</p></div>
+   <div><svg viewBox="0 0 160 80" aria-hidden="true"><rect x="10" y="66" width="140" height="8" rx="2" fill="#3b2410"/><circle cx="54" cy="60" r="13" fill="#c9a46a" stroke="#7a5a2a" stroke-width="2"/><path d="M45 51 L63 69 M63 51 L45 69" stroke="#7a5a2a" stroke-width="2"/><line x1="54" y1="60" x2="104" y2="12" stroke="#c98b4a" stroke-width="6" stroke-linecap="round"/><rect x="104" y="20" width="22" height="10" rx="4" fill="#ffb27a"/></svg>
+    <span class="era">Greek and Roman</span><h3>Twist rope</h3><p>Springs of twisted sinew or hair store energy by <b>twisting</b>: two springs on a ballista, one on an onager. An Athenian record from 338–326 BC already lists torsion catapults and their hair springs.</p><p class="lim">Limit: tricky to build and keep tuned. In the West they had mostly given way to the next design by the 6th–8th centuries AD.</p></div>
+   <div><svg viewBox="0 0 160 80" aria-hidden="true"><rect x="10" y="72" width="140" height="6" rx="2" fill="#3b2410"/><path d="M70 72 L80 34 L90 72" fill="none" stroke="#c98b4a" stroke-width="5"/><line x1="30" y1="16" x2="110" y2="44" stroke="#c98b4a" stroke-width="5" stroke-linecap="round"/><path d="M110 44 L122 66 M114 44 L134 64 M118 44 L146 62" stroke="#f6ecdc" stroke-width="1.5"/><g fill="#f6ecdc"><circle cx="122" cy="60" r="4"/><circle cx="134" cy="58" r="4"/><circle cx="146" cy="56" r="4"/></g><path d="M30 16 L24 30" stroke="#f6ecdc" stroke-width="1.5"/><circle cx="24" cy="34" r="5" fill="#b9b2a6"/></svg>
+    <span class="era">China, 4th century BC</span><h3>Pull ropes</h3><p>The <b>traction trebuchet</b>: a crew yanks ropes on the short arm, and a sling on the long arm throws. It reached across Eurasia by the 6th century AD. In a 1991 test, a practiced crew fired about four shots a minute.</p><p class="lim">Limit: only as strong, and as steady, as the people pulling, so aim was hard to repeat.</p></div>
+   <div><svg viewBox="0 0 160 80" aria-hidden="true"><rect x="10" y="72" width="140" height="6" rx="2" fill="#3b2410"/><path d="M66 72 L80 30 L94 72" fill="none" stroke="#c98b4a" stroke-width="5"/><line x1="22" y1="58" x2="112" y2="12" stroke="#c98b4a" stroke-width="5" stroke-linecap="round"/><line x1="112" y1="12" x2="112" y2="22" stroke="#f6ecdc" stroke-width="2"/><rect x="100" y="22" width="24" height="22" rx="3" fill="#b9b2a6"/><path d="M22 58 L28 70" stroke="#f6ecdc" stroke-width="1.5"/><circle cx="30" cy="70" r="5" fill="#b9b2a6"/></svg>
+    <span class="era">Egypt and Syria, by 1187</span><h3>Drop a weight</h3><p>The <b>counterweight trebuchet</b> swaps the crew for a heavy box of weight. The oldest known description and drawing is in a manual written around 1187 for Saladin, who ruled Egypt and Syria. Nobody knows for sure where it was invented. It was in use in England by 1217, and Persian engineers built them for the Mongols at the siege of Xiangyang, China, around 1272.</p><p class="lim">Trade-off: winching a heavy weight back up takes time between shots.</p></div>
+  </div>
+  <h3 style="margin-top:28px">Why the counterweight won</h3>
+  <div class="won">
+   <div><h3>Same drop, same throw</h3><p>Gravity pulls the same every time, so each shot can match the last. A pulling crew can't.</p></div>
+   <div><h3>Bigger weight, bigger throw</h3><p>To throw farther, add weight. You don't need more people or thicker springs. Try it in the sandbox below.</p></div>
+   <div><h3>It's the lever you already know</h3><p>A class 1 lever set to the speed zone: a big arm ratio, long throwing arm to short weight arm, plus a sling that makes the throwing arm even longer at release.</p></div>
+  </div>
+  <p style="font-size:14px;margin-top:18px">Sources: <a href="https://en.wikipedia.org/wiki/Trebuchet">Trebuchet</a>, <a href="https://en.wikipedia.org/wiki/Mangonel">Mangonel</a> and <a href="https://en.wikipedia.org/wiki/Torsion_siege_engine">Torsion siege engine</a> (Wikipedia); <a href="https://warhistory.org/2020/06/28/torsion-catapults/">Torsion catapults</a> (WarHistory.org); <a href="https://www.historynet.com/?p=3823351">HistoryNet</a>; <a href="https://illumin.usc.edu/the-trebuchet">The Trebuchet</a> (USC Illumin).</p>
+ </div>
+</section>
+
+<style>
+#sandbox{background:light-dark(#163049,#0d1726);color:#eef4fb}
+#sandbox p{color:#d6e4f2}
+#sandbox .sbw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(16px,3vw,36px);align-items:start;margin-top:16px}
+#sbc{width:100%;height:clamp(280px,40vw,460px);display:block;border-radius:12px;background:#9fd3f2}
+#sandbox label{display:flex;justify-content:space-between;font-weight:600;margin-top:6px}
+#sandbox input[type=range]{accent-color:#ff8a3d}
+#sandbox .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+#sandbox .btn{margin:0;background:#ff8a3d;color:#1b1208}
+#sandbox .ghost{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #8fb4d6;background:transparent;color:#eef4fb;font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+#sandbox .chk{display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px}
+#sandbox .chk input{width:20px;height:20px;accent-color:#ff8a3d}
+.sbr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.sbr div{background:#ffffff14;border-radius:10px;padding:8px 10px}.sbr b{display:block;font:800 24px Alegreya,serif;color:#ffb27a}.sbr span{font-size:13px;color:#b9cde2}
+#sbmsg{font-weight:700;min-height:1.6em;margin:8px 0 0;color:#ffd9a0}
+#sandbox table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+#sandbox th,#sandbox td{text-align:left;padding:7px 8px;border-bottom:1px solid #ffffff22}
+#sandbox tr.best td{color:#ffb27a;font-weight:700}
+@media(max-width:860px){#sandbox .sbw{grid-template-columns:minmax(0,1fr)}.sbr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="sandbox" class="band">
+ <div class="wrap">
+  <h2>Trebuchet sandbox: real physics</h2>
+  <p>This one isn't scripted. <b>planck.js</b>, a JavaScript version of the Box2D physics engine, works out the forces on every part hundreds of times a second. Change the design, press Launch, and see what really happens, including designs that flop.</p>
+  <div class="sbw">
+   <div>
+    <label for="sbcw">Counterweight <span class="m" id="sbcwv"></span></label><input type="range" id="sbcw" min="100" max="1000" step="50" value="400">
+    <label for="sbra">Arm ratio (long : short) <span class="m" id="sbrav"></span></label><input type="range" id="sbra" min="2" max="6" step="0.5" value="4">
+    <label for="sbsl">Sling length <span class="m" id="sbslv"></span></label><input type="range" id="sbsl" min="1" max="6" step="0.5" value="3.5">
+    <label for="sbre">Release angle <span class="m" id="sbrev"></span></label><input type="range" id="sbre" min="20" max="70" step="5" value="45">
+    <label for="sbpm">Stone <span class="m" id="sbpmv"></span></label><input type="range" id="sbpm" min="5" max="30" step="5" value="10">
+    <p style="font-size:15px;margin:10px 0 0">The arm ratio is the lever ratio again: at 4 : 1 the throwing tip moves 4 times as far and as fast as the counterweight end. By the Law of the Lever, the weight must be more than 4 times as heavy as the stone just to tip the arm, and much heavier to throw it.</p>
+    <div class="btns"><button class="btn" id="sbgo" type="button">Launch</button><button class="ghost" id="sbreset" type="button">Reset</button><label class="chk" for="sbslow"><input type="checkbox" id="sbslow"> Slow motion</label></div>
+   </div>
+   <div>
+    <canvas id="sbc" role="img" aria-label="Physics-simulated trebuchet: arm, hinged counterweight, sling and stone, with the stone's flight path"></canvas>
+    <p id="sbmsg">Loading the physics engine…</p>
+    <div class="sbr">
+     <div><b class="m" id="sbd">–</b><span>distance from the pivot</span></div>
+     <div><b class="m" id="sbh">–</b><span>peak height</span></div>
+     <div><b class="m" id="sbv">–</b><span>release speed</span></div>
+     <div><b class="m" id="sbe">–</b><span>of the falling weight's energy reached the stone</span></div>
+    </div>
+   </div>
+  </div>
+  <h3 style="margin-top:26px">Your throws</h3>
+  <div class="scroll"><table class="stack" id="sbt"><thead><tr><th>#</th><th>Counterweight</th><th>Arm ratio</th><th>Sling</th><th>Release</th><th>Stone</th><th>Distance</th></tr></thead><tbody></tbody></table></div>
+  <div class="btns"><button class="ghost" id="sbclear" type="button">Clear throws</button></div>
+  <p style="font-size:14px;margin-top:12px">Ignores air drag. The short arm is 1.5 m, the arm itself weighs 60 kg, and the pivot height grows with the arm. Things to try: find the best sling length for your arm, or the lightest counterweight that still throws.</p>
+ </div>
+</section>
+
+<style>
+#pyth .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,48px);align-items:start}
+#tri{width:100%;height:auto;max-height:520px;display:block}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.pre button{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--wood);background:transparent;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.pre button:focus-visible{outline:3px solid var(--up);outline-offset:2px}
+.peq{font:700 20px/1.5 "Source Sans 3",sans-serif;background:var(--card);border-radius:10px;padding:10px 14px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pgrid div{background:var(--card);border-radius:10px;padding:8px 10px}.pgrid b{display:block;font:800 24px Alegreya,serif}.pgrid span{font-size:14px;color:var(--mute)}
+.try{border-left:4px solid var(--wood);padding-left:12px;margin-top:14px}
+@media(max-width:860px){#pyth .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="pyth" class="band">
+ <div class="wrap">
+  <div>
+   <h2>Measure it: the right triangle</h2>
+   <p>Lean a stick against a wall and three lengths appear: how far <b style="color:var(--fwd)">forward</b> the bottom sits, how far <b style="color:var(--up)">up</b> the top reaches, and the <b>slanted</b> stick itself. Together they make a <b>right triangle</b>, with a square corner where the wall meets the floor.</p>
+   <p>The <b>Pythagorean theorem</b> links the three: <b>forward² + up² = slant²</b>. Square the two short sides, add them, and you get the square of the long side. Measure any two, and you can work out the third.</p>
+   <label for="pa" style="font-weight:600;display:flex;justify-content:space-between"><span style="color:var(--fwd)">Forward side</span> <span class="m" id="pav"></span></label>
+   <input type="range" id="pa" min="1" max="12" value="3">
+   <label for="pb" style="font-weight:600;display:flex;justify-content:space-between"><span style="color:var(--up)">Up side</span> <span class="m" id="pbv"></span></label>
+   <input type="range" id="pb" min="1" max="12" value="4">
+   <div class="pre" role="group" aria-label="Whole-number triangles">
+    <button type="button" data-a="3" data-b="4">3, 4, 5</button><button type="button" data-a="6" data-b="8">6, 8, 10</button><button type="button" data-a="5" data-b="12">5, 12, 13</button><button type="button" data-a="5" data-b="5">Equal sides</button>
+   </div>
+   <p class="peq m" id="peq"></p>
+   <div class="pgrid">
+    <div><b class="m" id="pang">–</b><span>angle of the slant</span></div>
+    <div><b class="m" id="psin" style="color:var(--up)">–</b><span>up ÷ slant</span></div>
+    <div><b class="m" id="pcos" style="color:var(--fwd)">–</b><span>forward ÷ slant</span></div>
+   </div>
+   <p id="pdbl" style="font-size:15px;margin-top:10px"></p>
+  </div>
+  <div>
+   <svg id="tri" role="img" aria-label="Right triangle with a square drawn on each side; the two smaller squares together hold as many unit boxes as the big square on the slanted side"></svg>
+   <div class="try">
+    <h3>Measure it yourself</h3>
+    <p>Lean a meter stick against a wall. Measure how far out the bottom is and how high the top is. Square both, add them, and take the square root: you get the stick's length back. Measurements that land within a few millimeters count as a match.</p>
+    <p><b>Make a square corner with string:</b> tie 12 equal sections in a loop of string and pull it into a 3-4-5 triangle. The corner between the 3 and the 4 is a perfect right angle, a trick builders still use.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#split{background:var(--card)}
+#split .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+#stick{width:100%;height:280px;display:block}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0;font-weight:600}
+.bar i{display:block;height:18px;border-radius:9px}
+@media(max-width:760px){#split .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="split" class="band">
+ <div class="wrap">
+  <div>
+   <h2>What “sine” really means</h2>
+   <p>The triangle above showed that <b>up ÷ slant</b> and <b>forward ÷ slant</b> stay the same for a given angle, however big the triangle is. Those two ratios have names: <b style="color:var(--up)">sine</b> and <b style="color:var(--fwd)">cosine</b>.</p>
+   <p>Make the slant exactly 1, a 1-meter stick, and the division disappears: <b style="color:var(--up)">sine</b> is how high the tip reaches and <b style="color:var(--fwd)">cosine</b> is how far out it reaches.</p>
+   <p>For a throw, the launch speed is the slant: sine gives the <b style="color:var(--up)">up-part</b> and cosine the <b style="color:var(--fwd)">forward-part</b>. Tilt up and you trade distance for height.</p>
+   <label for="tilt" style="font-weight:600;display:flex;justify-content:space-between">Tilt the stick <span class="m" id="tiltv">30°</span></label>
+   <input type="range" id="tilt" min="0" max="90" value="30">
+   <div class="bar"><span style="color:var(--up)">sin (up)</span><i id="bs" style="background:var(--up)"></i><span class="m" id="vs"></span></div>
+   <div class="bar"><span style="color:var(--fwd)">cos (forward)</span><i id="bc" style="background:var(--fwd)"></i><span class="m" id="vc"></span></div>
+   <p class="m" id="sc1" style="font-weight:700;background:var(--bg);border-radius:10px;padding:8px 12px;margin-top:10px"></p>
+  </div>
+  <svg id="stick" viewBox="0 0 300 280" role="img" aria-label="A stick leaning at an angle, with its height and reach marked"></svg>
+ </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:16px}
+.steps div{border-top:4px solid var(--wood);padding-top:10px}
+.eq{font:700 20px/1.5 "Source Sans 3",sans-serif;background:var(--card);border-radius:10px;padding:10px 14px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="math">
+ <div class="wrap">
+  <h2>Why the path is a parabola</h2>
+  <p>Ignore the air for a moment. Sideways, nothing pushes or pulls the stone, so it keeps a steady forward speed. Up and down, gravity slows the climb and speeds the fall by the same 9.8 m/s every second. Steady sideways motion plus steady downward pull always draws a parabola.</p>
+  <div class="steps">
+   <div><h3>Time in the air</h3><div class="eq">T = 2 · v · sin θ ÷ g</div><p>Only the up-part decides how long it stays up.</p></div>
+   <div><h3>Peak height</h3><div class="eq">H = (v · sin θ)² ÷ 2g</div><p>A steeper throw climbs higher.</p></div>
+   <div><h3>Distance</h3><div class="eq">R = v² · sin 2θ ÷ g</div><p>Biggest at 45°, the even split of up and forward.</p></div>
+  </div>
+  <p style="margin-top:18px"><b style="color:var(--hot)">Speed matters most.</b> Distance grows with the square of speed: throw twice as fast and it goes four times as far. That's why trebuchet builders obsess over arm length, counterweight and sling.</p>
+ </div>
+</section>
+
+<style>
+#calc{background:var(--card)}
+#calc table{width:100%;border-collapse:collapse;margin-top:16px}
+#calc th,#calc td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid light-dark(#e4dccd,#2e323b)}
+#calc thead th{font:800 20px Alegreya,serif;border-bottom:3px solid var(--wood)}
+#calc thead th:nth-child(2){color:var(--up)}#calc thead th:nth-child(3){color:var(--hot)}
+#calc tbody th{font-weight:700;width:16%}
+#calc .f{display:block;font-weight:700;margin-top:4px;white-space:nowrap;overflow-x:auto}
+#calc td:nth-child(2){width:40%}
+.take{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
+.take div{border-top:4px solid var(--up);padding-top:8px}.take div+div{border-color:var(--hot)}
+@media(max-width:760px){.take{grid-template-columns:minmax(0,1fr)}#calc tbody th{width:auto}}
+</style>
+<section id="calc" class="band">
+ <div class="wrap">
+  <h2>Two ways to describe the same arc</h2>
+  <p>The basic method splits the throw into an up-part and a forward-part and uses formulas. The calculus method starts from one fact, the pull of gravity, and builds everything else from it. Both give the same answers.</p>
+  <table class="stack">
+   <thead><tr><th>Question</th><th>Basic method</th><th>Calculus method</th></tr></thead>
+   <tbody>
+    <tr><th>Splitting the speed</th><td>The speed is the slant of a right triangle; check the split with Pythagoras.<span class="f">forward² + up² = speed²</span></td><td>The same check, as the length of the velocity vector.<span class="f">|v| = √(vx² + vy²)</span></td></tr>
+    <tr><th>Starting point</th><td>Split the launch speed with sine and cosine.<span class="f">up = v·sin θ, forward = v·cos θ</span></td><td>Gravity is the only acceleration.<span class="f">a(t) = (0, −g)</span></td></tr>
+    <tr><th>How fast it moves</th><td>Forward speed stays the same; up-speed drops by 9.8 m/s every second.<span class="f">v_up = v·sin θ − g·t</span></td><td>Integrate acceleration once; launch speed is the constant.<span class="f">v(t) = ∫a dt = (v·cos θ, v·sin θ − g·t)</span></td></tr>
+    <tr><th>Where it is</th><td>Use the distance-under-steady-pull formula.<span class="f">y = v·sin θ·t − ½g·t²</span></td><td>Integrate velocity; the ½t² comes from integrating t.<span class="f">r(t) = ∫v dt = (v·cos θ·t, v·sin θ·t − ½g·t²)</span></td></tr>
+    <tr><th>Why a parabola</th><td>Steady forward motion plus steady downward pull draws a curve that looks like one.</td><td>Solve x for t and substitute: y is a quadratic in x, so it is a parabola.<span class="f">y = x·tan θ − g·x² ÷ (2v²cos²θ)</span></td></tr>
+    <tr><th>Peak height</th><td>The top is halfway through the flight.<span class="f">H = (v·sin θ)² ÷ 2g</span></td><td>The top is where vertical speed is zero.<span class="f">dy/dt = 0 → t = v·sin θ ÷ g</span></td></tr>
+    <tr><th>Best angle</th><td>Try angles, or note sin 2θ is biggest at 90°.<span class="f">R = v²·sin 2θ ÷ g → 45°</span></td><td>Range stops growing where its derivative is zero.<span class="f">dR/dθ = 2v²·cos 2θ ÷ g = 0 → 45°</span></td></tr>
+    <tr><th>Stored energy</th><td>Pull back farther, it throws farther.</td><td>Work is the integral of force over the stretch.<span class="f">E = ∫kx dx = ½kx²</span></td></tr>
+    <tr><th>With air drag</th><td>No formula; say “a bit shorter and steeper.”</td><td>A differential equation, solved step by step.<span class="f">m·dv/dt = −mg − c·|v|·v</span></td></tr>
+   </tbody>
+  </table>
+  <div class="take">
+   <div><h3>Basic method: good for</h3><p>Building, guessing and testing. Kids can measure every quantity with a ruler, a protractor and a stopwatch.</p></div>
+   <div><h3>Calculus method: good for</h3><p>Showing <i>why</i> the formulas are true, finding “best” values with derivatives, and handling drag where no formula exists.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#real{background:var(--wood2);color:#f6ecdc}
+#real .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
+#real h3{color:#ffd9a0}
+@media(max-width:760px){#real .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="real" class="band">
+ <div class="wrap">
+  <h2>Real catapults bend the rules</h2>
+  <div class="grid">
+   <div><h3>Air drag</h3><p>Drag shortens the far end of the arc, so the best angle drops to roughly 35–42° for heavy stones.</p></div>
+   <div><h3>High release</h3><p>Letting go above the ground adds distance and nudges the best angle below 45°.</p></div>
+   <div><h3>Lost energy</h3><p>A good trebuchet passes very roughly 60–70% of its falling weight's energy to the stone; friction and the arm itself take the rest.</p></div>
+   <div><h3>Try it yourself</h3><p>Build the classic catapult below, tape a protractor to it, and record angle, height and distance. The table you make is sine, discovered by hand.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#build .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,4vw,48px);align-items:start}
+#build ol{padding-left:1.3em}#build li{margin:.45em 0}
+#build ul{padding-left:1.2em}
+.kit{background:var(--card);border-radius:14px;padding:16px 18px}
+.kit svg{width:100%;height:auto;display:block;margin:6px 0 10px}
+.tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px;margin-top:22px}
+.tests div{border-top:4px solid var(--up);padding-top:8px}
+.safe{color:var(--hot);font-weight:700}
+@media(max-width:760px){#build .wrap,.tests{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="build" class="band">
+ <div class="wrap">
+  <div class="kit">
+   <h2>Build the craft-stick catapult</h2>
+   <svg viewBox="0 0 320 160" role="img" aria-label="Finished craft-stick catapult: two sticks tied tight at the left, a stick block wedged between them as the fulcrum, a bottle cap on the top stick, and a dashed line showing the top stick bent down when pressed"><rect x="0" y="138" width="320" height="22" fill="var(--grass)"/><rect x="24" y="128" width="256" height="10" rx="3" fill="var(--wood)"/><rect x="96" y="104" width="34" height="24" rx="3" fill="var(--wood2)"/><path d="M34 126 L113 104 Q200 110 272 120" fill="none" stroke="var(--wood)" stroke-width="3" stroke-dasharray="5 5" opacity=".8"/><line x1="34" y1="126" x2="280" y2="60" stroke="var(--wood)" stroke-width="10" stroke-linecap="round"/><rect x="26" y="116" width="14" height="22" rx="3" fill="var(--hot)"/><rect x="262" y="48" width="26" height="12" rx="3" fill="var(--up)"/><text x="20" y="154" font-size="12" font-weight="700" fill="#fff">tied tight</text><text x="113" y="154" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">fulcrum</text><text x="272" y="154" font-size="12" font-weight="700" fill="#fff" text-anchor="end">pressed: it bends</text><text x="250" y="40" font-size="12" fill="currentColor">cap</text></svg>
+   <p><b>Each kit:</b> 9 craft sticks, 4–5 rubber bands, a plastic bottle cap, glue dot or tape, and pom-poms or cotton balls to launch.</p>
+   <p class="safe">Launch soft things only, never toward faces. Safety glasses are a good habit.</p>
+  </div>
+  <div>
+   <ol>
+    <li><b>Fulcrum block:</b> stack 7 sticks and wrap a rubber band tightly around each end.</li>
+    <li><b>Arm:</b> stack the last 2 sticks and band them tightly at <b>one end only</b>. That band holds the end fixed; it isn't a free hinge.</li>
+    <li><b>Join:</b> pry the 2 arm sticks apart and slide the block between them, crosswise, near the hinge.</li>
+    <li><b>Lock:</b> wrap a rubber band in an X where the block and the arm cross.</li>
+    <li><b>Bucket:</b> stick the bottle cap to the free end of the top stick.</li>
+    <li><b>Launch:</b> load a pom-pom, press the cap down, let go. The top stick bends over the block, then springs straight.</li>
+   </ol>
+   <p>Point out both machines: the <b>block</b> is the lever's fulcrum, and the <b>bent top stick</b> is the spring that stores the energy. The tight band only holds the end still.</p>
+  </div>
+ </div>
+ <div class="wrap tests">
+  <div><h3>Move the fulcrum</h3><p>Slide the block toward the hinge, then toward the cap. That changes the ratio of the stick's two parts. Which ratio throws farther? Which needs a harder press?</p></div>
+  <div><h3>Change the angle</h3><p>Try 5, 7 and 9 sticks in the block. A taller block changes the launch angle.</p></div>
+  <div><h3>Stiffer spring</h3><p>Use 3 sticks in the arm instead of 2. A stiffer stick stores more energy for the same press. Mark the floor every 50 cm and record each distance.</p></div>
+  <div><h3>Make it pivot</h3><p>Swap the tight band for a pencil axle so the arm swings freely, then power it with a stretched band from the short end to the base. Now you can watch a true catapult swing.</p></div>
+ </div>
+</section>
+
+<script src="lib/planck.min.js"></script>
+<script>
+{
+const g=9.81,$=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const stage=$('stage'),ang=$('ang'),spd=$('spd');
+let anim=null,t0=0;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let mode='ready',flyp=0,phi=210,K={};
+function geom(){
+ const W=stage.clientWidth||600,H=stage.clientHeight||300,ground=H-28,L=Math.min(110,Math.max(56,W*.15)),Ls=L*.34;
+ const bx=L*.9+24,by=ground-Math.max(L*.5+8,Ls+48),s=Math.min((W-bx-30)/100,(ground-40)/60);
+ const a=ang.value*Math.PI/180,v=+spd.value,rel=+ang.value+90,rr=rel*Math.PI/180;
+ const rx=bx+L*Math.cos(rr),ry=by-L*Math.sin(rr),h=(ground-ry)/s,vx=v*Math.cos(a),vy=v*Math.sin(a);
+ const T=(vy+Math.sqrt(vy*vy+2*g*h))/g;
+ return{W,H,ground,L,Ls,bx,by,s,a,v,rel,rx,ry,h,vx,vy,T,R:vx*T,Hp:h+vy*vy/(2*g),tp:vy/g};
+}
+function calc(){const k=geom();return{T:k.T,R:k.R,H:k.Hp}}
+function draw(){
+ const k=geom();K=k;const{W,H,ground,L,Ls,bx,by,s,rx,ry,vx,vy,T}=k;
+ const pos=t=>[rx+vx*t*s,ry-(vy*t-.5*g*t*t)*s];
+ const pts=[];for(let i=0;i<=60;i++)pts.push(pos(T*i/60));
+ const P=q=>q.map(n=>n.toFixed(1)).join(',');
+ const ph=(mode==='ready'?210:phi)*Math.PI/180;
+ const tx=bx+L*Math.cos(ph),ty=by-L*Math.sin(ph),sx=bx-Ls*Math.cos(ph),sy=by+Ls*Math.sin(ph);
+ let st=[tx,ty];if(mode==='fly')st=pos(T*flyp);if(mode==='done')st=pts[60];
+ const shown=mode==='fly'?pts.slice(0,Math.max(1,Math.round(60*flyp))+1):mode==='done'?pts:[];
+ const ticks=[];for(let m=10;rx+m*s<W-10;m+=10)ticks.push(m);
+ const pk=pos(k.tp);
+ stage.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ stage.innerHTML=`
+ <ellipse cx="${W*.78}" cy="${H*.22}" rx="${W*.09}" ry="${H*.05}" fill="#fff" opacity=".7"/>
+ <ellipse cx="${W*.55}" cy="${H*.12}" rx="${W*.06}" ry="${H*.035}" fill="#fff" opacity=".55"/>
+ <path d="M0 ${ground-14} Q${W*.3} ${ground-34} ${W*.6} ${ground-12} T${W} ${ground-18} V${H} H0Z" fill="${css('--grass')}" opacity=".55"/>
+ <rect x="0" y="${ground}" width="${W}" height="${H-ground}" fill="${css('--grass')}"/>
+ ${ticks.map(m=>`<line x1="${rx+m*s}" x2="${rx+m*s}" y1="${ground}" y2="${ground+6}" stroke="#0006"/>${m%20?'':`<text x="${rx+m*s}" y="${ground+20}" font-size="13" text-anchor="middle" fill="#fff">${m} m</text>`}`).join('')}
+ <polyline points="${pts.map(P).join(' ')}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 6" opacity="${mode==='done'?0:.75}"/>
+ ${shown.length?`<polyline points="${shown.map(P).join(' ')}" fill="none" stroke="${css('--hot')}" stroke-width="3.5" stroke-linecap="round"/>`:''}
+ ${mode==='done'?`<line x1="${pk[0]}" x2="${pk[0]}" y1="${ground}" y2="${pk[1]}" stroke="${css('--up')}" stroke-width="2" stroke-dasharray="3 4"/><text x="${pk[0]+6}" y="${pk[1]-8}" font-size="14" font-weight="700" fill="${css('--up')}">peak ${k.Hp.toFixed(1)} m</text>`:''}
+ ${mode==='ready'?`<line x1="${rx}" y1="${ry}" x2="${rx+34*Math.cos(k.a)}" y2="${ry-34*Math.sin(k.a)}" stroke="${css('--hot')}" stroke-width="3"/><circle cx="${rx}" cy="${ry}" r="3" fill="${css('--hot')}"/><text x="${rx+38*Math.cos(k.a)+4}" y="${ry-38*Math.sin(k.a)}" font-size="14" font-weight="700" fill="${css('--hot')}">${ang.value}°</text><text x="${rx+6}" y="${ry+18}" font-size="12" font-weight="700" fill="#fff">release</text>`:''}
+ <path d="M${bx-30} ${ground} L${bx} ${by} L${bx+30} ${ground}" fill="none" stroke="${css('--wood')}" stroke-width="7" stroke-linejoin="round"/>
+ <rect x="${bx-38}" y="${ground-6}" width="76" height="8" rx="2" fill="${css('--wood2')}"/>
+ <line x1="${sx}" y1="${sy}" x2="${tx}" y2="${ty}" stroke="${css('--wood2')}" stroke-width="6" stroke-linecap="round"/>
+ <line x1="${sx}" y1="${sy}" x2="${sx}" y2="${sy+8}" stroke="#222" stroke-width="2"/>
+ <rect x="${sx-13}" y="${sy+8}" width="26" height="22" rx="3" fill="${css('--stone')}" stroke="#0005"/>
+ <circle cx="${bx}" cy="${by}" r="4" fill="#222"/>
+ <circle cx="${st[0]}" cy="${st[1]}" r="7" fill="${css('--stone')}" stroke="#0006"/>
+ ${(()=>{const d=(mode==='ready'?210:phi)-90,pts=[];for(let i=0;i<=10;i++){const a=(d+90+18*i)*Math.PI/180;pts.push((tx+10*Math.cos(a)).toFixed(1)+','+(ty-10*Math.sin(a)).toFixed(1))}return `<polyline points="${pts.join(' ')}" fill="none" stroke="${css('--wood2')}" stroke-width="3.5" stroke-linecap="round"/>`})()}`;
+}
+function update(){const c=calc();$('angv').textContent=ang.value+'°';$('spdv').textContent=spd.value+' m/s';$('rR').textContent=c.R.toFixed(1)+' m';$('rH').textContent=c.H.toFixed(1)+' m';$('rT').textContent=c.T.toFixed(1)+' s';cancelAnimationFrame(anim);mode='ready';draw()}
+function fire(){
+ cancelAnimationFrame(anim);const rel=+ang.value+90,end=rel-60;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){mode='done';phi=end;draw();return}
+ const sw=650,fl=Math.max(900,K.T*380||900);t0=performance.now();mode='swing';
+ const step=n=>{const e=n-t0;
+  if(e<sw){const p=e/sw;phi=210-(210-rel)*p*p;mode='swing'}
+  else{const q=Math.min(1,(e-sw)/fl),f=Math.min(1,(e-sw)/450);phi=rel-60*(1-(1-f)**2);mode=q<1?'fly':'done';flyp=q}
+  draw();if(mode!=='done')anim=requestAnimationFrame(step)};
+ anim=requestAnimationFrame(step)}
+ang.addEventListener('input',update);spd.addEventListener('input',update);$('fire').addEventListener('click',fire);
+const ro=new ResizeObserver(()=>draw());ro.observe(stage);
+
+const stick=$('stick'),tilt=$('tilt');
+function drawStick(){
+ const d=+tilt.value,a=d*Math.PI/180,L=220,ox=40,oy=250,tx=ox+L*Math.cos(a),ty=oy-L*Math.sin(a),s=Math.sin(a),co=Math.cos(a);
+ $('tiltv').textContent=d+'°';$('bs').style.width=(s*100)+'%';$('bc').style.width=(co*100)+'%';$('vs').textContent=s.toFixed(2);$('vc').textContent=co.toFixed(2);$('sc1').textContent=`Pythagoras on the stick: sin² + cos² = ${(s*s).toFixed(2)} + ${(co*co).toFixed(2)} = 1`;
+ stick.innerHTML=`<rect x="0" y="${oy}" width="300" height="30" fill="${css('--grass')}"/>
+ <line x1="${ox}" y1="${oy}" x2="${tx}" y2="${oy}" stroke="${css('--fwd')}" stroke-width="5"/>
+ <line x1="${tx}" y1="${oy}" x2="${tx}" y2="${ty}" stroke="${css('--up')}" stroke-width="5"/>
+ <line x1="${ox}" y1="${oy}" x2="${tx}" y2="${ty}" stroke="${css('--wood')}" stroke-width="10" stroke-linecap="round"/>
+ <circle cx="${tx}" cy="${ty}" r="7" fill="${css('--stone')}" stroke="#0006"/>
+ <path d="M${ox+40} ${oy} A40 40 0 0 0 ${ox+40*co} ${oy-40*s}" fill="none" stroke="currentColor" stroke-width="2"/>
+ <text x="${ox+46}" y="${oy-10}" font-size="15" font-weight="700" fill="currentColor">${d}°</text>
+ <text x="${Math.min(tx+8,250)}" y="${(oy+ty)/2}" font-size="15" font-weight="700" fill="${css('--up')}">sin</text>
+ <text x="${(ox+tx)/2-12}" y="${oy+22}" font-size="15" font-weight="700" fill="#fff">cos</text>`;
+}
+tilt.addEventListener('input',drawStick);
+
+const lv=$('lever'),fp=$('fp'),cn=$('cn');let th=0,la=null;
+const LOAD=10,GROUND=60;
+function geo(){const f=fp.value/60,x1=40,x2=560,fx=x1+(x2-x1)*f;return{fx,ea:fx-x1,lo:x2-fx}}
+function limits(){const{ea,lo}=geo();return{R:Math.asin(Math.min(1,GROUND/lo))*180/Math.PI,L:-Math.asin(Math.min(1,GROUND/ea))*180/Math.PI}}
+function target(){const{ea,lo}=geo(),tl=cn.value*ea,tr=LOAD*lo,lim=limits();if(Math.abs(tl-tr)<=0.03*Math.max(tl,tr,1))return 0;return tr>tl?lim.R:lim.L}
+function stack(x,y,n,col){let o='';const k=Math.min(n,20);for(let i=0;i<k;i++)o+=`<rect x="${x-13}" y="${y-8-i*5}" width="26" height="5" rx="2" fill="${col}" stroke="#0004" stroke-width=".6"/>`;if(n>20)o+=`<text x="${x}" y="${y-14-k*5}" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">${n}</text>`;return o}
+function drawLever(){
+ const y=110,{fx,ea,lo}=geo(),r=th*Math.PI/180,lim=limits();
+ const at=(d,t)=>[fx+d*Math.cos(t),y+d*Math.sin(t)];
+ const [ex,ey]=at(-ea,r),[lx,ly]=at(lo,r);
+ const path=(d,a0,a1)=>{const p=[];for(let k=0;k<=24;k++){const t=(a0+(a1-a0)*k/24)*Math.PI/180;p.push(at(d,t).map(n=>n.toFixed(1)).join(','))}return p.join(' ')};
+ const ratio=lo/ea,need=LOAD*ratio,n=+cn.value,tl=n*ea,tr=LOAD*lo;
+ const cmE=+fp.value,cmL=60-cmE,gcd=(a,b)=>b?gcd(b,a%b):a,gg=gcd(cmE,cmL),fr=v=>Number.isInteger(v)?String(v):v.toFixed(1);
+ $('fpv').textContent=cmE+' cm in';
+ $('lR').textContent=`${cmE/gg} : ${cmL/gg}`;
+ $('cnv').textContent=n;
+ const needc=10*cmL/cmE,mov=cmL/cmE;
+ $('lF').textContent=fr(Math.round(needc*10)/10);
+ $('lD').textContent=fr(Math.round(mov*10)/10)+' cm';
+ const yl=n*cmE,yr=10*cmL;
+ $('lawA').textContent=yl;$('lawB').textContent=yr;$('lawAt').textContent=`you: ${n} coins × ${cmE} cm`;$('lawBt').textContent=`load: 10 coins × ${cmL} cm`;
+ $('lawop').textContent=yl===yr?'=':yl>yr?'>':'<';
+ $('lawmsg').textContent=yl===yr?'They match, so it balances.':'Not equal yet, so the bigger side goes down. Slide the coins or the fulcrum until they match.';
+ const needx=Number.isInteger(needc)?String(needc):needc.toFixed(1),dE=cmE/gg,dL=cmL/gg;
+ $('lawwork').textContent=`Here, a push of ${Number.isInteger(needc)?'':'about '}${needx} coins moving ${dE} cm does the same work as lifting 10 coins ${dL} cm.`;
+ const bal=Math.abs(tl-tr)<=0.03*Math.max(tl,tr,1);
+ $('tip').textContent=bal?'Balanced: both sides turn it equally.':tr>tl?'The load side wins: it tips down toward the load.':'Your side wins: your end goes down and the load lifts.';
+ $('tip').style.color=bal?css('--ink'):tr>tl?css('--mute'):css('--up');
+ const kk=fr(Math.round((cmL>cmE?cmL/cmE:cmE/cmL)*10)/10);
+ $('zone').textContent=cmL>cmE?`Speed zone: the load arm is ${kk}× longer, so the far end moves ${kk}× as far and as fast as your end, and you need ${kk}× the force. This is how a catapult arm is set up.`:cmE>cmL?`Force zone: your arm is ${kk}× longer, so you need only 1/${kk} of the force, but the load moves just 1/${kk} as far. Crowbar territory.`:'Even arms (1 : 1): you need as many coins as the load, and both ends move the same distance.';
+ $('zone').style.color=ratio>1.15?css('--hot'):css('--up');
+ const nx=-Math.sin(r),ny=Math.cos(r);
+ lv.innerHTML=`<rect x="0" y="${y+GROUND}" width="600" height="70" fill="${css('--grass')}"/>
+ <polyline points="${path(-ea,lim.L,lim.R)}" fill="none" stroke="${css('--up')}" stroke-width="3" stroke-dasharray="5 5" opacity=".7"/>
+ <polyline points="${path(lo,lim.L,lim.R)}" fill="none" stroke="${css('--hot')}" stroke-width="3" stroke-dasharray="5 5" opacity=".7"/>
+ <path d="M${fx} ${y+4} L${fx-22} ${y+GROUND} H${fx+22}Z" fill="${css('--wood2')}"/>
+ <line x1="${ex}" y1="${ey}" x2="${lx}" y2="${ly}" stroke="${css('--wood')}" stroke-width="12" stroke-linecap="round"/>
+ <circle cx="${fx}" cy="${y}" r="5" fill="#222"/>
+ <g transform="translate(${ex+14*Math.cos(r)} ${ey+14*Math.sin(r)}) rotate(${th})">${stack(0,-4,n,'#e2b33c')}</g>
+ <g transform="translate(${lx-14*Math.cos(r)} ${ly-14*Math.sin(r)}) rotate(${th})">${stack(0,-4,LOAD,css('--stone'))}</g>
+ <text x="${Math.max(ex+14,40)}" y="${ey-Math.min(n,20)*5-(n>20?40:24)}" font-size="15" font-weight="700" text-anchor="middle" fill="${css('--up')}">your end</text>
+ <text x="${Math.min(lx-14,556)}" y="${ly-LOAD*5-28}" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">load: 10</text>
+ <text x="${fx}" y="${y+GROUND+22}" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">fulcrum</text>
+ <path d="M40 ${y+GROUND+34} V${y+GROUND+42} H${fx-4} V${y+GROUND+34} M${fx+4} ${y+GROUND+34} V${y+GROUND+42} H560 V${y+GROUND+34}" fill="none" stroke="#fff" stroke-width="2"/>
+ <text x="${(40+fx)/2}" y="${y+GROUND+60}" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">your arm ${cmE} cm</text>
+ <text x="${(fx+560)/2}" y="${y+GROUND+60}" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">load arm ${cmL} cm</text>`;
+}
+function settle(){
+ const to=target(),from=th;cancelAnimationFrame(la);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||Math.abs(to-from)<.2){th=to;drawLever();return}
+ const s=performance.now(),dur=to===0?500:Math.max(300,Math.sqrt(Math.abs(to-from)/40)*700);
+ const st=n=>{let p=(n-s)/dur;if(to===0){p=Math.min(1,p);th=from+(to-from)*(1-(1-p)**3)}else if(p<1){th=from+(to-from)*p*p}else{const q=(n-s-dur)/260;th=q<1?to-(to-from)*0.06*Math.sin(Math.PI*q):to;p=q}drawLever();if(p<1)la=requestAnimationFrame(st)};la=requestAnimationFrame(st)}
+fp.addEventListener('input',settle);cn.addEventListener('input',settle);th=target();
+
+const esk=$('esk');let es=0;
+const ST=[
+ {v:[100,0,0,0],c:'All the energy sits in the bent stick, as stored (potential) energy. Nothing moves yet.'},
+ {v:[0,80,5,15],c:'The stick snaps straight. Most of its energy becomes motion (kinetic). Some is lost to wobble, sound and a little heat.'},
+ {v:[0,40,45,15],c:'Climbing traded motion for height. The stone still keeps its forward speed, so motion never reaches zero.'},
+ {v:[0,85,0,15],c:'Falling turns height back into motion. Then the landing turns it into a thump, sound and heat.'}];
+function drawEnergy(){
+ const s=ST[es];s.v.forEach((n,i)=>{$('e'+i).style.width=n+'%';$('v'+i).textContent=n});$('ecap').textContent=s.c;
+ ST.forEach((_,i)=>$('st'+i).setAttribute('aria-pressed',i===es));
+ const arm=es===0?'M34 136 L112 116 Q186 116 244 130':'M34 136 L112 116 L248 80';
+ const cap=es===0?[244,130]:[248,80],ball=[[244,122],[262,66],[380,45],[498,150]][es];
+ esk.innerHTML=`<rect x="0" y="152" width="520" height="18" fill="${css('--grass')}"/>
+ ${es>0?`<path d="M250 76 Q386 -24 500 152" fill="none" stroke="${css('--hot')}" stroke-width="2.5" stroke-dasharray="6 6"/>`:''}
+ <rect x="24" y="140" width="236" height="10" rx="3" fill="${css('--wood')}"/>
+ <rect x="96" y="116" width="32" height="24" rx="3" fill="${css('--wood2')}"/>
+ <path d="${arm}" fill="none" stroke="${css('--wood')}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect x="26" y="128" width="14" height="22" rx="3" fill="${css('--hot')}"/>
+ <rect x="${cap[0]-12}" y="${cap[1]-10}" width="24" height="10" rx="3" fill="${css('--up')}"/>
+ <circle cx="${ball[0]}" cy="${ball[1]}" r="8" fill="${css('--stone')}" stroke="#0006"/>
+ ${es===0?`<path d="M244 82 V106" stroke="${css('--up')}" stroke-width="4"/><path d="M238 100 L244 112 L250 100Z" fill="${css('--up')}"/><text x="244" y="76" font-size="14" font-weight="700" text-anchor="middle" fill="${css('--up')}">press</text>`:''}
+ <text x="112" y="108" font-size="13" text-anchor="middle" fill="currentColor">fulcrum</text>
+ <text x="30" y="122" font-size="13" fill="currentColor">fixed</text>`;
+}
+ST.forEach((_,i)=>$('st'+i).addEventListener('click',()=>{es=i;drawEnergy()}));
+
+
+const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function tween(d,f,done){const s0=performance.now();const st=n=>{const p=Math.max(0,Math.min(1,(n-s0)/d));f(p);if(p<1)requestAnimationFrame(st);else if(done)done()};requestAnimationFrame(st)}
+const tsv=$('tsv'),osv=$('osv');
+function lbl(x,y,t,a='middle',c){return `<text x="${x}" y="${y}" font-size="12" font-weight="700" text-anchor="${a}" fill="${c||'currentColor'}">${t}</text>`}
+let TW=0,TB=null,TCR=0,Tbusy=false;
+function drawTen(){
+ const w=TW,y=90,tipX=226-34*w,tipDy=70-4*w,nock=226-150*w,ink=css('--ink'),wood=css('--wood'),wood2=css('--wood2'),hot=css('--hot'),up=css('--up');
+ const bx=TB===null?nock:TB;
+ const arm=sg=>`<path d="M212 ${y+sg*12} Q${216-30*w} ${y+sg*44} ${tipX} ${y+sg*tipDy}" fill="none" stroke="${wood}" stroke-width="9" stroke-linecap="round"/>`;
+ const hx=40+13*Math.cos(TCR),hy=y+13*Math.sin(TCR);
+ $('tbar').style.width=(w*w*100)+'%';
+ tsv.innerHTML=`<rect x="26" y="${y-6}" width="226" height="12" rx="3" fill="${wood2}"/>
+ <rect x="204" y="${y-20}" width="16" height="40" rx="3" fill="${wood2}"/>
+ ${arm(-1)}${arm(1)}
+ <path d="M${tipX} ${y-tipDy} L${nock} ${y} L${tipX} ${y+tipDy}" fill="none" stroke="${ink}" stroke-width="1.6"/>
+ ${w>0.01?`<line x1="52" y1="${y}" x2="${nock-10}" y2="${y}" stroke="${ink}" stroke-width="1.4" stroke-dasharray="3 3"/>`:''}
+ <circle cx="40" cy="${y}" r="12" fill="${css('--stone')}" stroke="${ink}" stroke-width="1.5"/>
+ <line x1="40" y1="${y}" x2="${hx}" y2="${hy}" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
+ <path d="M${nock-12} ${y-7} h10 l4 7 l-4 7 h-10z" fill="${up}"/>
+ ${bx<330?`<line x1="${bx}" y1="${y}" x2="${bx+62}" y2="${y}" stroke="${hot}" stroke-width="4" stroke-linecap="round"/><path d="M${bx+60} ${y-6} L${bx+74} ${y} L${bx+60} ${y+6}Z" fill="${hot}"/>`:''}
+ ${lbl(tipX,y-tipDy-8,'arm bends')}${lbl(40,y+30,'winch')}${lbl(Math.max(nock-26,60),y-14,'trigger','middle',up)}
+ ${lbl((tipX+nock)/2-6,y+tipDy/2+18,'bowstring','middle')}${bx<300?lbl(Math.min(bx+34,270),y+18,'bolt','middle',hot):''}`;
+}
+let OW=0,OS=null,OCR=0,OT=0;
+function drawTor(){
+ const w=OW,px=130,py=136,L=96,ph=(75+95*w)*Math.PI/180,tx=px+L*Math.cos(ph),ty=py-L*Math.sin(ph),ink=css('--ink'),wood=css('--wood'),wood2=css('--wood2'),hot=css('--hot'),up=css('--up'),rope='#c9a46a';
+ const tw=w*Math.PI*3,hx=24+11*Math.cos(OCR),hy=124+11*Math.sin(OCR);
+ $('obar').style.width=(w*w*100)+'%';
+ let lines='';for(let k=0;k<4;k++){const a=tw+k*Math.PI/4;lines+=`<line x1="${px-15*Math.cos(a)}" y1="${py-15*Math.sin(a)}" x2="${px+15*Math.cos(a)}" y2="${py+15*Math.sin(a)}" stroke="#7a5a2a" stroke-width="2"/>`}
+ let inset='';for(let k=-3;k<8;k++){const x=22+k*10,sl=30*w;inset+=`<line x1="${x}" y1="18" x2="${x+sl}" y2="40" stroke="#7a5a2a" stroke-width="2"/>`}
+ const st=OS||[tx+Math.cos(ph-Math.PI/2)*0-4*Math.sin(ph),ty-8];
+ osv.innerHTML=`<rect x="10" y="${py+8}" width="280" height="12" rx="3" fill="${wood2}"/>
+ <rect x="168" y="76" width="9" height="${py+8-76}" fill="${wood2}"/>
+ <rect x="8" y="10" width="104" height="38" rx="6" fill="none" stroke="${ink}" stroke-width="1" stroke-dasharray="3 3"/>
+ <rect x="16" y="14" width="6" height="30" fill="${wood2}"/><rect x="92" y="14" width="6" height="30" fill="${wood2}"/>
+ <rect x="22" y="18" width="70" height="22" fill="${rope}"/><g clip-path="url(#oclip)">${inset}</g>
+ <clipPath id="oclip"><rect x="22" y="18" width="70" height="22"/></clipPath>
+ ${lbl(8,62,'rope seen from above','start')}
+ ${w>0.01?`<line x1="30" y1="124" x2="${tx}" y2="${ty}" stroke="${ink}" stroke-width="1.4" stroke-dasharray="3 3"/>`:''}
+ <line x1="${px}" y1="${py}" x2="${tx}" y2="${ty}" stroke="${wood}" stroke-width="8" stroke-linecap="round"/>
+ <path d="M${tx-9} ${ty-2} q9 12 18 0" fill="none" stroke="${ink}" stroke-width="3"/>
+ <circle cx="${px}" cy="${py}" r="16" fill="${rope}" stroke="#7a5a2a" stroke-width="2"/>${lines}
+ <rect x="150" y="62" width="28" height="14" rx="5" fill="${hot}"/>
+ ${OT>0?`<path d="M182 60 l10 -8 M184 69 l12 0 M182 78 l10 8" stroke="${ink}" stroke-width="2"/>`:''}
+ <circle cx="24" cy="124" r="11" fill="${css('--stone')}" stroke="${ink}" stroke-width="1.5"/><line x1="24" y1="124" x2="${hx}" y2="${hy}" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
+ ${st[0]<320?`<circle cx="${st[0]}" cy="${st[1]}" r="7" fill="${css('--stone')}" stroke="#0006"/>`:''}
+ ${lbl(px,174,'twisted rope')}${lbl(200,73,'crossbar','start',hot)}${lbl(26,174,'winch')}`;
+}
+function tGo(){if(Tbusy)return;Tbusy=true;$('tgo').disabled=true;TB=null;const cap=$('tcap');
+ const fin=()=>{Tbusy=false;$('tgo').disabled=false};
+ if(RM()){TW=0;TB=400;drawTen();cap.textContent='Released: the arms sprang straight and the bolt flew.';fin();return}
+ cap.textContent='Winding back: the arms bend and store energy.';
+ tween(1500,p=>{TW=p;TCR=p*Math.PI*8;drawTen()},()=>{cap.textContent='Fully wound. Trigger…';
+  setTimeout(()=>{cap.textContent='Released! The arms spring straight.';
+   tween(110,p=>{TW=1-p*p;drawTen()},()=>{const b0=226;cap.textContent='The bolt keeps going. The energy is now motion.';
+    tween(450,p=>{TB=b0+p*200;drawTen()},()=>{setTimeout(()=>{TB=null;drawTen();cap.textContent='Ready again.';fin()},900)})})},450)})}
+function oGo(){if($('ogo').disabled)return;$('ogo').disabled=true;OS=null;OT=0;const cap=$('ocap');
+ const fin=()=>{$('ogo').disabled=false};
+ if(RM()){OW=0;OS=[400,0];drawTor();cap.textContent='Released: the arm hit the crossbar and the stone flew on.';fin();return}
+ cap.textContent='Winching the arm down: the rope twists tighter.';
+ tween(1600,p=>{OW=p;OCR=p*Math.PI*8;drawTor()},()=>{cap.textContent='Fully twisted. Trigger…';
+  setTimeout(()=>{cap.textContent='Released! The rope untwists and swings the arm.';
+   tween(150,p=>{OW=1-p*p;drawTor()},()=>{OT=1;const sx=150,sy=28;cap.textContent='Thunk! The arm stops at the crossbar. The stone doesn’t.';
+    tween(90,p=>{OW=.05*Math.sin(Math.PI*p);drawTor()},()=>{OW=0;
+     tween(650,p=>{OS=[sx+190*p,sy-70*p+150*p*p];OT=p<.4?1:0;drawTor()},()=>{setTimeout(()=>{OS=null;OT=0;drawTor();cap.textContent='Ready again.';fin()},900)})})})},450)})}
+
+const csv=$('csv');let CP=90,CS=null,CSA=-90,CR=0;const CPX=178,CPY=86,CL=80,CLs=26,CSL=30;
+function drawCw(){
+ const ink=css('--ink'),wood=css('--wood'),wood2=css('--wood2'),hot=css('--hot'),up=css('--up');
+ const a=CP*Math.PI/180,tx=CPX+CL*Math.cos(a),ty=CPY-CL*Math.sin(a),sx=CPX-CLs*Math.cos(a),sy=CPY+CLs*Math.sin(a);
+ const yLow=CPY+CLs,yHigh=CPY+CLs*Math.sin(215*Math.PI/180);$('cbar').style.width=Math.max(0,Math.min(1,(yLow-sy)/(yLow-yHigh)))*100+'%';
+ const sa=CSA*Math.PI/180,st=CS||[tx+CSL*Math.cos(sa),Math.min(156,ty-CSL*Math.sin(sa))];
+ const hx=262+10*Math.cos(CR),hy=150+10*Math.sin(CR);
+ csv.innerHTML=`<rect x="10" y="160" width="280" height="12" rx="3" fill="${wood2}"/>
+ <path d="M${CPX-38} 160 L${CPX} ${CPY} L${CPX+38} 160" fill="none" stroke="${wood}" stroke-width="7" stroke-linejoin="round"/>
+ <circle cx="262" cy="150" r="10" fill="${css('--stone')}" stroke="${ink}" stroke-width="1.5"/><line x1="262" y1="150" x2="${hx}" y2="${hy}" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>
+ ${CP>100&&!CS&&CP<230?`<line x1="252" y1="150" x2="${tx}" y2="${ty}" stroke="${ink}" stroke-width="1.2" stroke-dasharray="3 3" opacity="${CR>0?1:0}"/>`:''}
+ <line x1="${sx}" y1="${sy}" x2="${tx}" y2="${ty}" stroke="${wood2}" stroke-width="6" stroke-linecap="round"/>
+ <line x1="${sx}" y1="${sy}" x2="${sx}" y2="${sy+8}" stroke="${ink}" stroke-width="2"/>
+ <rect x="${sx-15}" y="${sy+8}" width="30" height="26" rx="3" fill="${css('--stone')}" stroke="#0006"/>
+ <circle cx="${CPX}" cy="${CPY}" r="4" fill="${ink}"/>
+ ${CS?'':`<line x1="${tx}" y1="${ty}" x2="${st[0]}" y2="${st[1]}" stroke="${ink}" stroke-width="1.5"/>`}
+ ${st[0]<320&&st[1]>-20?`<circle cx="${st[0]}" cy="${st[1]}" r="6" fill="${css('--stone')}" stroke="#0006"/>`:''}
+ ${lbl(sx+20,sy+26,'weight','start')}${lbl(CPX-10,CPY-8,'pivot','end')}${lbl(262,134,'winch')}${CS?'':lbl(st[0],Math.min(st[1]+20,152),'sling','middle',hot)}`;
+}
+function cGo(){const b=$('cgo');if(b.disabled)return;b.disabled=true;CS=null;const cap=$('ccap');const fin=()=>{b.disabled=false};
+ if(RM()){CP=90;CS=[400,0];drawCw();cap.textContent='Released: the falling weight whipped the arm and the stone flew.';fin();return}
+ cap.textContent='Winching the long arm down lifts the weight: energy stored by lifting.';
+ tween(1600,p=>{CP=90+125*p;CR=p*Math.PI*8;CSA=-90+(-60+90)*p;drawCw()},()=>{CR=0;cap.textContent='Weight fully raised. Trigger…';drawCw();
+  setTimeout(()=>{cap.textContent='Released! Gravity pulls the weight down and the long arm whips up.';
+   tween(520,p=>{const e=p*p;CP=215-(215-128)*e;CSA=-60+(160+60)*Math.pow(p,1.6);drawCw()},()=>{
+    const a=CP*Math.PI/180,tx=CPX+CL*Math.cos(a),ty=CPY-CL*Math.sin(a),sa=CSA*Math.PI/180,x0=tx+CSL*Math.cos(sa),y0=ty-CSL*Math.sin(sa);
+    cap.textContent='The sling lets go. The stone flies on.';
+    tween(800,p=>{CS=[x0+260*p,y0-90*p+150*p*p];CP=128-88*(1-(1-Math.min(1,p*2))**2);drawCw()},()=>{
+     cap.textContent='The weight swings and settles.';
+     tween(900,p=>{CP=90+(40-90)*Math.exp(-3*p)*Math.cos(p*Math.PI*3);drawCw()},()=>{CP=90;CS=null;CSA=-90;drawCw();cap.textContent='Ready again. The weight hangs at the bottom.';fin()})})})},450)})}
+$('cgo').addEventListener('click',cGo);
+$('tgo').addEventListener('click',tGo);$('ogo').addEventListener('click',oGo);
+
+// ---- Trebuchet sandbox (planck.js) ----
+// Trebuchet model shared by the page and the node test
+function makeTreb(planck,o){
+ const {World,Vec2,Box,Circle,Edge,RevoluteJoint,RopeJoint}=planck;
+ const g=9.81,s=1.5,L=o.ratio*s,Hp=Math.max(0.72*L,s+2.2),M=o.cw,m=o.pm,r=0.22,sl=o.sling;
+ const w=new World({gravity:new Vec2(0,-g)});
+ const ground=w.createBody();ground.createFixture(new Edge(new Vec2(-200,0),new Vec2(2000,0)),{friction:0.15});
+ const G=-1;
+ const ph=Math.PI+Math.asin(Math.min(.95,(Hp-0.35)/L)); // cocked: long end down-back
+ const P=new Vec2(0,Hp);
+ const ax=Math.cos(ph),ay=Math.sin(ph);
+ const armLen=L+s,cx=(L-s)/2;
+ const arm=w.createBody({type:'dynamic',position:new Vec2(P.x+ax*cx,P.y+ay*cx),angle:ph});
+ arm.createFixture(new Box(armLen/2,0.12),{density:o.armMass/(armLen*0.24),filterGroupIndex:G});
+ const frame=w.createBody({position:P});
+ w.createJoint(new RevoluteJoint({},frame,arm,P));
+ const hinge=new Vec2(P.x-ax*s,P.y-ay*s);
+ const cwSize=Math.max(0.5,Math.sqrt(M/700)); // ~stone block density
+ const cwb=w.createBody({type:'dynamic',position:new Vec2(hinge.x,hinge.y-0.6-cwSize/2)});
+ cwb.createFixture(new Box(cwSize/2,cwSize/2),{density:M/(cwSize*cwSize),filterGroupIndex:G});
+ w.createJoint(new RevoluteJoint({},arm,cwb,hinge));
+ const tip=new Vec2(P.x+ax*L,P.y+ay*L);
+ const dy=tip.y-r,dx=Math.sqrt(Math.max(0.01,sl*sl-dy*dy));
+ const pr=w.createBody({type:'dynamic',bullet:true,position:new Vec2(tip.x+dx,r)});
+ pr.createFixture(new Circle(r),{density:m/(Math.PI*r*r),friction:0.1,filterGroupIndex:G});
+ // projectile must still hit ground: ground is group 0 so it collides
+ const sling=w.createJoint(new RopeJoint({maxLength:sl,localAnchorA:new Vec2(L-cx,0),localAnchorB:new Vec2(0,0)},arm,pr));
+ const st={w,arm,cwb,pr,sling,released:false,landed:false,t:0,peak:0,rel:null,trail:[],L,s,Hp,P,r,cwSize,cw0:cwb.getPosition().y,armTipLocal:new Vec2(L-cx,0),M,m,sl,
+  step(dt){
+   if(this.landed)return;
+   const n=4;for(let i=0;i<n;i++){this.w.step(dt/n,10,4);this.t+=dt/n;this.check()}
+  },
+  check(){
+   const p=this.pr.getPosition(),v=this.pr.getLinearVelocity();
+   if(!this.released){
+    const a=Math.atan2(v.y,v.x)*180/Math.PI;
+    if((v.x>0.5&&a<=o.release&&p.y>0.8&&this.t>0.2)||this.t>8){
+     this.w.destroyJoint(this.sling);this.released=true;
+     const sp=Math.hypot(v.x,v.y),ke=.5*m*sp*sp,pe=M*g*(this.cw0-this.cwb.getPosition().y);
+     this.rel={x:p.x,y:p.y,speed:sp,angle:a,eff:pe>0?ke/pe:0,t:this.t,forced:this.t>8};
+    }
+   } else {
+    if(p.y>this.peak)this.peak=p.y;
+    if(this.t-this.rel.t>0.05&&p.y<=r+0.02){this.landed=true;this.dist=p.x}
+    if(this.t-this.rel.t>30){this.landed=true;this.dist=p.x}
+   }
+   if(this.released&&!this.landed)this.trail.push([p.x,p.y]);
+  }};
+ return st;
+}
+
+
+const sbc=$('sbc'),sbx=sbc.getContext('2d');
+const SB={cw:$('sbcw'),ratio:$('sbra'),sling:$('sbsl'),release:$('sbre'),pm:$('sbpm')};
+let sim=null,running=false,cam=null,lastT=0,throws=[];
+function sbOpts(){return{cw:+SB.cw.value,ratio:+SB.ratio.value,sling:+SB.sling.value,release:+SB.release.value,pm:+SB.pm.value,armMass:60}}
+function sbLabels(){$('sbcwv').textContent=SB.cw.value+' kg';$('sbrav').textContent=SB.ratio.value+' : 1';$('sbslv').textContent=SB.sling.value+' m';$('sbrev').textContent=SB.release.value+'°';$('sbpmv').textContent=SB.pm.value+' kg'}
+function sbReset(){running=false;if(!window.planck)return;sim=makeTreb(planck,sbOpts());cam=null;['sbd','sbh','sbv','sbe'].forEach(i=>$(i).textContent='–');$('sbmsg').textContent='Ready. Press Launch.';sbDraw()}
+function niceStep(k){for(const st of [1,2,5,10,20,50,100,200])if(st*k>=56)return st;return 500}
+function sbDraw(){
+ const W=sbc.clientWidth,H=sbc.clientHeight,dpr=devicePixelRatio||1;
+ if(sbc.width!==Math.round(W*dpr)||sbc.height!==Math.round(H*dpr)){sbc.width=Math.round(W*dpr);sbc.height=Math.round(H*dpr)}
+ const c=sbx;c.setTransform(dpr,0,0,dpr,0,0);
+ const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#8fcbef');sky.addColorStop(1,'#dff1fb');c.fillStyle=sky;c.fillRect(0,0,W,H);
+ if(!sim){return}
+ const S=sim,gy=H-30,p=S.pr.getPosition();
+ let xmin=-(S.L+S.cwSize+2),xmax=S.L+S.sl+3,ymax=S.Hp+S.L+2;
+ for(const q of S.trail){if(q[0]+8>xmax)xmax=q[0]+8;if(q[1]+4>ymax)ymax=q[1]+4}
+ if(p.x+6>xmax)xmax=p.x+6;
+ const kt=Math.min((W-32)/(xmax-xmin),(gy-16)/ymax);
+ if(!cam)cam={k:kt,x0:xmin};else{cam.k+=(kt-cam.k)*.06;cam.x0+=(xmin-cam.x0)*.06}
+ const k=cam.k,X=x=>16+(x-cam.x0)*k,Y=y=>gy-y*k;
+ c.fillStyle='#7cae54';c.fillRect(0,gy,W,H-gy);
+ const st=niceStep(k);c.fillStyle='#fff';c.strokeStyle='rgba(0,0,0,.35)';c.font='600 12px "Source Sans 3",sans-serif';c.textAlign='center';
+ for(let m=0;X(m)<W;m+=st){c.beginPath();c.moveTo(X(m),gy);c.lineTo(X(m),gy+6);c.stroke();if(m>0)c.fillText(m+' m',X(m),gy+20)}
+ // frame
+ c.strokeStyle='#8a5a2b';c.lineWidth=Math.max(4,.25*k);c.lineCap='round';
+ c.beginPath();c.moveTo(X(-.5*S.Hp),Y(0));c.lineTo(X(0),Y(S.Hp));c.lineTo(X(.5*S.Hp),Y(0));c.stroke();
+ c.fillStyle='#5e3b18';c.fillRect(X(-.6*S.Hp),Y(0)-6,(1.2*S.Hp)*k,8);
+ // arm
+ const al=S.L+S.s,a1=S.arm.getWorldPoint(new planck.Vec2(-al/2,0)),a2=S.arm.getWorldPoint(new planck.Vec2(al/2,0));
+ c.strokeStyle='#5e3b18';c.lineWidth=Math.max(5,.24*k);c.beginPath();c.moveTo(X(a1.x),Y(a1.y));c.lineTo(X(a2.x),Y(a2.y));c.stroke();
+ // counterweight
+ const h=S.cwSize/2,cs=[[-h,-h],[h,-h],[h,h],[-h,h]].map(q=>S.cwb.getWorldPoint(new planck.Vec2(q[0],q[1]))),top=S.cwb.getWorldPoint(new planck.Vec2(0,h));
+ c.strokeStyle='#222';c.lineWidth=2;c.beginPath();c.moveTo(X(a1.x),Y(a1.y));c.lineTo(X(top.x),Y(top.y));c.stroke();
+ c.fillStyle='#b9b2a6';c.strokeStyle='rgba(0,0,0,.4)';c.beginPath();cs.forEach((q,i)=>i?c.lineTo(X(q.x),Y(q.y)):c.moveTo(X(q.x),Y(q.y)));c.closePath();c.fill();c.stroke();
+ c.fillStyle='#1d1a16';c.textAlign='center';c.font='700 12px "Source Sans 3",sans-serif';const cc=S.cwb.getPosition();c.fillText(S.M+' kg',X(cc.x),Y(cc.y)+4);
+ // pivot
+ c.fillStyle='#222';c.beginPath();c.arc(X(0),Y(S.Hp),4,0,7);c.fill();
+ // trail
+ if(S.trail.length>1){c.strokeStyle='#d6332a';c.lineWidth=3;c.setLineDash([]);c.beginPath();S.trail.forEach((q,i)=>i?c.lineTo(X(q[0]),Y(q[1])):c.moveTo(X(q[0]),Y(q[1])));c.stroke()}
+ // sling
+ if(!S.released){const t=S.arm.getWorldPoint(S.armTipLocal);c.strokeStyle='#1d1a16';c.lineWidth=1.5;c.beginPath();c.moveTo(X(t.x),Y(t.y));c.lineTo(X(p.x),Y(p.y));c.stroke()}
+ if(S.rel&&!S.rel.forced){c.fillStyle='#1f6fd1';c.beginPath();c.arc(X(S.rel.x),Y(S.rel.y),4,0,7);c.fill();c.font='700 12px "Source Sans 3",sans-serif';c.textAlign='left';c.fillText('release',X(S.rel.x)+7,Y(S.rel.y)+4)}
+ // stone
+ c.fillStyle='#8f877a';c.strokeStyle='rgba(0,0,0,.5)';c.beginPath();c.arc(X(p.x),Y(p.y),Math.max(4,S.r*k),0,7);c.fill();c.stroke();
+ if(S.landed&&S.dist>0){c.strokeStyle='#d6332a';c.lineWidth=2;c.beginPath();c.moveTo(X(S.dist),gy);c.lineTo(X(S.dist),gy-26);c.stroke();c.fillStyle='#d6332a';c.beginPath();c.moveTo(X(S.dist),gy-26);c.lineTo(X(S.dist)+14,gy-21);c.lineTo(X(S.dist),gy-16);c.fill();c.textAlign='center';c.fillStyle='#1d1a16';c.font='700 13px "Source Sans 3",sans-serif';c.fillText(S.dist.toFixed(1)+' m',X(S.dist),gy-32)}
+}
+function sbReadouts(){const S=sim;if(S.rel){$('sbv').textContent=S.rel.speed.toFixed(1)+' m/s';$('sbe').textContent=Math.round(S.rel.eff*100)+'%'}$('sbh').textContent=S.released?S.peak.toFixed(1)+' m':'–';if(S.landed)$('sbd').textContent=S.dist.toFixed(1)+' m'}
+function esc(t){return String(t).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch])}
+function sbTable(){const best=throws.reduce((b,t,i)=>t.d>(throws[b]?.d??-1e9)?i:b,-1);
+ $('sbt').tBodies[0].innerHTML=throws.map((t,i)=>`<tr class="${i===best?'best':''}"><td>${i+1}</td><td>${esc(t.cw)} kg</td><td>${esc(t.ratio)} : 1</td><td>${esc(t.sling)} m</td><td>${esc(t.release)}°</td><td>${esc(t.pm)} kg</td><td>${t.fail?'flop':esc(t.d.toFixed(1))+' m'}</td></tr>`).join('')}
+function sbFinish(){const S=sim,o=sbOpts(),fail=S.rel.forced||S.rel.speed<2||!(S.dist>0);
+ $('sbmsg').textContent=fail?(S.rel.speed<2?'Flop: the counterweight is too light to swing the arm and stone.':'Flop: the stone went backward or nowhere. Try a different release angle or sling.'):`Landed ${S.dist.toFixed(1)} m away. ${Math.round(S.rel.eff*100)}% of the falling weight's energy went into the stone.`;
+ throws.push({...o,d:fail?-1:S.dist,fail});if(throws.length>12)throws.shift();sbTable()}
+function sbLoop(n){if(!running)return;const dt=Math.min(1/30,(n-lastT)/1000)*($('sbslow').checked?.25:1);lastT=n;
+ const wasRel=sim.released;sim.step(dt);if(!wasRel&&sim.released)$('sbmsg').textContent=sim.rel.forced?'The sling never swung forward…':'Released! Now it is just a thrown stone.';
+ sbReadouts();sbDraw();if(sim.landed){running=false;sbFinish();sbDraw()}else requestAnimationFrame(sbLoop)}
+function sbGo(){if(!window.planck)return;sbReset();running=true;$('sbmsg').textContent='The counterweight falls and the arm swings…';lastT=performance.now();requestAnimationFrame(sbLoop)}
+Object.values(SB).forEach(e=>e.addEventListener('input',()=>{sbLabels();sbReset()}));
+$('sbgo').addEventListener('click',sbGo);$('sbreset').addEventListener('click',sbReset);$('sbclear').addEventListener('click',()=>{throws=[];sbTable()});
+const sbro=new ResizeObserver(()=>sbDraw());sbro.observe(sbc);
+addEventListener('claude:export',e=>e.detail.setRows('#sbt',throws.map((t,i)=>({'#':i+1,Counterweight:t.cw+' kg','Arm ratio':t.ratio+' : 1',Sling:t.sling+' m',Release:t.release+'°',Stone:t.pm+' kg',Distance:t.fail?'flop':t.d.toFixed(1)+' m'}))));
+sbLabels();
+if(window.planck)sbReset();else{$('sbmsg').textContent='The physics engine didn’t load, so the sandbox can’t run here.';sbDraw()}
+
+const tri=$('tri'),pa=$('pa'),pb=$('pb');
+function drawPy(){
+ const a=+pa.value,b=+pb.value,c2=a*a+b*b,c=Math.sqrt(c2),ci=Number.isInteger(c),cs=ci?String(c):c.toFixed(2);
+ $('pav').textContent=a;$('pbv').textContent=b;
+ $('peq').textContent=`${a}² + ${b}² = ${a*a} + ${b*b} = ${c2} = ${cs}²${ci?'':'  (slant ≈ '+cs+')'}`;
+ const ang=Math.atan2(b,a)*180/Math.PI;$('pang').textContent=ang.toFixed(1)+'°';
+ $('psin').textContent=(b/c).toFixed(2);$('pcos').textContent=(a/c).toFixed(2);
+ $('pdbl').textContent=`Double every side to ${2*a}, ${2*b} and ${ci?2*c:(2*c).toFixed(2)}: the angle stays ${ang.toFixed(1)}°, and the ratios stay ${(b/c).toFixed(2)} and ${(a/c).toFixed(2)}.`;
+ const P=[[0,0],[a,0],[a,b]],sqA=[[0,0],[a,0],[a,-a],[0,-a]],sqB=[[a,0],[a+b,0],[a+b,b],[a,b]],sqC=[[0,0],[a,b],[a-b,b+a],[-b,a]];
+ const all=[...sqA,...sqB,...sqC],x0=Math.min(...all.map(q=>q[0]))-1.2,x1=Math.max(...all.map(q=>q[0]))+1.2,y0=Math.min(...all.map(q=>q[1]))-1.2,y1=Math.max(...all.map(q=>q[1]))+1.2;
+ const K=24,X=q=>((q[0]-x0)*K).toFixed(1),Y=q=>((y1-q[1])*K).toFixed(1),pt=q=>X(q)+','+Y(q),poly=(Q,f,o)=>`<polygon points="${Q.map(pt).join(' ')}" fill="${f}" fill-opacity="${o}" stroke="${f}" stroke-width="2"/>`;
+ const grid=(o,u,v,n,m,col)=>{let g='';for(let i=1;i<n;i++)g+=`<line x1="${X([o[0]+u[0]*i,o[1]+u[1]*i])}" y1="${Y([o[0]+u[0]*i,o[1]+u[1]*i])}" x2="${X([o[0]+u[0]*i+v[0]*m,o[1]+u[1]*i+v[1]*m])}" y2="${Y([o[0]+u[0]*i+v[0]*m,o[1]+u[1]*i+v[1]*m])}" stroke="${col}" stroke-opacity=".45"/>`;return g};
+ const ux=a/c,uy=b/c,nx=-b/c,ny=a/c;
+ const cen=Q=>[Q.reduce((s,q)=>s+q[0],0)/4,Q.reduce((s,q)=>s+q[1],0)/4];
+ const fwd=css('--fwd'),up=css('--up'),ink=css('--ink'),w=(x1-x0)*K,h=(y1-y0)*K;
+ tri.setAttribute('viewBox',`0 0 ${w.toFixed(0)} ${h.toFixed(0)}`);
+ const lab=(q,t,col,sz=15)=>`<text x="${X(q)}" y="${Y(q)}" font-size="${sz}" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="${col}">${t}</text>`;
+ tri.innerHTML=poly(sqA,fwd,.12)+grid([0,0],[1,0],[0,-1],a,a,fwd)+grid([0,0],[0,-1],[1,0],a,a,fwd)
+ +poly(sqB,up,.12)+grid([a,0],[1,0],[0,1],b,b,up)+grid([a,0],[0,1],[1,0],b,b,up)
+ +poly(sqC,ink,.06)+grid([0,0],[ux,uy],[nx,ny],Math.ceil(c),c,ink)+grid([0,0],[nx,ny],[ux,uy],Math.ceil(c),c,ink)
+ +`<polygon points="${P.map(pt).join(' ')}" fill="${css('--card')}" stroke="${ink}" stroke-width="2.5"/>`
+ +`<path d="M${X([a-.6,0])} ${Y([a-.6,0])} L${X([a-.6,.6])} ${Y([a-.6,.6])} L${X([a,.6])} ${Y([a,.6])}" fill="none" stroke="${ink}" stroke-width="1.5"/>`
+ +lab(cen(sqA),`${a*a}`,fwd,18)+lab(cen(sqB),`${b*b}`,up,18)+lab(cen(sqC),ci?`${c2}`:`${c2}`,ink,18)
+ +lab([a/2,-.0001-0.55],`${a}`,fwd)+lab([a+.6,b/2],`${b}`,up)+lab([a/2-.5*b/c*0.9,b/2+.5*a/c*0.9],cs,ink)
+ +lab([1.25*Math.cos(Math.atan2(b,a)/2)+.2,1.25*Math.sin(Math.atan2(b,a)/2)],'θ',ink,13);
+}
+pa.addEventListener('input',drawPy);pb.addEventListener('input',drawPy);
+document.querySelectorAll('.pre button').forEach(bt=>bt.addEventListener('click',()=>{pa.value=bt.dataset.a;pb.value=bt.dataset.b;drawPy()}));
+update();drawStick();drawLever();drawEnergy();drawTen();drawTor();drawCw();drawPy();
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{draw();drawStick();drawLever();drawEnergy();drawTen();drawTor();drawCw();drawPy()});
+new MutationObserver(()=>{draw();drawStick();drawLever();drawEnergy();drawTen();drawTor();drawCw();drawPy()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

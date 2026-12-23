@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEM lessons</title>
+<meta name="description" content="Interactive, hands-on STEM lessons that run in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#1d1a16,#efe9de);--sky:light-dark(#9fd3f2,#1b2a44);--sky2:light-dark(#e3f3fc,#2a3d5c);--card:light-dark(#fff,#1e2128);--grass:light-dark(#7cae54,#3f6a2c)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(var(--sky),var(--sky2));color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
+main{flex:1;width:100%;max-width:900px;margin:auto;padding:clamp(28px,6vw,64px) 20px}
+h1,h2{font-family:Alegreya,Georgia,serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(36px,7vw,52px)}h2{font-size:30px}p{max-width:62ch;margin:.4em 0}
+ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:20px}
+li a{display:block;background:var(--card);color:inherit;text-decoration:none;border-radius:16px;padding:22px 24px}
+li a:hover h2,li a:focus-visible h2{text-decoration:underline}
+li a:focus-visible{outline:3px solid #1f6fd1;outline-offset:3px}
+svg{display:block;width:100%;height:auto;margin-bottom:14px}
+.ground{height:48px;background:var(--grass)}
+</style>
+</head>
+<body>
+<main>
+ <h1>STEM lessons</h1>
+ <p>Interactive lessons to go with hands-on builds. They run in the browser, with nothing to install.</p>
+ <ul>
+  <li><a href="catapults/">
+   <svg viewBox="0 0 600 130" aria-hidden="true"><path d="M96 34 Q330 -50 560 116" fill="none" stroke="#d6332a" stroke-width="4" stroke-dasharray="9 9"/><path d="M62 118 L90 62 L118 118" fill="none" stroke="#8a5a2b" stroke-width="8" stroke-linejoin="round"/><path d="M70 90 L96 34" stroke="#5e3b18" stroke-width="7" stroke-linecap="round" transform="rotate(8 90 62)"/><circle cx="560" cy="112" r="9" fill="#8f877a"/><path d="M20 121 H590" stroke="#7cae54" stroke-width="6" stroke-linecap="round"/></svg>
+   <h2>Catapults and the arc they throw</h2>
+   <p>Levers, stored energy, trebuchets, and the triangles behind a throw. Includes a physics sandbox and a craft-stick build.</p>
+  </a></li>
+ </ul>
+</main>
+<div class="ground"></div>
+</body>
+</html>

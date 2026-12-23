@@ -1,0 +1,31 @@
+# STEM lessons
+
+Interactive lessons to go with hands-on builds. Plain HTML, with no build step.
+
+**Site:** https://ricklon.github.io/stem-lessons/ (once GitHub Pages is turned on)
+
+## Lessons
+
+- [Catapults and the arc they throw](catapults/): levers and the Law of the Lever, stored energy, catapult and trebuchet history, a trebuchet physics sandbox, sine and cosine, and a craft-stick catapult build.
+
+## Run it locally
+
+```sh
+python3 -m http.server
+```
+
+Then open http://localhost:8000/.
+
+## Add a lesson
+
+1. Make a folder with an `index.html` in it.
+2. Use relative paths for its files, such as `lib/thing.js`.
+3. Add a link to it in the top-level `index.html` and in this README.
+
+## Turn on GitHub Pages
+
+In Settings > Pages, choose "Deploy from a branch", then `main` and `/ (root)`.
+
+## Credits
+
+The trebuchet sandbox uses [planck.js](https://github.com/piqnt/planck.js) 1.5.1 (MIT license), included in `catapults/lib/`.
