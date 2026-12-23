@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calibrate your robot car</title>
-<meta name="claude:search" content="An illustrated hands-on lesson on calibrating a small robot car. Visitors tune a pretend car until it drives like a practice car, see which numbers in a physics model are measured and which are guesses, roll a wheel along a ruler, find out why skidding wheels turn a car less than expected, enter their own floor measurements, predict where the car will stop, and copy their numbers for the model.">
+<meta name="claude:search" content="An illustrated hands-on lesson on calibrating a small robot car. Visitors tune a pretend car until it drives like a practice car, see which numbers in a physics model are measured and which are guesses, roll a wheel along a ruler, find out why skidding wheels turn a car less than expected, test tire grip on a ramp, enter their own floor measurements, race several simulated cars with different numbers, predict where the car will stop, and copy their numbers for the model.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -56,6 +56,8 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--up);outline-off
 </div></section>
 
 <style>
+.simcar figure{margin:0;background:var(--floor);border-radius:14px;padding:18px;text-align:center}.simcar img{width:min(100%,430px);height:auto}.simcar figcaption{font-size:15px;color:var(--mute)}
+.simcar dl{margin:0}.simcar dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:7px 0}.simcar dt{font-weight:600}.simcar dd{margin:0;font-weight:700;color:var(--up)}
 #numbers .bars{margin-top:16px}.ub{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
 .ub b{display:block;line-height:1.3}.ub small{color:var(--mute);font-size:15px}.ub i{display:block;height:20px;border-radius:6px;background:var(--hot)}.ub.ok i{background:var(--up)}.ub.no i{background:repeating-linear-gradient(135deg,var(--hot) 0 8px,transparent 8px 16px);border:2px solid var(--hot)}
 .ub span{font-weight:600;font-size:15px}
@@ -64,14 +66,21 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--up);outline-off
 @media(max-width:800px){.ub,.wt{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="numbers" class="band"><div class="wrap">
- <h2>We tried this with a real car</h2>
- <p>We built a computer model of the ELEGOO Smart Robot Car V4.0 so it could drive in a physics simulator. Every number in it came from somewhere. Some we measured. Some came from a parts seller. Some are guesses. The bars show how far off each number could be. A longer bar means we know it less well.</p>
+ <div class="two simcar">
+  <div><h2>We tried this with a real car</h2>
+   <p>This is our simulated ELEGOO Smart Robot Car V4.0. It lives in a physics simulator, where it has weight, spinning wheels and tires that skid.</p>
+   <p>We measured a real car and put these numbers in:</p>
+   <dl><div><dt>Weight, with battery</dt><dd>788 g</dd></div><div><dt>Wheel, across</dt><dd>65.5 mm</dd></div><div><dt>Left wheels to right wheels</dt><dd>128 mm</dd></div><div><dt>Front wheels to back wheels</dt><dd>83 mm</dd></div><div><dt>Whole car, side to side</dt><dd>153 mm</dd></div><div><dt>Camera lens above the floor</dt><dd>165 mm</dd></div></dl></div>
+  <figure><img src="sim-car.webp" width="731" height="734" alt="The simulated car: black plates, four yellow wheels, a camera on a stand and two round distance sensors at the front"><figcaption>A picture taken inside the simulator</figcaption></figure>
+ </div>
+ <h3 style="margin-top:32px">How sure are we of each number?</h3>
+ <p>Some numbers we measured. Some came from a parts seller. Some are guesses. The bars show how far off each one could be. A longer bar means we know it less well.</p>
  <div class="bars" id="ubars"></div>
  <div class="wt">
   <div><h3>The scale gets the last word</h3><p>First we added up the weight of every part from lists and guesses: 848 grams. Then we put the whole car on a scale: 788 grams. The list was 60 grams too heavy, so the model now uses the scale's number.</p></div>
   <div><span>Adding up the parts</span><div style="background:var(--hotbg);width:100%">848 g</div><span>On the scale</span><div style="background:#1f6fd1;width:92.9%">788 g</div></div>
  </div>
- <p class="src">Source: <a href="https://github.com/ricklon/smartcar4activities/blob/main/robot-model/robot-dimensions.md">Robot dimensions, smartcar4activities</a>. It lists where every number came from.</p>
+ <p class="src">Source: <a href="https://github.com/ricklon/smartcar4activities/blob/main/robot-model/robot-dimensions.md">Robot dimensions, smartcar4activities</a>. It lists where every number came from. The shape comes from ELEGOO's kit files.</p>
 </div></section>
 
 <style>#roll{background:var(--card)}#rollsv{background:var(--floor);border-radius:14px}</style>
@@ -97,8 +106,25 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--up);outline-off
   <label class="lab" for="sw">Turning width <span class="m" id="swv"></span></label><input type="range" id="sw" min="12.8" max="30" step="0.2" value="12.8">
   <p class="big m" id="skout"></p>
   <div class="row"><button class="ghost" id="sk1" type="button">Ruler: 12.8 cm</button><button class="ghost" id="sk2" type="button">Simulator: 26 cm</button></div>
-  <p><b>Here is the mystery.</b> A ruler says the wheels are 12.8 cm apart. Our simulator, using a guess for how well the tires grip, acts like 26 cm. We haven't measured the real car yet. You can.</p>
+  <p><b>Here is the mystery.</b> A ruler says the wheels are 12.8 cm apart. Our simulator, using a guess for how well the tires grip, acts like about 26 cm. We haven't measured the real car yet. You can.</p>
  </div>
+</div></section>
+
+<style>#grip{background:var(--card)}#grip svg{background:var(--floor);border-radius:14px}#grip .pics{display:grid;gap:16px}</style>
+<section id="grip" class="band"><div class="wrap two">
+ <div>
+  <h2>How grippy are the tires?</h2>
+  <p><b>Friction</b> is the force that keeps tires from sliding. You can measure it with a ramp. Set the car sideways on a board, so its wheels can't roll down, and slowly lift one end. The steeper it gets before the car slides, the more grip it has.</p>
+  <label class="lab" for="tl">Lift the board <span class="m" id="tlv"></span></label><input type="range" id="tl" min="0" max="54" value="25">
+  <label class="lab" for="mu">Tire grip <span class="m" id="muv"></span></label><input type="range" id="mu" min="0.2" max="1.2" step="0.05" value="0.8">
+  <p class="big m" id="gout" aria-live="polite"></p>
+  <div class="eq"><math><mrow><mtext>grip</mtext><mo>=</mo><mfrac><mtext>height</mtext><mtext>distance along the floor</mtext></mfrac></mrow></math></div>
+  <p>That's the steepness of the board just as the car starts to slide. Math books call it the tangent of the angle.</p>
+  <p><b>More grip makes this car turn less.</b> Its tires hold on harder while they're being dragged sideways. We ran the simulated car at 11 different grips, and its turning width went from 18 cm to 33 cm.</p>
+  <p class="src">Sources: <a href="https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/12.69.html">Block sliding down incline, UC Santa Barbara Physics</a>. The turning widths are our own simulator runs.</p>
+ </div>
+ <div class="pics"><svg id="rampv" viewBox="0 0 560 330" role="img" aria-label="A car sitting sideways on a tilted board, with the height and floor distance marked"></svg>
+ <svg id="gch" viewBox="0 0 560 278" role="img" aria-label="Graph: as tire grip goes up from 0.2 to 1.2, the simulated turning width goes up from 18 to 33 cm"></svg></div>
 </div></section>
 
 <style>
@@ -107,13 +133,14 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--up);outline-off
 .job{background:var(--card);color:var(--ink);border-radius:14px;padding:18px}#lab .job h3{color:var(--wood)}
 .job ol{padding-left:1.2em;margin:.4em 0 .8em}.job li{margin:.3em 0}
 .f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}.f label{font-weight:600;font-size:15px;line-height:1.3}
+.wide{grid-column:1/-1}.gj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}@media(max-width:800px){.gj{grid-template-columns:minmax(0,1fr)}}
 .out{font-weight:700;margin:.8em 0 0;min-height:1.6em}
 #smp{font-weight:700;color:#ffd9a0}
 @media(max-width:800px){.jobs{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="lab" class="band"><div class="wrap">
  <h2>Measure your car</h2>
- <p>You need a car with a charged battery, a tape measure, floor tape, a phone timer and a kitchen scale. Work on the floor, never on a table. Pick one person to stop the car. Type your numbers here, and this page remembers them on this device.</p>
+ <p>You need a car with a charged battery, a tape measure, floor tape, a phone timer, a kitchen scale and a flat board. Work on the floor, never on a table. Pick one person to stop the car. Type your numbers here, and this page remembers them on this device.</p>
  <p><b>Use one speed for everything.</b> In the car dashboard, set Min Speed and Max Speed to the same number, such as 120. Keep it below 180, because the car limits its forward speed there but not its spin.</p>
  <div class="row"><button class="ghost" id="fill" type="button">Fill in sample numbers</button><button class="ghost" id="wipe" type="button">Clear</button></div><p id="smp" aria-live="polite"></p>
  <div class="jobs">
@@ -125,11 +152,13 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--up);outline-off
    <div class="f"><label for="dist" style="grid-column:1/-1">Between the lines, cm<input type="number" id="dist" min="0" step="any" inputmode="decimal"></label><label for="r1">Run 1, seconds<input type="number" id="r1" min="0" step="any" inputmode="decimal"></label><label for="r2">Run 2, seconds<input type="number" id="r2" min="0" step="any" inputmode="decimal"></label><label for="r3">Run 3, seconds<input type="number" id="r3" min="0" step="any" inputmode="decimal"></label></div><p class="out m" id="o3"></p></div>
   <div class="job"><h3>4. Time a spin</h3><ol><li>Put a tape mark on the floor at the car's nose.</li><li>Spin in place on the same floor, at the same speed setting.</li><li>Time 5 full turns. Do it 3 times. A phone video makes counting easier.</li></ol>
    <div class="f"><label for="s1">Spin 1, seconds<input type="number" id="s1" min="0" step="any" inputmode="decimal"></label><label for="s2">Spin 2, seconds<input type="number" id="s2" min="0" step="any" inputmode="decimal"></label><label for="s3">Spin 3, seconds<input type="number" id="s3" min="0" step="any" inputmode="decimal"></label></div><p class="out m" id="o4"></p></div>
+  <div class="job wide"><h3>5. Test the grip</h3><div class="gj"><ol><li>Switch the car off. Find a flat board, and cover it with the same kind of floor, such as a spare tile or a piece of carpet.</li><li>Set the car sideways across the board, so the wheels can't roll down.</li><li>Lift one end slowly. One person keeps their hands below the car to catch it.</li><li>Stop when the car starts to slide. Measure how high the lifted end is. Do it 3 times.</li><li>If the car starts to tip over, stop. Its grip is too high for this test.</li></ol>
+   <div><div class="f"><label for="bl" style="grid-column:1/-1">Length of the board, cm<input type="number" id="bl" min="0" step="any" inputmode="decimal"></label><label for="h1">Height 1, cm<input type="number" id="h1" min="0" step="any" inputmode="decimal"></label><label for="h2">Height 2, cm<input type="number" id="h2" min="0" step="any" inputmode="decimal"></label><label for="h3">Height 3, cm<input type="number" id="h3" min="0" step="any" inputmode="decimal"></label></div><p class="out m" id="o5"></p></div></div></div>
  </div>
 </div></section>
 
 <style>
-#math .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:16px}#math .eq{background:var(--card)}
+#math .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:16px}#math .eq{background:var(--card)}
 @media(max-width:800px){#math .steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="math" class="band"><div class="wrap">
@@ -138,9 +167,36 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--up);outline-off
   <div><h3>Speed</h3><div class="eq"><math><mrow><mtext>speed</mtext><mo>=</mo><mfrac><mtext>distance</mtext><mtext>time</mtext></mfrac></mrow></math></div><p class="m" id="m1"></p></div>
   <div><h3>How far the wheels rolled</h3><div class="eq"><math><mrow><mtext>rolled</mtext><mo>=</mo><mtext>speed</mtext><mo>×</mo><mtext>spin time</mtext></mrow></math></div><p class="m" id="m2"></p></div>
   <div><h3>Turning width</h3><div class="eq"><math><mrow><mtext>width</mtext><mo>=</mo><mfrac><mtext>rolled</mtext><mrow><mn>5</mn><mo>×</mo><mi>π</mi></mrow></mfrac></mrow></math></div><p class="m" id="m3"></p></div>
+  <div><h3>Grip</h3><div class="eq"><math><mrow><mtext>along the floor</mtext><mo>=</mo><msqrt><mrow><msup><mtext>board</mtext><mn>2</mn></msup><mo>−</mo><msup><mtext>height</mtext><mn>2</mn></msup></mrow></msqrt></mrow></math></div><p class="m" id="m4"></p></div>
  </div>
- <p>The last one works because each turn takes the wheels once around a circle, and a circle's edge is π times its width. Five turns is five times around.</p>
+ <p>The turning width works because each turn takes the wheels once around a circle, and a circle's edge is π times its width. Five turns is five times around. The grip test makes a right triangle: the board is the long side, and the Pythagorean theorem gives you the side along the floor.</p>
  <p><b>Why three tries?</b> Your three times won't match exactly. The space between the fastest and slowest tells you how much to trust the average. That's what the ± means.</p>
+</div></section>
+
+<style>
+#fleet{background:linear-gradient(var(--sky),var(--sky2))}#flv{background:var(--floor);border-radius:14px}
+#cars{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}#cars li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:12px;padding:6px 12px 6px 14px;min-height:60px}
+#cars label{display:contents;cursor:pointer}#cars input{width:22px;height:22px;accent-color:var(--c)}#cars b{display:block;line-height:1.25}#cars small{font-size:15px;color:var(--mute)}#cars i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font:700 15px "Source Sans 3",system-ui,sans-serif;margin-right:8px}
+#cars button{min-width:44px;padding:0 12px;font-size:15px}
+#fleet .row{max-width:560px}#fleet input[type=text]{height:44px;font:600 17px "Source Sans 3",system-ui,sans-serif;padding:0 12px;border:2px solid var(--stone);border-radius:10px;background:var(--card);color:var(--ink);flex:1 1 170px}
+#fleet .ghost[aria-pressed=true]{background:var(--woodbg,#8a5a2b);border-color:#8a5a2b;color:#fff}
+</style>
+<section id="fleet" class="band"><div class="wrap two">
+ <div>
+  <h2>Drive all the cars at once</h2>
+  <p>Every car here gets the same orders at the same time. Only their numbers are different. Change a measurement above, and your cars change too.</p>
+  <ul id="cars"></ul>
+  <p id="flmsg" class="m"></p>
+  <div class="row"><button class="btn" id="flgo" type="button">Drive all</button><button class="ghost" id="rc" type="button" aria-pressed="true">One corner</button><button class="ghost" id="rs" type="button" aria-pressed="false">Whole square</button></div>
+ </div>
+ <div><svg id="flv" role="img" aria-label="Floor seen from above, with every chosen simulated car and its path"></svg>
+ <p style="font-size:15px">Each square is 20 cm. These are pictures of the simulated car from above. The page works out where each one goes from its speed and turning width.</p>
+ <p style="font-size:15px"><b>Does your grip make the simulator match your spin test?</b> It may still be off. Real motors also slow down while they drag the wheels sideways, which makes the spin test come out wider.</p></div>
+</div>
+<div class="wrap">
+  <h3 style="margin-top:22px">Save a car, then change something</h3>
+  <p>Save your car as it is now. Then measure again on carpet, or with a low battery, and see how far apart the two cars drive.</p>
+  <div class="row"><input type="text" id="cname" maxlength="18" placeholder="Name, such as Tile floor" aria-label="Name for this car"><button class="ghost" id="csave" type="button">Save this car</button></div><p id="cmsg" aria-live="polite" style="font-weight:600;margin:0"></p>
 </div></section>
 
 <style>#predict{background:var(--card)}#psv{background:var(--floor);border-radius:14px}#predict .f{grid-template-columns:minmax(0,1fr)}</style>
@@ -230,8 +286,66 @@ function skid(){
 }
 $('sw').addEventListener('input',skid);$('sk1').addEventListener('click',()=>{$('sw').value=12.8;skid()});$('sk2').addEventListener('click',()=>{$('sw').value=26;skid()});
 
+// ---- Grip ----
+// Turning width in cm of the simulated car (robot-model in smartcar4activities, MuJoCo) at each tire grip, wheels set to 30 cm per second
+const GRIP=[[.2,18.2],[.3,18.6],[.4,19.7],[.5,21],[.6,22.6],[.7,24.6],[.8,26.5],[.9,28.7],[1,30.8],[1.1,32.8],[1.2,33.4]];
+const simW=g=>{if(g<=GRIP[0][0])return GRIP[0][1];for(let i=1;i<GRIP.length;i++)if(g<=GRIP[i][0]){const[a,b]=GRIP[i-1],[c,d]=GRIP[i];return b+(d-b)*(g-a)/(c-a)}return GRIP.at(-1)[1]};
+function grip(){
+ const t=+$('tl').value,g=+$('mu').value,a=t*PI/180,B=60,h=B*Math.sin(a),f=B*Math.cos(a),k=5.4,x0=130,y0=290,S=Math.sin(a),C=Math.cos(a),st=Math.tan(a),slid=st>g;
+ $('tlv').textContent=t+'°';$('muv').textContent=g.toFixed(2);
+ $('gout').textContent=slid?`${h.toFixed(0)} ÷ ${f.toFixed(0)} = ${st.toFixed(2)}. It slides!`:`${h.toFixed(0)} ÷ ${f.toFixed(0)} = ${st.toFixed(2)}. It holds.`;
+ const at=slid?9.5:34,cx=x0+at*k*C,cy=y0-at*k*S,ex=x0+f*k,ey=y0-h*k;
+ $('rampv').innerHTML=`<path d="M0 ${y0}H560" stroke="var(--stone)" stroke-width="3"/>
+ <path d="M${x0} ${y0}H${ex}" stroke="var(--up)" stroke-width="5"/>${t>1?`<path d="M${ex} ${y0}V${ey}" stroke="var(--hot)" stroke-width="5"/>`:''}
+ <path d="M${x0} ${y0}L${ex} ${ey}" stroke="var(--wood)" stroke-width="9" stroke-linecap="round"/>
+ <g transform="translate(${cx} ${cy}) rotate(${-t}) scale(${k})"><g transform="translate(0 -.8)"><rect x="-7.65" y="-6.55" width="2.5" height="6.55" rx=".5" fill="#222"/><rect x="5.15" y="-6.55" width="2.5" height="6.55" rx=".5" fill="#222"/><rect x="-6" y="-4.6" width="12" height="1" fill="#444"/><rect x="-6.6" y="-8.6" width="13.2" height="1" rx=".4" fill="#333"/><rect x="-2.8" y="-11.6" width="5.6" height="2.8" rx=".4" fill="#1f5fae"/><circle cx="-1.5" cy="-10.2" r="1" fill="#d5dadf"/><circle cx="1.5" cy="-10.2" r="1" fill="#d5dadf"/><rect x="-1.4" y="-16.6" width="2.8" height="4.6" rx=".3" fill="#1e4a3c"/></g></g>
+ <text x="${(x0+ex)/2}" y="${y0+25}" font-size="17" text-anchor="middle" fill="var(--up)">${f.toFixed(0)} cm along the floor</text>${t>8?`<text x="${ex+10}" y="${(y0+ey)/2+6}" font-size="17" fill="var(--hot)">${h.toFixed(0)} cm</text>`:''}
+ <text x="${x0-34}" y="${y0-8}" font-size="17" text-anchor="middle" fill="currentColor">${t}°</text>`;
+ const X=v=>62+(v-.2)*470,Y=v=>228-(v-10)*7.6;let q='';
+ for(const v of[10,20,30])q+=`<path d="M62 ${Y(v)}H536" stroke="var(--line)" stroke-width="1.5"/><text x="52" y="${Y(v)+5}" font-size="15" text-anchor="end" fill="currentColor">${v}</text>`;
+ for(const v of[.2,.4,.6,.8,1,1.2])q+=`<text x="${X(v)}" y="248" font-size="15" text-anchor="middle" fill="currentColor">${v}</text>`;
+ const w=simW(g);
+ $('gch').innerHTML=q+`<text x="62" y="26" font-size="16" fill="currentColor">Turning width, cm</text><text x="536" y="265" font-size="15" text-anchor="end" fill="currentColor">tire grip</text>
+ <path d="M62 ${Y(12.8)}H536" stroke="var(--up)" stroke-width="2.5" stroke-dasharray="7 6"/><text x="536" y="${Y(12.8)-7}" font-size="15" text-anchor="end" fill="var(--up)">ruler: 12.8 cm</text>
+ <polyline points="${GRIP.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="var(--hot)" stroke-width="4" stroke-linejoin="round"/><circle cx="${X(g)}" cy="${Y(w)}" r="8" fill="var(--hot)" stroke="var(--floor)" stroke-width="3"/><text x="${X(g)+(g>.9?-14:0)}" y="${Y(w)-16}" font-size="16" text-anchor="${g>.9?'end':'middle'}" fill="var(--hot)">${w.toFixed(1)} cm</text>`;
+}
+$('tl').addEventListener('input',grip);$('mu').addEventListener('input',grip);
+
+// ---- All the cars ----
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),SAVEC=['#00796b','#8a5a2b','#ad1f6b','#5a6470'];
+let mine={v:null,W:null,g:null},saved=[],off={},shape='corner',fan=0,parts=[];
+function list(){
+ const v=mine.v??30,a=[];
+ if(mine.W)a.push({id:'you',n:'Your car',how:'from your spin test',v,w:mine.W,c:'#d6332a'});
+ if(mine.g)a.push({id:'sg',n:'Simulated, with your grip',how:'grip '+mine.g.toFixed(2),v,w:simW(mine.g),c:'#7b3fb5'});
+ a.push({id:'s8',n:'Simulated, with our guess',how:'grip 0.80',v,w:simW(.8),c:'#b85c00'},{id:'ru',n:'Ruler car',how:'no skidding',v,w:12.8,c:'#1f6fd1'});
+ saved.forEach((s,i)=>a.push({id:'k'+s.k,n:s.n,how:'saved',v:s.v,w:s.w,c:SAVEC[i],k:s.k}));
+ return a.map((c,i)=>({...c,i:i+1,on:!off[c.id]}));
+}
+// Orders are seconds of driving and spinning, worked out so that the lead car makes clean corners
+function orders(L){const F=d=>['f',d/L.v],S=['s',PI/2*L.w/(2*L.v)];return shape==='corner'?[F(70),S,F(50)]:[F(60),S,F(60),S,F(60),S,F(60),S]}
+function trace(c,ord,t){let x=0,y=0,h=0;const p=[[0,0]];for(const[k,d]of ord){const u=Math.max(0,Math.min(d,t));t-=d;if(k==='f'){x+=c.v*u*Math.cos(h);y+=c.v*u*Math.sin(h);p.push([x,y])}else h+=2*c.v*u/c.w}return{x,y,h:h*180/PI,p}}
+let fl={on:[],ord:[],end:0};
+function fleet(){
+ cancelAnimationFrame(fan);const all=list(),L=all[0],ord=orders(L),end=ord.reduce((s,o)=>s+o[1],0),E=trace(L,ord,end),on=all.filter(c=>c.on);
+ $('cars').innerHTML=all.map(c=>{const e=trace(c,ord,end),d=Math.hypot(e.x-E.x,e.y-E.y);return`<li style="--c:${c.c}"><label><input type="checkbox" data-id="${c.id}" ${c.on?'checked':''}><span><b><i>${c.i}</i>${esc(c.n)}</b><small class="m">${c.how}, ${c.v.toFixed(0)} cm per second, turning width ${c.w.toFixed(1)} cm${c.i>1?`. Ends ${d.toFixed(0)} cm from car 1`:''}</small></span></label>${c.k?`<button class="ghost" type="button" data-k="${c.k}" aria-label="Remove ${esc(c.n)}">Remove</button>`:'<span></span>'}</li>`}).join('');
+ $('flmsg').innerHTML=`The orders are timed so that car 1, <b>${esc(L.n)}</b>, makes clean corners.`+(mine.W?'':' Do the straight run and the spin test to add your own car.');
+ const pts=on.flatMap(c=>trace(c,ord,end).p),xs=[0,...pts.map(p=>p[0])],ys=[0,...pts.map(p=>-p[1])],m=17;let x0=Math.min(...xs)-m,x1=Math.max(...xs)+m,y0=Math.min(...ys)-m,y1=Math.max(...ys)+m;
+ const need=Math.max(130,(x1-x0)),wd=Math.max(need,(y1-y0)*1.15),ht=Math.max(y1-y0,wd*.72);x0-=(wd-(x1-x0))/2;y0-=(ht-(y1-y0))/2;
+ let g='';for(let x=Math.ceil(x0/20)*20;x<x0+wd;x+=20)g+=`<path d="M${x} ${y0}v${ht}" stroke="var(--line)" stroke-width=".5"/>`;for(let y=Math.ceil(y0/20)*20;y<y0+ht;y+=20)g+=`<path d="M${x0} ${y}h${wd}" stroke="var(--line)" stroke-width=".5"/>`;
+ const z=wd/150;$('flv').setAttribute('viewBox',`${x0} ${y0} ${wd} ${ht}`);
+ $('flv').innerHTML=g+[...on].reverse().map(c=>`<polyline data-l="${c.id}" fill="none" stroke="${c.c}" stroke-width="${1.6*z}" stroke-linejoin="round"/>`).join('')+[...on].reverse().map(c=>`<g data-c="${c.id}"><rect x="-13" y="-9.2" width="26.3" height="18.4" rx="6" fill="${c.c}"/><image href="sim-top.webp" x="-11.4" y="-7.65" width="23.1" height="15.3"/></g>`).join('')+[...on].reverse().map(c=>`<g data-b="${c.id}"><circle r="${4.4*z}" fill="${c.c}" stroke="#fff" stroke-width="${.7*z}"/><text y="${2*z}" font-size="${5.8*z}" text-anchor="middle" fill="#fff">${c.i}</text></g>`).join('');
+ fl={on,ord,end};place(end);
+}
+function place(t){for(const c of fl.on){const e=trace(c,fl.ord,t),q=a=>$('flv').querySelector(`[data-${a}="${c.id}"]`);q('l').setAttribute('points',e.p.map(p=>p[0].toFixed(1)+','+(-p[1]).toFixed(1)).join(' '));q('c').setAttribute('transform',`translate(${e.x.toFixed(2)} ${(-e.y).toFixed(2)}) rotate(${(-e.h).toFixed(1)})`);q('b').setAttribute('transform',`translate(${e.x.toFixed(2)} ${(-e.y).toFixed(2)})`)}}
+$('flgo').addEventListener('click',()=>{cancelAnimationFrame(fan);if(still())return place(fl.end);const s=performance.now(),f=n=>{const t=Math.min(fl.end,Math.max(0,n-s)/1000);place(t);if(t<fl.end)fan=requestAnimationFrame(f)};fan=requestAnimationFrame(f)});
+for(const[b,n]of[['rc','corner'],['rs','square']])$(b).addEventListener('click',()=>{shape=n;$('rc').setAttribute('aria-pressed',n==='corner');$('rs').setAttribute('aria-pressed',n==='square');fleet()});
+$('cars').addEventListener('change',e=>{const id=e.target.dataset.id;if(id){off[id]=!e.target.checked;fleet();$('cars').querySelector(`[data-id="${id}"]`)?.focus()}});
+$('cars').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){saved=saved.filter(s=>s.k!=k);$('cmsg').textContent='';fleet();save()}});
+$('csave').addEventListener('click',()=>{const m=$('cmsg');if(!mine.W)return m.textContent='Do the straight run and the spin test first.';if(saved.length>3)return m.textContent='You can keep 4 saved cars. Remove one first.';const n=$('cname').value.trim()||'Saved car '+(saved.length+1);saved.push({k:Date.now(),n:sample?n+' (sample)':n,v:mine.v,w:mine.W});$('cname').value='';m.textContent=`Saved ${n}. Now change something and measure again.`;fleet();save()});
+
 // ---- Your measurements ----
-const F=['mass','roll5','dist','r1','r2','r3','s1','s2','s3','act'],KEY='calibrate-car',SAMPLE={mass:790,roll5:103,dist:200,r1:6.6,r2:6.8,r3:6.7,s1:10.9,s2:11.2,s3:11,act:146};
+const F=['mass','roll5','dist','r1','r2','r3','s1','s2','s3','bl','h1','h2','h3','act'],KEY='calibrate-car',SAMPLE={mass:790,roll5:103,dist:200,r1:6.6,r2:6.8,r3:6.7,s1:10.9,s2:11.2,s3:11,bl:60,h1:36,h2:38,h3:37,act:146};
 let sample=false;
 const num=i=>{const v=parseFloat($(i).value);return v>0?v:null};
 const stats=a=>{a=a.filter(v=>v);if(!a.length)return null;const m=a.reduce((x,y)=>x+y)/a.length;return{m,n:a.length,rel:a.length>1?(Math.max(...a)-Math.min(...a))/2/m:null}};
@@ -247,6 +361,11 @@ function lab(){
  $('m2').textContent=rolled?`${v.toFixed(1)} × ${s.m.toFixed(2)} s = ${rolled.toFixed(0)} cm`:'Fill in the spin test to see yours.';
  $('m3').textContent=W?`${rolled.toFixed(0)} cm ÷ 15.7 = ${W.toFixed(1)} cm`:'This one needs both tests.';
  $('smp').textContent=sample?'These are sample numbers we made up. Clear them before you type your own.':'';
+ const BL=num('bl'),H=stats(['h1','h2','h3'].map(num)),gOK=BL&&H&&H.m<BL,run=gOK?Math.sqrt(BL*BL-H.m*H.m):null,G=gOK?H.m/run:null,
+  gs=gOK?['h1','h2','h3'].map(num).filter(x=>x&&x<BL).map(x=>x/Math.sqrt(BL*BL-x*x)):[],rg=gs.length>1?(Math.max(...gs)-Math.min(...gs))/2/G:null;
+ $('o5').textContent=G?`Grip: ${pm(G,rg,2)}. ${G>1.2?'That is higher than our simulator runs went, so check that the car slid and didn’t tip.':`Our guess was 0.80. With your grip, the simulated turning width is ${simW(G).toFixed(1)} cm.`}`:BL&&H?'The height has to be less than the length of the board.':'';
+ $('m4').textContent=G?`√(${BL}² − ${H.m.toFixed(1)}²) = ${run.toFixed(1)} cm, and ${H.m.toFixed(1)} ÷ ${run.toFixed(1)} = ${G.toFixed(2)}`:'Fill in the grip test to see yours.';
+ mine={v,W,g:G};fleet();
  // prediction
  const g=+$('gd').value,a=+$('ga').value;$('gdv').textContent=g+' cm';$('gav').textContent=a+'°';
  const sx=x=>x;let q=`<path d="M-20 14H340" stroke="var(--line)" stroke-width="1"/>`;for(let c=0;c<=320;c+=20)q+=`<path d="M${c} 14v${c%100?4:8}" stroke="currentColor" stroke-width="1"/>`+(c%100?'':`<text x="${c}" y="37" font-size="14" text-anchor="middle" fill="currentColor">${c} cm</text>`);
@@ -259,16 +378,16 @@ function lab(){
   if(A){const d=A-g;$('pres').textContent=Math.abs(d)<=e?`Off by ${Math.abs(d).toFixed(0)} cm, inside your zone. The model works!`:`It went ${Math.abs(d).toFixed(0)} cm too ${d>0?'far, which is':'short, which is'} outside your zone. ${d<0?'This run began standing still, so the car lost time speeding up.':'It may have rolled on after the motors stopped, or the stop came late.'} Try a slightly ${d>0?'shorter':'longer'} time, or measure again.`}else $('pres').textContent=''}
  // numbers for the model
  const J={},put=(k,n,val,rel,d)=>{(J[k]??={})[n]={value:+val.toFixed(d),...(rel!==null?{tolerance:+Math.max(rel*val,1).toFixed(0)}:{}),status:sample?'sample, do not use':'measured'}};
- if(M)put('mass','total',M,null,0);if(wheel)put('wheels','diameter',wheel*10,null,1);if(W)put('wheels','effective_track_width',W*10,rw,0);
+ if(M)put('mass','total',M,null,0);if(wheel)put('wheels','diameter',wheel*10,null,1);if(W)put('wheels','effective_track_width',W*10,rw,0);if(G)J.drive={tire_friction:{value:+G.toFixed(2),...(rg!==null?{tolerance:+Math.max(rg*G,.01).toFixed(2)}:{}),status:sample?'sample, do not use':'measured'}};
  $('js').textContent=Object.keys(J).length?JSON.stringify(J,null,2).replace(/\{\s+("value"[^}]*?)\s+\}/g,(_,x)=>`{ ${x.replace(/\s+/g,' ')} }`):'Your numbers will show up here.';
 }
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({sample,v:Object.fromEntries(F.map(i=>[i,$(i).value]))}))}catch{}};
-F.forEach(i=>$(i).addEventListener('input',()=>{lab();save()}));$('gd').addEventListener('input',lab);$('ga').addEventListener('input',lab);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({sample,saved,v:Object.fromEntries(F.map(i=>[i,$(i).value]))}))}catch{}};
+F.forEach(i=>$(i).addEventListener('input',()=>{lab();save()}));for(const i of['gd','ga'])$(i).addEventListener('input',lab);
 $('fill').addEventListener('click',()=>{if(!sample&&F.some(i=>$(i).value)){$('smp').textContent='You already typed some numbers. Press Clear first if you want the samples.';return}sample=true;F.forEach(i=>$(i).value=SAMPLE[i]);lab();save()});
 $('wipe').addEventListener('click',()=>{sample=false;F.forEach(i=>$(i).value='');lab();save()});
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('js').textContent);$('cpd').textContent='Copied'}catch{getSelection().selectAllChildren($('js'));$('cpd').textContent='Selected. Copy it from your menu.'}});
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o){sample=!!o.sample;F.forEach(i=>$(i).value=o.v[i]??'')}}catch{}
-hero();roll();skid();lab();
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o){sample=!!o.sample;saved=Array.isArray(o.saved)?o.saved.filter(s=>s.v>0&&s.w>0).slice(0,4):[];F.forEach(i=>$(i).value=o.v[i]??'')}}catch{}
+hero();roll();skid();grip();lab();
 }
 </script>
 </body>
